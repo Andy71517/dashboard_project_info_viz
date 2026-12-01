@@ -11,9 +11,18 @@ async function verify(browserType, width) {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     const panel = page.locator("#panel");
-    const view = async (key, title) => {
+    const view = async (key, title, guideCount = 1) => {
       await page.locator('[data-view="' + key + '"]').click();
       await panel.getByRole("heading", { name: title, exact: true }).waitFor();
+      await checkGuides(panel, guideCount);
+    };
+    const checkGuides = async (section, count) => {
+      const notes = section.locator(".read-chart");
+      assert.equal(await notes.count(), count);
+      for (const note of await notes.all()) {
+        assert(await note.isVisible());
+        assert.match(await note.textContent(), /^How to read it\. .+/);
+      }
     };
     const plot = label => panel.locator('.python-chart[aria-label="' + label + '"]');
     await page.goto(base);
@@ -21,6 +30,8 @@ async function verify(browserType, width) {
     await d3.first().waitFor();
     assert.equal(await page.locator("#state").inputValue(), "51");
     assert.equal(await page.locator("#cycle").inputValue(), "9");
+    await checkGuides(page.locator("article"), 4);
+    await checkGuides(panel, 3);
     assert.equal(await page.locator("article img").count(), 4);
     for (const image of await page.locator("article img").all()) {
       await image.scrollIntoViewIfNeeded();
@@ -28,16 +39,19 @@ async function verify(browserType, width) {
       assert(await image.evaluate(node => node.naturalWidth > 0));
     }
     assert.equal(await d3.count(), 2);
-    await plot("Share of adults reporting hardship across cycles").locator(".plot-container").waitFor();
+    await plot("Trouble paying bills over the nine survey rounds").locator(".plot-container").waitFor();
     assert.match(await panel.locator(".reliability").first().textContent(), /Virginia · 34.8%/);
     await panel.getByRole("button", { name: "Estimated adults" }).click();
-    await d3.first().getByText("Weighted number of adults").waitFor();
+    await d3.first().getByText("Estimated number of adults").waitFor();
+    assert.match(await panel.locator(".read-chart").first().textContent(), /A longer bar means more adults/);
     assert.equal(await d3.first().locator('line[stroke="#242b25"]').count(), 0);
 
-    await view("work", "Hardship by recent work and household income");
-    const work = plot("Hardship by recent work and household income");
-    await work.getByText("Suppressed", { exact: true }).waitFor();
-    assert.match(await panel.locator(".reliability").textContent(), /Valid answers 98 · Effective sample 49.2/);
+    await view("work", "Trouble paying bills by work and income");
+    const work = plot("Trouble paying bills by work and income");
+    await work.getByText("Too little data", { exact: true }).waitFor();
+    assert.match(await panel.locator(".reliability").textContent(), /Too little survey data.*98 usable answers/);
+    await panel.getByText("See the numbers and survey answers", { exact: true }).click();
+    await panel.getByRole("cell", { name: "49.2", exact: true }).waitFor();
     assert.equal(await work.evaluate(node => node.data[0].x.length), 5);
     await page.locator("#state").selectOption("US");
     await panel.getByText("United States · Aug 20 – Sep 16, 2024", { exact: true }).waitFor();
@@ -45,32 +59,32 @@ async function verify(browserType, width) {
     assert.equal(await work.evaluate(node => node.data[0].x[0].toFixed(1)), "55.8");
     await page.locator("#cycle").selectOption("8");
     await panel.getByText("United States · Jul 23 – Aug 19, 2024", { exact: true }).waitFor();
-    assert.match(await panel.locator(".survey-note").textContent(), /contact-frame change/);
+    assert.match(await panel.locator(".survey-note").textContent(), /prepaid cell phone numbers/);
     await page.locator("#state").selectOption("51");
     await page.locator("#cycle").selectOption("9");
 
-    await view("social", "Loneliness and anxiety by expense difficulty");
-    await panel.getByRole("button", { name: "Frequent anxiety symptoms" }).click();
+    await view("social", "Loneliness and anxiety by difficulty paying bills");
+    await panel.getByRole("button", { name: "Often felt anxious" }).click();
     await panel.locator(".reliability").getByText(/33.8%/).waitFor();
-    await plot("Loneliness and anxiety by expense difficulty").locator(".plot-container").waitFor();
+    await plot("Loneliness and anxiety by difficulty paying bills").locator(".plot-container").waitFor();
     await view("age", "Loneliness and social support by age");
     await panel.getByRole("button", { name: "Compare selected state" }).click();
-    await panel.getByRole("button", { name: "Lack of needed support" }).click();
+    await panel.getByRole("button", { name: "Went without needed support" }).click();
     await plot("Loneliness and social support by age").locator(".plot-container").waitFor();
 
-    await view("labor", "How state labor markets changed");
+    await view("labor", "How jobs and unemployment changed", 2);
     const monthly = plot("Monthly unemployment rates from 2019 to 2024");
     await monthly.locator("canvas").first().waitFor();
-    await plot("Annual unemployment benchmarks and the 2020 monthly peak").locator(".plot-container").waitFor();
-    await panel.getByRole("button", { name: "2024 annual (%)" }).click();
-    assert.equal(await panel.locator('th[aria-sort="ascending"]').textContent(), "2024 annual (%)");
-    await panel.getByLabel("Show jurisdictions").selectOption("rate_down_but_employment_down");
+    await plot("Before, during and after the 2020 spike").locator(".plot-container").waitFor();
+    await panel.getByRole("button", { name: "2024 unemployment (%)" }).click();
+    assert.equal(await panel.locator('th[aria-sort="ascending"]').textContent(), "2024 unemployment (%)");
+    await panel.getByLabel("Show places").selectOption("rate_down_but_employment_down");
     const labor = panel.getByRole("table", { name: "Sortable labor-market comparisons" });
     assert.deepEqual((await labor.locator("tbody tr td:first-child").allTextContents()).sort(), ["Louisiana", "Maryland"]);
     await panel.getByLabel("Minimum").fill("100");
-    await panel.getByText(/No jurisdictions match/).waitFor();
+    await panel.getByText(/No places match/).waitFor();
 
-    await view("scatter", "Unemployment and hardship across states");
+    await view("scatter", "Unemployment and trouble paying bills across states");
     assert.equal(await panel.locator('svg .interactive-mark').count(), 51);
     assert.match(await panel.textContent(), /rank correlation is 0.10/);
     assert.equal(await page.locator(".load-error").count(), 0);

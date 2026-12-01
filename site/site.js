@@ -6,40 +6,40 @@ const files = new Map();
 const latest = 9;
 const virginia = "51";
 const outcomes = {
-  lonely: "Frequent loneliness",
-  frequent_anxiety: "Frequent anxiety symptoms",
-  lack_support: "Lack of needed support",
+  lonely: "Often felt lonely",
+  frequent_anxiety: "Often felt anxious",
+  lack_support: "Went without needed support",
 };
 const units = {
-  hardship: "Adults reporting hardship (%)",
+  hardship: "Adults having trouble paying (%)",
   social: "Adults reporting this experience (%)",
-  count: "Weighted number of adults",
+  count: "Estimated number of adults",
 };
 const workLegend = [["Worked in the last seven days", colors.green], ["Did not work in the last seven days", colors.gray]];
 const socialLegend = [["Somewhat or very difficult", colors.rust], ["Little or no difficulty", colors.green]];
-const annualLegend = [["2019 annual (unadjusted)", colors.green, true], ["2024 annual (unadjusted)", colors.rust]];
-const intervalNote = "The 90% intervals show sampling uncertainty. Survey coverage, missing answers and measurement can also affect estimates.";
+const annualLegend = [["2019 full year", colors.green, true], ["2024 full year", colors.rust]];
+const surveyChange = "In the eighth survey round, the Census added prepaid cell phone numbers to its list. Fewer answers were missing around that time. We don’t know how much the change affected the results.";
 const state = {
   view: "hardship", fips: virginia, cycle: latest, unit: "percent", order: "estimate",
   social: "lonely", age: "lonely", ageState: false, laborFilter: "all",
   laborSort: "state_name", descending: false, rangeMetric: "rate_2024_pct", minimum: "", maximum: "",
 };
 const laborFields = [
-  ["state_name", "Jurisdiction", "name"],
-  ["rate_2019_pct", "2019 annual (%)", "percent"],
-  ["rate_2020_annual_pct", "2020 annual (%)", "percent"],
-  ["rate_2024_pct", "2024 annual (%)", "percent"],
-  ["change_2019_2024_pp", "Rate change (pp)", "decimal"],
-  ["peak_2020_monthly_sa_pct", "2020 monthly peak (%, adjusted)", "percent"],
+  ["state_name", "State or D.C.", "name"],
+  ["rate_2019_pct", "2019 unemployment (%)", "percent"],
+  ["rate_2020_annual_pct", "2020 unemployment (%)", "percent"],
+  ["rate_2024_pct", "2024 unemployment (%)", "percent"],
+  ["change_2019_2024_pp", "Rate change (percentage points)", "decimal"],
+  ["peak_2020_monthly_sa_pct", "Highest 2020 monthly rate (%, adjusted)", "percent"],
   ["peak_2020_months", "Peak month(s)", "month"],
   ["employment_change_persons", "Employment change (people)", "number"],
   ["employment_change_pct", "Employment change (%)", "decimal"],
   ["labor_force_change_persons", "Labor-force change (people)", "number"],
   ["labor_force_change_pct", "Labor-force change (%)", "decimal"],
   ["published_rate_at_or_below_2019", "2024 rate at or below 2019", "bool"],
-  ["exact_published_tie", "Exact published tie", "bool"],
-  ["rounding_band", "±0.1-point band", "band"],
-  ["rate_down_but_employment_down", "Rate and employment fell", "bool"],
+  ["exact_published_tie", "2019 and 2024 rates match", "bool"],
+  ["rounding_band", "How close the rates were", "band"],
+  ["rate_down_but_employment_down", "Rate and number working fell", "bool"],
   ["rate_down_but_labor_force_down", "Rate and labor force fell", "bool"],
 ];
 const fieldNames = { EXPNS_DIF: "Expense difficulty", SOCIAL2: "Loneliness", SOCIAL1: "Social support",
@@ -73,6 +73,14 @@ function element(tag, text, className) {
   return node;
 }
 
+function chartGuide(target, description, instructions) {
+  const guide = element("div", "", "chart-guide");
+  const reading = element("p", "", "read-chart");
+  reading.append(element("strong", "How to read it."), document.createTextNode(" " + instructions));
+  guide.append(element("p", description), reading);
+  target.append(guide);
+}
+
 function options(node, pairs, selected) {
   node.replaceChildren(...pairs.map(([value, label]) => new Option(label, value)));
   node.value = selected;
@@ -101,7 +109,7 @@ function chart(target, draw, manage = false, scroll = false) {
     const frame = element("div", "", "chart-scroll");
     frame.tabIndex = 0;
     frame.setAttribute("role", "region");
-    frame.setAttribute("aria-label", "Scrollable chart of all jurisdictions");
+    frame.setAttribute("aria-label", "Scrollable chart of all 50 states and D.C.");
     frame.append(node);
     target.append(frame);
   } else target.append(node);
@@ -145,7 +153,7 @@ function details(target, label) {
 }
 
 function estimateText(row, count = false) {
-  if (row.suppressed) return "Suppressed (" + row.suppression_reason + ")";
+  if (row.suppressed) return "Too little survey data";
   return count ? integer(row.weighted_adults) + " adults" : percent(row.pct);
 }
 
@@ -159,17 +167,17 @@ function reliability(target, rows, count, initial) {
   box.setAttribute("aria-live", "polite");
   target.append(box);
   function describe(row) {
-    const [ci, valid, effective, missing] = estimateFields(row);
+    const [ci, valid, , missing] = estimateFields(row);
     const heading = element("strong", (row.fullLabel ?? row.label) + " · " + estimateText(row, count));
-    box.replaceChildren(heading, element("p", [
-      count ? "Weighted point estimate" : "90% interval " + ci,
-      "Valid answers " + valid, "Effective sample " + effective, "Missing answers " + missing,
-    ].join(" · ")));
+    const facts = [valid + " usable answers", missing + " missing or unusable"];
+    if (!count && !row.suppressed) facts.unshift("Uncertainty range " + ci);
+    box.replaceChildren(heading, element("p", facts.join(" · ")));
   }
   if (initial ?? rows[0]) describe(initial ?? rows[0]);
   else box.textContent = "No estimates for this selection.";
-  const list = details(target, "Estimate details");
-  table(list, ["Place or group", count ? "Weighted adults" : "Estimate", "90% interval for percent", "Valid answers", "Effective sample", "Missing answers"],
+  const list = details(target, "See the numbers and survey answers");
+  list.append(element("p", "The uncertainty range is a 90% confidence interval for the percentage. The effective sample size shows how much information the answers give us after weighting. We leave an estimate out below 100 usable answers or an effective sample size of 30.", "chart-note"));
+  table(list, ["Place or group", count ? "Estimated adults" : "Estimate", "Uncertainty range (%)", "Usable answers", "Effective sample size", "Missing or unusable"],
     rows.map(row => [row.fullLabel ?? row.label, estimateText(row, count), ...estimateFields(row)]), "Survey estimate details");
   return describe;
 }
@@ -206,11 +214,12 @@ function selected(rows, fips = state.fips, cycle = state.cycle) {
 
 function workRows(rows) {
   const bands = ["Under $50k", "$50k-$99,999", "$100k+"];
-  const short = ["Under $50k", "$50k–<$100k", "$100k+"];
+  const short = ["Under $50k", "$50k–$99,999", "$100k+"];
   return bands.flatMap((band, index) => ["Worked in last 7 days", "Did not work in last 7 days"].flatMap((work, i) => {
     const row = rows.find(row => row.group === work + " / " + band);
     return row ? [{ ...row, key: row.group, label: short[index] + " · " + (i ? "No work" : "Worked"),
-      fullLabel: work + " · " + band, color: i ? colors.gray : colors.green }] : [];
+      fullLabel: (i ? "Didn’t work in the past week" : "Worked in the past week") + " · " + band,
+      color: i ? colors.gray : colors.green }] : [];
   }));
 }
 
@@ -226,13 +235,13 @@ function scopeTitle(panel, title, subtitle) {
   panel.append(element("h3", title), element("p", subtitle, "figure-sub"));
 }
 
-function surveyContext(panel, dictionary, missingRows, variables) {
-  panel.append(element("p", dictionary.cycle8_note, "survey-note"), element("p", intervalNote, "chart-note"));
-  const list = details(panel, "Missing answers nationwide in this cycle");
+function surveyContext(panel, missingRows, variables) {
+  panel.append(element("p", surveyChange, "survey-note"));
+  const list = details(panel, "See how many answers were missing nationwide");
   const rows = missingRows.filter(row => row.cycle === state.cycle && variables.includes(row.variable));
-  table(list, ["Survey question", "Missing or invalid", "Share of cycle records"],
+  table(list, ["Survey question", "Missing or unusable answers", "Percent of responses"],
     rows.map(row => [fieldNames[row.variable], integer(row.invalid_n), percent(row.invalid_pct)]), "Missing survey answers");
-  list.append(element("p", "Source: U.S. Census Bureau, Household Pulse Survey.", "chart-note"));
+  list.append(element("p", "U.S. Census Bureau, Household Pulse Survey.", "chart-note"));
 }
 
 function labelHardship(row) {
@@ -247,75 +256,81 @@ function hardshipView(panel, data) {
   const focus = cycleRows.find(row => row.state_fips === state.fips);
   scopeTitle(panel, "Difficulty paying household expenses", names.get(state.fips) + " · " + dates(state.cycle));
   const control = element("div", "", "local-controls");
-  group(control, "Measure", [["percent", "Percent of adults"], ["adults", "Estimated adults"]], state.unit, "unit");
+  group(control, "Show", [["percent", "Percent of adults"], ["adults", "Estimated adults"]], state.unit, "unit");
   panel.append(control);
   const current = focus === national ? [national] : [focus, national];
+  chartGuide(panel, "See how many adults said paying their usual expenses was somewhat or very difficult. The U.S. figure includes all states.",
+    count ? "A longer bar means more adults. The survey is used to estimate how many adults this represents in the whole population."
+      : "A longer bar means more adults out of every 100 had trouble paying. Longer thin lines mean more uncertainty. Select a bar to see the survey answers behind it.");
   const comparison = element("div");
   panel.append(comparison);
   const detailBlock = element("div");
   const onSelect = reliability(detailBlock, current, count, focus);
   chart(comparison, (node, width) => horizontal(node, width, current, {
-    title: "Selected jurisdiction and national hardship estimates", label: count ? units.count : units.hardship,
+    title: "Difficulty paying household expenses in the selected place and the U.S.", label: count ? units.count : units.hardship,
     onSelect, count, bar: true, domain: count ? undefined : 55,
   }), true);
-  panel.append(detailBlock, element("p", count
-    ? "These totals describe the estimated number of adults reporting hardship. The U.S. total includes each state."
-    : "The national estimate includes respondents from each state. Small differences between the estimates may reflect sampling uncertainty.", "chart-note"));
+  panel.append(detailBlock);
 
   const orderControls = element("div", "", "local-controls");
-  const ordering = dropdown(orderControls, "Order jurisdictions", [["estimate", "Highest estimate first"], ["name", "By name"]], state.order,
+  const ordering = dropdown(orderControls, "Order places", [["estimate", "Highest estimate first"], ["name", "By name"]], state.order,
     value => { state.order = value; render("order"); });
   ordering.dataset.focus = "order";
-  panel.append(element("h4", "All 50 states and D.C."), element("p", count ? units.count : units.hardship, "chart-note"), orderControls);
+  panel.append(element("h4", "All 50 states and D.C."));
+  chartGuide(panel, "See how trouble paying bills varies across the country.",
+    count ? "Scroll to find a state. A longer bar means more adults had trouble paying. Places with more people can have larger totals."
+      : "Scroll to find a state. The dashed line shows the U.S. percentage. Look for bars that reach past it. Small gaps between states may reflect survey uncertainty.");
+  panel.append(orderControls);
   const value = row => count ? row.weighted_adults : row.pct;
   const states = cycleRows.filter(row => row.state_fips !== "US").sort((a, b) => state.order === "name"
     ? a.label.localeCompare(b.label) : (value(b) ?? -1) - (value(a) ?? -1) || a.label.localeCompare(b.label));
-  if (!count) panel.append(element("p", "The dashed line marks the U.S. estimate.", "chart-note"));
   const allDetails = element("div");
   const updateAll = reliability(allDetails, states, count, focus);
   const allChart = element("div");
   panel.append(allChart, allDetails);
   chart(allChart, (node, width) => horizontal(node, width, states, {
-    title: "Hardship estimates for the 50 states and D.C.", label: count ? units.count : units.hardship,
+    title: "Difficulty paying bills in the 50 states and D.C.", label: count ? units.count : units.hardship,
     reference: count ? undefined : national.pct, count, bar: true, onSelect: updateAll,
   }), true, true);
-  panel.append(element("p", "Ordering follows the point estimates. The intervals do not establish a ranking.", "chart-note"));
-  panel.append(element("h4", "Share reporting hardship across survey cycles"));
+  panel.append(element("h4", "Trouble paying bills over the nine survey rounds"));
+  chartGuide(panel, "Follow the percentage who had trouble paying from January to September 2024.",
+    "Read left to right through the survey rounds. A higher dot means more adults had trouble paying. The break shows when the Census changed who it could reach. Move over a dot or open the table for exact values.");
   const fips = state.fips;
   const geography = [...new Set([fips, "US"])];
   legend(panel, geography.map(code => [names.get(code), code === "US" ? colors.green : colors.rust, true]));
-  pythonChart(panel, node => plotlyChart(node, "Share of adults reporting hardship across cycles",
+  pythonChart(panel, node => plotlyChart(node, "Trouble paying bills over the nine survey rounds",
     async () => (await read("plotly", "figures")).history[fips]));
-  panel.append(element("p", "The break in the lines marks the Cycle 8 contact-frame change.", "chart-note"));
-  const history = details(panel, "Estimates by cycle");
-  table(history, ["Place", "Cycle", "Estimate", "90% interval (%)", "Valid answers", "Effective sample", "Missing answers"],
+  const history = details(panel, "See the numbers for each survey round");
+  table(history, ["Place", "Survey round", "Estimate", "Uncertainty range (%)", "Usable answers", "Effective sample size", "Missing or unusable"],
     data.filter(row => geography.includes(row.state_fips)).map(row =>
-      [row.state_name, String(row.cycle), estimateText(row), ...estimateFields(row)]), "Hardship estimates across cycles");
+      [row.state_name, String(row.cycle), estimateText(row), ...estimateFields(row)]), "Trouble paying bills by survey round");
 }
 
 function surveyGroupView(panel, data, view) {
   const subtitle = names.get(state.fips) + " · " + dates(state.cycle);
   const control = element("div", "", "local-controls");
-  let rows, label, description, heading, keys;
+  let rows, label, description, instructions, heading, keys;
   if (view === "work") {
-    heading = "Hardship by recent work and household income";
+    heading = "Trouble paying bills by work and income";
     rows = workRows(selected(data));
     label = units.hardship;
-    description = "Income is for the household in 2023. Recent work covers paid or profit-making work in the last seven days.";
+    description = "See how often adults had trouble paying bills, grouped by their household’s 2023 income and whether they worked for pay or profit in the past week.";
+    instructions = "Pick an income group and compare the two dots. A dot farther right means more adults had trouble paying. A row marked ‘Too little data’ has too few usable survey answers for a reliable estimate.";
     keys = workLegend;
   } else if (view === "social") {
-    heading = "Loneliness and anxiety by expense difficulty";
-    group(control, "Experience", Object.entries(outcomes).slice(0, 2), state.social, "social");
+    heading = "Loneliness and anxiety by difficulty paying bills";
+    group(control, "Show", Object.entries(outcomes).slice(0, 2), state.social, "social");
     rows = socialRows(selected(data).filter(row => row.outcome === state.social));
     label = units.social;
     description = state.social === "lonely"
-      ? "Frequent loneliness means feeling lonely usually or always. The intervals describe each group’s estimate. The group difference was not tested."
-      : "Frequent anxiety symptoms means feeling nervous, anxious or on edge more than half the days or nearly every day in the previous two weeks.";
+      ? "Compare how often adults said they usually or always felt lonely, depending on how hard it was to pay bills."
+      : "Compare how many adults felt nervous, anxious or on edge more than half the days or nearly every day in the past two weeks.";
+    instructions = "Compare the dots for the two groups. Farther right means more adults out of every 100 reported the experience. The thin lines show uncertainty for each group.";
     keys = socialLegend;
   } else {
     heading = "Loneliness and social support by age";
-    group(control, "Experience", [["lonely", outcomes.lonely], ["lack_support", outcomes.lack_support]], state.age, "age");
-    if (state.fips !== "US") group(control, "Geography shown", [[false, "U.S. only"], [true, "Compare selected state"]], state.ageState, "ageState");
+    group(control, "Show", [["lonely", outcomes.lonely], ["lack_support", outcomes.lack_support]], state.age, "age");
+    if (state.fips !== "US") group(control, "Places shown", [[false, "U.S. only"], [true, "Compare selected state"]], state.ageState, "ageState");
     const codes = [...new Set(["US", ...(state.ageState ? [state.fips] : [])])];
     rows = ["18-34", "35-64", "65+"].flatMap(age => codes.flatMap(code => selected(data, code)
       .filter(row => row.group === age && row.outcome === state.age).map(row => ({
@@ -323,14 +338,17 @@ function surveyGroupView(panel, data, view) {
         fullLabel: row.group.replace("-", "–") + " · " + row.state_name, color: code === "US" ? colors.green : colors.rust,
       }))));
     label = units.social;
-    description = "The age groups are approximate. The national pattern gives readers a point of comparison. State estimates can be too thin to show.";
+    description = state.age === "lonely"
+      ? "See how often adults in each age group said they usually or always felt lonely."
+      : "See how many adults in each age group said they got the social and emotional support they needed only sometimes, rarely or never.";
+    instructions = "Compare dots across the three age groups. A dot farther right means more adults reported the experience. Turn on the state comparison to see your state next to the U.S. for each age group.";
     keys = codes.map((code, index) => [names.get(code), index ? colors.rust : colors.green, true]);
   }
   const scope = view !== "age" ? subtitle : "United States" +
     (state.ageState && state.fips !== "US" ? " and " + names.get(state.fips) : "") + " · " + dates(state.cycle);
   scopeTitle(panel, heading, scope);
   if (control.childNodes.length) panel.append(control);
-  panel.append(element("p", description, "chart-note"));
+  chartGuide(panel, description, instructions);
   legend(panel, keys);
   const chartBlock = element("div");
   const detailBlock = element("div");
@@ -348,44 +366,50 @@ function formatLabor(row, key, kind) {
   if (kind === "decimal") return (value > 0 ? "+" : "") + value.toFixed(1);
   if (kind === "bool") return value ? "Yes" : "No";
   if (kind === "month") return value.split(";").map(code => month.format(new Date("2020-" + code + "-01"))).join(", ");
-  if (kind === "band") return value.replace("+/-", "±");
+  if (kind === "band") return value.replace("+/-", "").replace(" pp", " percentage points");
   return value;
 }
 
 function laborView(panel, data, monthly) {
   const fips = state.fips;
   const focused = data.find(row => row.state_fips === fips);
-  scopeTitle(panel, "How state labor markets changed", "BLS Local Area Unemployment Statistics · 2019–2024");
-  panel.append(element("p", "Published rates were at or below the 2019 rate in 21 of 51 jurisdictions. Use the table to compare that benchmark with changes in employment and the labor force.", "chart-note"));
+  scopeTitle(panel, "How jobs and unemployment changed", "U.S. Bureau of Labor Statistics · 2019–2024");
+  panel.append(element("h4", "Before, during and after the 2020 spike"));
   const trends = focused ? [focused] : [virginia, "22", "24"].map(code => data.find(row => row.state_fips === code));
-  const fullLegend = [...annualLegend, ["2020 annual (unadjusted)", colors.gray, true], ["2020 monthly peak (adjusted)", colors.gold, true]];
+  chartGuide(panel, focused ? "Compare " + focused.state_name + "’s full-year unemployment rates and see how high the monthly rate got in 2020."
+    : "The U.S. selection shows the three states from the story so you can compare their full-year rates and see how high their monthly rates got in 2020.",
+    "The connected marks are the 2019 and 2024 rates. Compare those first, then find the gold dot for the highest month in 2020. Farther right means higher unemployment.");
+  const fullLegend = [...annualLegend, ["2020 full year", colors.gray, true], ["Highest month of 2020", colors.gold, true]];
   legend(panel, fullLegend);
-  pythonChart(panel, node => plotlyChart(node, "Annual unemployment benchmarks and the 2020 monthly peak",
+  pythonChart(panel, node => plotlyChart(node, "Before, during and after the 2020 spike",
     async () => (await read("plotly", "figures")).benchmarks[fips]));
-  if (focused) panel.append(element("p", focused.state_name + " · Employment change " +
-    formatLabor(focused, "employment_change_persons", "number") + " people · Labor-force change " +
-    formatLabor(focused, "labor_force_change_persons", "number") + " people.", "chart-note"));
+  if (focused) panel.append(element("p", "From 2019 to 2024 in " + focused.state_name + " · Change in people working " +
+    formatLabor(focused, "employment_change_persons", "number") + " · Change in people working or looking for work " +
+    formatLabor(focused, "labor_force_change_persons", "number"), "chart-note"));
   panel.append(element("h4", "Monthly unemployment"));
+  chartGuide(panel, "Follow unemployment month by month, with seasonal patterns such as holiday hiring taken out.",
+    "Read from left to right to follow time. A higher line means higher unemployment. Look for the jump in 2020. Move over the line or open the table for a specific month.");
   const lineColors = [colors.green, colors.rust, colors.gold];
   legend(panel, trends.map((row, index) => [row.state_name, lineColors[index], true]));
   pythonChart(panel, node => bokehChart(node, "Monthly unemployment rates from 2019 to 2024",
     async () => (await read("monthly-bokeh", "figures"))[fips]));
-  const monthlyTable = details(panel, "Monthly rates");
+  const monthlyTable = details(panel, "See the unemployment rate for each month");
   const codes = trends.map(row => row.state_fips);
   const monthRows = monthly.filter(row => codes.includes(row.state_fips) && row.seasonal === "S");
-  table(monthlyTable, ["Place", "Month", "Unemployment rate (%), adjusted"],
+  table(monthlyTable, ["Place", "Month", "Unemployment rate (%)"],
     monthRows.map(row => [row.state_name, row.date.slice(0, 7), percent(row.unemployment_rate_pct)]),
     "Seasonally adjusted monthly unemployment rates");
 
-  panel.append(element("h4", "Compare all jurisdictions"));
+  panel.append(element("h4", "Compare all 50 states and D.C."),
+    element("p", "In 21 of 51 places, the 2024 unemployment rate was the same as or lower than in 2019. Select a column title to sort, or use the menus to narrow the list. Scroll sideways to see more columns.", "chart-note"));
   const tableControls = element("div", "", "local-controls");
   const results = element("div");
   const flags = [
-    ["all", "All jurisdictions"], ["published_rate_at_or_below_2019", "2024 rate at or below 2019"],
-    ["exact_published_tie", "Exact published ties"], ["band", "Within ±0.1 percentage points"],
-    ["rate_down_but_employment_down", "Rate and employment fell"], ["rate_down_but_labor_force_down", "Rate and labor force fell"],
+    ["all", "All 50 states and D.C."], ["published_rate_at_or_below_2019", "2024 rate at or below 2019"],
+    ["exact_published_tie", "2019 and 2024 rates match"], ["band", "Within 0.1 percentage points"],
+    ["rate_down_but_employment_down", "Rate and number working fell"], ["rate_down_but_labor_force_down", "Rate and labor force fell"],
   ];
-  dropdown(tableControls, "Show jurisdictions", flags, state.laborFilter, value => { state.laborFilter = value; refreshTable(); });
+  dropdown(tableControls, "Show places", flags, state.laborFilter, value => { state.laborFilter = value; refreshTable(); });
   const metrics = laborFields.filter(([, , kind]) => ["percent", "number", "decimal"].includes(kind)).map(([key, text]) => [key, text]);
   dropdown(tableControls, "Filter by a measure", metrics, state.rangeMetric, value => {
     state.rangeMetric = value;
@@ -417,9 +441,9 @@ function laborView(panel, data, monthly) {
       const order = typeof first === "string" ? first.localeCompare(second) : Number(first) - Number(second);
       return (descending ? -order : order) || a.state_name.localeCompare(b.state_name);
     });
-    results.replaceChildren(element("p", rows.length + " jurisdictions shown", "chart-note"));
+    results.replaceChildren(element("p", rows.length + " places shown", "chart-note"));
     if (!rows.length) {
-      results.append(element("p", "No jurisdictions match. Change the filter or clear the range."));
+      results.append(element("p", "No places match. Change the filter or clear the range."));
       return;
     }
     const headings = laborFields.map(([key, label]) => {
@@ -438,7 +462,7 @@ function laborView(panel, data, monthly) {
       values: laborFields.map(([key, _, kind]) => formatLabor(row, key, kind)) })), "Sortable labor-market comparisons", true);
   }
   refreshTable();
-  panel.append(element("p", "The ±0.1-point band describes how close published rates are. The at-or-below benchmark compares the published rates directly. Source: U.S. Bureau of Labor Statistics.", "chart-note"));
+  panel.append(element("p", "A percentage point is the difference between two percentages. For example, going from 2.8% to 2.9% is a rise of 0.1 percentage points.", "chart-note"));
 }
 
 function rank(values) {
@@ -468,19 +492,23 @@ function spearman(rows) {
 
 function scatterView(panel, data) {
   const rows = data.filter(row => row.cycle === state.cycle).map(labelHardship).map(row => ({
-    ...row, fullLabel: row.state_name + " · Aligned unemployment " + percent(row.laus_aligned_unemployment_rate_pct),
+    ...row, fullLabel: row.state_name + " · Unemployment " + percent(row.laus_aligned_unemployment_rate_pct),
   }));
   const rho = spearman(rows.filter(row => !row.suppressed));
-  scopeTitle(panel, "Unemployment and hardship across states", "50 states and D.C. · " + dates(state.cycle));
-  panel.append(element("p", "Each dot is one jurisdiction. The rank correlation is " + rho.toFixed(2) +
-    " for this cycle. Values near zero indicate little consistency in the ordering across the two measures.", "chart-note"));
+  scopeTitle(panel, "Unemployment and trouble paying bills across states", "50 states and D.C. · " + dates(state.cycle));
+  chartGuide(panel, "See whether places with higher unemployment also had more adults who struggled to pay bills around the same time.",
+    "Each dot is a state or D.C. Farther right means higher unemployment. Higher up means more adults struggled to pay. Look for a pattern across the dots, or select one to see the numbers for that place.");
+  if (state.fips !== "US") legend(panel, [[names.get(state.fips), colors.rust, true], ["Other places", colors.green, true]]);
   const chartBlock = element("div"), detailBlock = element("div");
   panel.append(chartBlock, detailBlock);
   const onSelect = reliability(detailBlock, rows, false, rows.find(row => row.state_fips === state.fips));
   chart(chartBlock, (node, width) => scatter(node, width, rows, {
-    title: "Aligned unemployment and weighted hardship by jurisdiction", onSelect, state: state.fips,
+    title: "Unemployment rates and trouble paying bills in each state and D.C.", onSelect, state: state.fips,
   }), true);
-  panel.append(element("p", "This is an exploratory comparison between statewide measures. Survey dates and monthly labor data were aligned approximately. Sources: Census HPS and BLS LAUS.", "chart-note"));
+  const comparison = details(panel, "How closely do the two measures line up?");
+  comparison.append(element("p", "The rank correlation is " + rho.toFixed(2) +
+    " for these dates. It compares the order of places on the two measures. Close to 1 means the orders are similar, close to −1 means they’re reversed, and close to zero means the orders line up poorly.", "chart-note"));
+  panel.append(element("p", "The unemployment rates are matched to roughly the same dates as the survey. This chart compares whole states, so it can’t tell us whether an individual adult who had trouble paying was also unemployed.", "chart-note"));
 }
 
 const views = {
@@ -498,11 +526,11 @@ async function render(focusTag) {
   const [file, variables] = views[view];
   select("cycle").disabled = view === "labor";
   select("selection").textContent = names.get(state.fips) + " · " +
-    (view === "labor" ? "Labor-market data, 2019–2024" : "Cycle " + state.cycle + " · " + dates(state.cycle));
+    (view === "labor" ? "Jobs and unemployment, 2019–2024" : "Round " + state.cycle + " · " + dates(state.cycle));
   panel.setAttribute("aria-busy", "true");
   try {
-    const [data, dictionary, extra] = await Promise.all([
-      read(file), read("site_data_dictionary"), read(view === "labor" ? "monthly_unemployment" : "missingness"),
+    const [data, extra] = await Promise.all([
+      read(file), read(view === "labor" ? "monthly_unemployment" : "missingness"),
     ]);
     if (version !== renderVersion) return;
     cleanup.forEach(stop => stop());
@@ -512,7 +540,7 @@ async function render(focusTag) {
     else if (view === "labor") laborView(panel, data, extra);
     else if (view === "scatter") scatterView(panel, data);
     else surveyGroupView(panel, data, view);
-    if (variables.length) surveyContext(panel, dictionary, extra, variables);
+    if (variables.length) surveyContext(panel, extra, variables);
     if (focusTag) panel.querySelector('[data-focus="' + focusTag + '"]')?.focus();
   } catch (error) {
     if (version !== renderVersion) return;
@@ -532,7 +560,7 @@ async function explorer() {
   names = new Map(hardship.map(row => [row.state_fips, row.state_name]));
   const codes = [...names].sort((a, b) => a[0] === "US" ? -1 : b[0] === "US" ? 1 : a[1].localeCompare(b[1]));
   options(select("state"), codes, state.fips);
-  options(select("cycle"), cycles.map(row => [row.cycle, "Cycle " + row.cycle + " · " + dates(row.cycle)]), state.cycle);
+  options(select("cycle"), cycles.map(row => [row.cycle, "Round " + row.cycle + " · " + dates(row.cycle)]), state.cycle);
   select("state").disabled = false;
   select("cycle").disabled = false;
   select("state").onchange = event => { state.fips = event.target.value; render(); };

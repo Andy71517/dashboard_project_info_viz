@@ -92,9 +92,9 @@ export function horizontal(node, width, rows, settings) {
       .attr("fill", row => row.color ?? colors.green).attr("stroke", "#fffef9");
   }
   marks.filter(row => !Number.isFinite(value(row))).append("text").attr("class", "measure-label focus-target")
-    .attr("x", left + 5).attr("y", 4).text(row => row.suppressed ? "Suppressed" : "Unavailable");
+    .attr("x", left + 5).attr("y", 4).text(row => row.suppressed ? "Too little data" : "Unavailable");
   activate(marks, onSelect, row => row.label + ", " +
-    (row.suppressed ? "suppressed, " + row.suppression_reason : count ? integer(value(row)) + " adults" : percent(value(row))));
+    (row.suppressed ? "too little survey data" : count ? integer(value(row)) + " adults" : percent(value(row))));
 }
 
 export function scatter(node, width, rows, settings) {
@@ -110,9 +110,9 @@ export function scatter(node, width, rows, settings) {
     .call(d3.axisLeft(y).ticks(5).tickFormat(number => number + "%"));
   svg.append("g").attr("class", "axis").attr("transform", "translate(0," + bottom + ")")
     .call(d3.axisBottom(x).ticks(6).tickFormat(number => number + "%"));
-  svg.append("text").attr("class", "measure-label").attr("x", left).attr("y", 14).text("Adults reporting hardship (%)");
+  svg.append("text").attr("class", "measure-label").attr("x", left).attr("y", 14).text("Adults having trouble paying (%)");
   svg.append("text").attr("class", "measure-label").attr("x", (left + right) / 2).attr("y", height - 7)
-    .attr("text-anchor", "middle").text("Aligned unemployment rate (%)");
+    .attr("text-anchor", "middle").text("Unemployment rate (%)");
   const dots = svg.selectAll("g.state-mark").data(data, row => row.state_fips).join("g")
     .attr("transform", row => "translate(" + x(row.laus_aligned_unemployment_rate_pct) + "," + y(row.pct) + ")");
   dots.append("circle").attr("r", 12).attr("fill", "transparent");
@@ -120,6 +120,6 @@ export function scatter(node, width, rows, settings) {
     .attr("fill", row => row.state_fips === settings.state ? colors.rust : colors.green)
     .attr("stroke", "#fffef9").attr("opacity", row => row.state_fips === settings.state ? 1 : .77);
   dots.filter(row => row.state_fips === settings.state).raise();
-  activate(dots, settings.onSelect, row => row.state_name + ", hardship " + percent(row.pct) +
+  activate(dots, settings.onSelect, row => row.state_name + ", trouble paying bills " + percent(row.pct) +
     ", unemployment " + percent(row.laus_aligned_unemployment_rate_pct));
 }

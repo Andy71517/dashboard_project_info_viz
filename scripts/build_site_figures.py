@@ -77,7 +77,7 @@ def story_figures(hardship, labor):
     article_chart("story-hardship",
                   [row(overview[code], overview[code]["state_name"], color)
                    for code, color in [("US", GREEN), (VIRGINIA, RUST)]],
-                  55, "Adults reporting hardship (%)", bars=True, labels=True)
+                  55, "Adults having trouble paying (%)", bars=True, labels=True)
     work_rows = {entry["group"]: entry for entry in read("work_income")
                  if entry["cycle"] == LATEST and entry["state_fips"] == "US"}
     article_chart("story-work", [
@@ -85,14 +85,14 @@ def story_figures(hardship, labor):
         for band in ("Under $50k", "$50k-$99,999", "$100k+")
         for work, label, color in [("Worked in last 7 days", "Worked", GREEN),
                                    ("Did not work in last 7 days", "No work", GRAY)]
-    ], 65, "Adults reporting hardship (%)")
+    ], 65, "Adults having trouble paying (%)")
     social_rows = [entry for entry in read("social_by_hardship")
                    if entry["cycle"] == LATEST and entry["state_fips"] == "US"]
     article_chart("story-social", [
         row(next(entry for entry in social_rows if entry["outcome"] == metric and entry["group"] == group),
             f"{label} · {short}", color)
         for metric, label in [("lonely", "Loneliness"), ("frequent_anxiety", "Anxiety")]
-        for group, short, color in [("Somewhat/very difficult", "Hardship", RUST),
+        for group, short, color in [("Somewhat/very difficult", "Trouble paying", RUST),
                                     ("Not at all/a little difficult", "Little or none", GREEN)]
     ], 34, "Adults reporting this experience (%)")
     fig, ax = plt.subplots(figsize=(8.3, 2.55), layout="constrained")
@@ -105,7 +105,7 @@ def story_figures(hardship, labor):
         ax.scatter(old, i, color=GREEN, s=46, label="2019" if i == 0 else None, zorder=3)
         ax.scatter(new, i, color=RUST, marker="s", s=35, label="2024" if i == 0 else None, zorder=4)
     ax.set(yticks=range(len(places)), yticklabels=[place["state_name"] for place in places], xlim=(0, 5.5),
-           xlabel="Annual unemployment rate (%, unadjusted)")
+           xlabel="Full-year unemployment rate (%)")
     ax.xaxis.set_major_formatter(lambda x, _: f"{x:g}%")
     ax.invert_yaxis()
     ax.set_axisbelow(True)
@@ -133,16 +133,16 @@ def plotly_options(hardship, labor):
                 series.append(go.Scatter(x=[item["cycle"] for item in group], y=[item["pct"] for item in group],
                                          mode="lines+markers", name=group[0]["state_name"],
                                          line_color=GREEN if selected == "US" else RUST,
-                                         hovertemplate="Cycle %{x}: %{y:.1f}%<extra>%{fullData.name}</extra>"))
-        history[code] = spec(series, height=265, xaxis=dict(title="2024 survey cycle", dtick=1, range=[.7, 9.3]),
-                             yaxis=dict(title="Adults reporting hardship (%)", ticksuffix="%", range=[0, 60], gridcolor=GRID),
+                                         hovertemplate="Round %{x} · %{y:.1f}%<extra>%{fullData.name}</extra>"))
+        history[code] = spec(series, height=265, xaxis=dict(title="2024 survey round", dtick=1, range=[.7, 9.3]),
+                             yaxis=dict(title="Adults having trouble paying (%)", ticksuffix="%", range=[0, 60], gridcolor=GRID),
                              shapes=[dict(type="line", x0=7.5, x1=7.5, y0=0, y1=1, yref="paper",
                                           line=dict(color=GRAY, dash="dot"))])
     fields = [
-        ("rate_2019_pct", GREEN, "2019 annual", "circle"),
-        ("rate_2024_pct", RUST, "2024 annual", "square"),
-        ("rate_2020_annual_pct", GRAY, "2020 annual", "circle"),
-        ("peak_2020_monthly_sa_pct", GOLD, "2020 monthly peak", "circle"),
+        ("rate_2019_pct", GREEN, "2019 full year", "circle"),
+        ("rate_2024_pct", RUST, "2024 full year", "square"),
+        ("rate_2020_annual_pct", GRAY, "2020 full year", "circle"),
+        ("peak_2020_monthly_sa_pct", GOLD, "Highest month of 2020", "circle"),
     ]
     by_code = {row["state_fips"]: row for row in labor}
     benchmarks = {}
@@ -170,7 +170,7 @@ def monthly_bokeh(monthly):
         keys = [code] if code != "US" else [VIRGINIA, "22", "24"]
         chart = figure(x_axis_type="datetime", height=265, sizing_mode="stretch_width",
                        toolbar_location="above", tools="xpan,xwheel_zoom,reset", active_scroll=None, x_axis_label="Month, 2019–2024",
-                       y_axis_label="Unemployment rate (%, adjusted)", background_fill_color=PAPER,
+                       y_axis_label="Unemployment rate (%)", background_fill_color=PAPER,
                        border_fill_color=PAPER, outline_line_color=None, y_range=(0, max(
                            row["unemployment_rate_pct"] for key in keys for row in by_code[key]) * 1.12))
         chart.yaxis.formatter = NumeralTickFormatter(format="0")

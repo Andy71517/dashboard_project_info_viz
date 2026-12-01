@@ -48,7 +48,10 @@ h1 { margin: .65rem 0 1.05rem; font: 700 clamp(3.35rem, 9vw, 7.4rem)/.91 var(--s
 .lead-figure { margin-top: 0; background: var(--pale); border-color: var(--green); }
 .figure-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem 1.3rem; flex-wrap: wrap; }
 .figure-head h2 { font: 700 clamp(1.65rem, 4vw, 2.65rem)/1.14 var(--serif); letter-spacing: -.045em; }
-figcaption, .chart-note { font-size: .89rem; color: var(--muted); line-height: 1.5; }
+figcaption, .chart-guide, .chart-note { font-size: .89rem; color: var(--muted); line-height: 1.5; }
+.chart-guide { max-width: 46rem; margin: .45rem 0 .7rem; }
+.read-chart { margin-top: .35rem; }
+.read-chart strong { color: var(--ink); }
 figcaption small { display: block; margin-top: .38rem; font-size: .77rem; }
 .chart { width: 100%; min-width: 0; margin: .7rem 0 .35rem; }
 .story-chart img { display: block; width: 100%; height: auto; }
@@ -107,6 +110,7 @@ details p, details .table-region { margin-top: .5rem; }
 .negative { color: var(--accent); }
 .methods { padding-top: 4rem; padding-bottom: 3.5rem; }
 .methods .eyebrow { margin-bottom: .45rem; }
+.methods details + h2 { margin-top: 2rem; }
 .source-links { padding-left: 1.2rem; }
 .page-footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .84rem; }
 .load-error { padding: .65rem; background: #f7eee6; color: #723320; font-size: .92rem; }

@@ -78,7 +78,7 @@ export function groupSpec(base, rows, label) {
       xaxis: { title: { text: label }, ticksuffix: "%", range: [0, Math.min(100,
         Math.max(10, ...visible.map(({ row }) => row.ci90_upper)) * 1.12)], gridcolor: "#dce1d7", fixedrange: true },
       annotations: rows.flatMap((row, index) => row.suppressed ? [{
-        xref: "paper", x: .025, y: index, text: "Suppressed", showarrow: false, xanchor: "left",
+        xref: "paper", x: .025, y: index, text: "Too little data", showarrow: false, xanchor: "left",
       }] : []),
     },
   };
