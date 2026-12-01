@@ -92,7 +92,8 @@ export function horizontal(node, width, rows, settings) {
       .attr("fill", row => row.color ?? colors.green).attr("stroke", "#fffef9");
   }
   if (short) {
-    valid.append("text").attr("class", "mark-label").attr("x", row => Math.min(width - 45, x(value(row)) + 9))
+    valid.append("text").attr("class", "mark-label").attr("x", row =>
+      Math.min(width - 45, x(Math.max(value(row), count ? 0 : row.ci90_upper ?? 0)) + 8))
       .attr("y", 11).text(row => count ? integer(value(row)) : percent(value(row)));
   }
   marks.filter(row => !Number.isFinite(value(row))).append("text").attr("class", "measure-label focus-target")

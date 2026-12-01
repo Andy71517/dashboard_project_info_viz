@@ -14,4 +14,6 @@ The site uses the JSON files exported from the revised notebook. The browser rea
 
 These are automated DOM checks. Real-browser visual checks at desktop and mobile sizes, checks with a second browser, and a public Pages visit are pending. The team’s separate manual review of 20 source cases is complete. [Review record](LOCAL_VALIDATION.md)
 
+The first GitHub Actions run reached the Pages setup step and GitHub reported that it could not find a Pages site for this repository. Select **GitHub Actions** under **Settings > Pages > Build and deployment**, then rerun **Publish data story**. After the run succeeds, open the live URL and check that the charts and filters load. [First deployment run](https://github.com/Andy71517/dashboard_project_info_viz/actions/runs/46701139908)
+
 The state map, state timeline small multiples, and filtered downloads were optional in the requirements. The site gives readers a sorted state chart, one monthly timeline view, and the public source files. The table displays and filters the published-rate benchmark and the close-rate band separately.
