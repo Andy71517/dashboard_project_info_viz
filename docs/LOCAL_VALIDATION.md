@@ -2,7 +2,7 @@
 
 ## December 1, 2026 Part 3 notebook revision
 
-The [revised notebook](../notebooks/COVID_Recovery_Step0.ipynb) was executed locally against the original fingerprint-verified inputs. It reproduced 610,755 HPS responses, 8,892 aggregate rows, and 459 matched state-cycle rows with zero unmatched keys. All 20 automated case comparisons passed. The separate human review remains pending.
+The [revised notebook](../notebooks/COVID_Recovery_Step0.ipynb) was executed locally against the original fingerprint-verified inputs. It reproduced 610,755 HPS responses, 8,892 aggregate rows, and 459 matched state-cycle rows with zero unmatched keys. All 20 automated case comparisons passed. Separately, a team member (SM) manually reviewed the 20 sampled raw-versus-processed rows in the private file on December 1, 2026 and found no discrepancies. The automated and human checks are recorded as two separate results, and the human review covers those 20 rows only.
 
 The public [site exports](../site/data/) include a dictionary, nine view files, and null estimates with explicit suppression reasons. Twenty-one of 51 jurisdictions met the published annual-rate benchmark. Virginia's annual rates were 2.8% in 2019 and 2.9% in 2024. Its Cycle 9 worked/under-$50,000 estimate is suppressed because valid n was 98, with an effective n of about 49.2.
 
@@ -38,9 +38,9 @@ This is local execution evidence. The notebook has not been run inside your Goog
 | Maximum difference from prior six-decimal CSV exports | 0.000000507; consistent with CSV rounding |
 | Prior official Census Table 6a benchmarks | Four numerator/valid-denominator comparisons reproduced within one person of published rounded totals |
 | Raw respondent fields in public exports | None; raw and private spot-check folders excluded |
-| Manual team review | Pending |
+| Manual team review (human, separate from the automated comparison) | Completed December 1, 2026 by SM: 20 of 20 sampled rows checked, no discrepancies; added after the November 10 baseline run |
 
-The 20-case comparison is automated. The private table is generated when you run the notebook; review it in your own workspace and record the human review separately. It is intentionally absent from this package.
+The 20-case comparison is automated. The private table is generated when you run the notebook and is intentionally absent from this package. The team's human review of it was completed afterwards (see the table above) and is recorded separately.
 
 ## Preliminary findings for discussion
 
@@ -57,4 +57,4 @@ The notebook includes exact original URLs and input fingerprints. The briefing Z
 
 ## AI disclosure
 
-AI wrote and ran the notebook, checked its outputs against the previous verified preparation, reproduced four previously checked publisher-table benchmarks, generated the figures, inspected the six rendered figures, and wrote the walkthrough. The team has not yet manually reviewed the 20 cases or approved the interpretation. No stakeholder dialogue has been invented.
+AI wrote and ran the notebook, checked its outputs against the previous verified preparation, reproduced four previously checked publisher-table benchmarks, generated the figures, inspected the six rendered figures, and wrote the walkthrough. After this baseline run, a team member (SM) manually reviewed the 20 sampled cases on December 1, 2026 and found no discrepancies. The team has not separately approved the interpretation. No stakeholder dialogue has been invented.

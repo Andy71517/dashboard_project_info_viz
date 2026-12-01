@@ -67,7 +67,7 @@ The main processing cell takes the longest. Wait for it to finish. A traceback m
 
 The code selects 20 random records from the full HPS pool using a fixed seed. It rereads their original source rows and compares them with the processed values. The public `spotcheck_20_summary.csv` reports pass/fail results without respondent details.
 
-Open **private_checks/spotcheck_20_raw_vs_processed.csv** in your own project folder. Use the notebook's variable table to check the original codes and their cleaned meanings. Have a teammate review the cases and record their initials, date, and any discrepancies in your private copy. The file starts with **Pending team review**; the notebook does not claim that a human has already checked it.
+Open **private_checks/spotcheck_20_raw_vs_processed.csv** in your own project folder. Use the notebook's variable table to check the original codes and their cleaned meanings. Have a teammate review the cases and record their initials, date, and any discrepancies in your private copy. The file always starts with **Pending team review**; the notebook does not claim that a human has already checked it. The team's own review of the 20 sampled cases was completed by SM on December 1, 2026 with no discrepancies; that result is recorded in the README and [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md), not in the generated file.
 
 Keep that detailed table private. The downloadable briefing ZIP excludes it and all raw microdata.
 
@@ -122,4 +122,4 @@ We can now describe patterns and ask stakeholders what decisions they need to ma
 
 ## What was verified
 
-See **[LOCAL_VALIDATION.md](LOCAL_VALIDATION.md)** in this folder for the actual local run results. The notebook is built for Colab and was executed locally against the audited original files. Execution in your Google account and manual team review remain your next steps.
+See **[LOCAL_VALIDATION.md](LOCAL_VALIDATION.md)** in this folder for the actual local run results. The notebook is built for Colab and was executed locally against the audited original files. The team has since run the notebook in Colab and completed the manual 20-case review (see LOCAL_VALIDATION.md).
