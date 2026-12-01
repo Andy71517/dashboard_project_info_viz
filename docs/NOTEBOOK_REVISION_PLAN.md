@@ -4,6 +4,8 @@ Changes to [COVID_Recovery_Step0.ipynb](../notebooks/COVID_Recovery_Step0.ipynb)
 
 Line numbers refer to the notebook file as of this writing and will shift after edits; search for the quoted text instead. Work not in the notebook is in [PART_3_WORK_PLAN.md](PART_3_WORK_PLAN.md).
 
+**Implementation status, December 1, 2026.** N1–N8 are in the executed notebook on `main`. The public export lives in [`site/data/`](../site/data/), and the local rerun and its checks are recorded in [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md). N9 depends on the team's manual case review. The optional analyses remain proposals. The task descriptions below record the original revision plan.
+
 **Ground rules for every change**
 
 - Rerun the notebook afterwards (see N4) so saved outputs, charts, captions and exports agree.

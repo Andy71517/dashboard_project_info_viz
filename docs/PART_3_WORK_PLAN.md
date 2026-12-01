@@ -1,35 +1,21 @@
 # Part 3 work plan (everything except the notebook)
 
-Ordered by priority. Notebook changes are in [NOTEBOOK_REVISION_PLAN.md](NOTEBOOK_REVISION_PLAN.md); N-numbers below refer to that document. The grading weights come from [PART_3_REQUIREMENTS.md](PART_3_REQUIREMENTS.md). The requirements and findings come from [Dashboard_Requirements.md](Dashboard_Requirements.md), [step3_requirement.md](../reports/step3_requirement.md) and the [Round 3 challenge log](../personas/round3_challenge_log.md).
+Ordered by priority. N-numbers refer to the [notebook revision plan](NOTEBOOK_REVISION_PLAN.md). Grading weights come from the [assignment requirements](PART_3_REQUIREMENTS.md). The [dashboard requirements](Dashboard_Requirements.md) contain the current website specification. The [Part 2 requirements report](../reports/step3_requirement.md) and [Round 3 challenge log](../personas/round3_challenge_log.md) record the decisions that informed it.
 
-Status today: no website, HTML, JS, CSS or Pages setup exists in the repository.
+**Status, December 1, 2026.** The full local notebook run and public JSON exports are complete. The next phase is the website implementation, browser checks, deployment, and submission package. Human case review remains pending. [Local validation](LOCAL_VALIDATION.md) · [Public site inputs](../site/data/)
 
 ---
 
 ## Priority 1: required
 
-### W1. Run the notebook and complete the human 20-row review
-- Run the notebook in your own Colab account (or locally with the nine original HPS ZIPs). Both are still marked as team tasks.
+### W1. Complete the human 20-row review
+- The full [local notebook run](LOCAL_VALIDATION.md) used the nine fingerprint-verified HPS ZIPs and the pinned BLS inputs. A teammate can run the notebook locally or in Colab to generate a private copy of the comparison table. [Run instructions](START_HERE.md)
 - Open `private_checks/spotcheck_20_raw_vs_processed.csv`. A teammate compares at least 20 original and processed rows, then records initials, date and any discrepancies (the file starts as "Pending team review").
 - Keep this file and all raw data out of the repository and the final zip.
 - Then do notebook item N9. The About-the-data section, the PDF and the AI note must not claim the review before it is done.
 
-### W2. Write the main claim and acceptance criteria
-Part 3 grades the site against the claim, default view, key interactions and acceptance criteria in your requirements ("Requirements check", 15%). The requirements do not yet contain an explicit claim or acceptance list.
-- **Main claim** (one sentence). Suggested basis from Elena's final answer: labor-market indicators and household hardship are related but distinct; recent work does not rule out hardship; hardship is associated with higher self-reported loneliness and anxiety symptoms; none of this is causal.
-- **Default view:** hardship first, Virginia, latest cycle, with a prominent link to the labor-market section.
-- **Acceptance criteria**, as a checklist that can be tested. Derive it from the must-have list and exploration tasks 1–5, for example:
-  - the first screen shows the claim and one chart before any control is used;
-  - state and cycle selectors work, Virginia is the default, and cycle dates are shown;
-  - the labor-market table sorts and filters by each listed measure, with a filter for rate-down/count-down states;
-  - the percent/count toggle updates labels and units;
-  - suppressed cells display "suppressed" with the reason and never 0;
-  - valid n, effective n, 90% interval and missingness are reachable from each HPS view;
-  - the Cycle 8 note appears on every cycle view;
-  - at least two D3 charts, each with title, labeled axes with units and legend where needed;
-  - no wording that says "recovered", "causes", "diagnosis", "significant rank" or "client demand".
-- **Deviation log:** record anything from the requirements you change or skip (for example nice-to-have features) with the reason. This is how "changes justified" is earned.
-- Keep one canonical copy: [Dashboard_Requirements.md](Dashboard_Requirements.md) and [step3_requirement.md](../reports/step3_requirement.md) currently duplicate each other.
+### W2. Use the documented claim and acceptance criteria
+The current [dashboard requirements](Dashboard_Requirements.md#7-website-acceptance-checklist) record the claim, default explorer view, and test checklist. Part 3 grades the site against those requirements. Record any deviations and their reasons during implementation for the final PDF.
 
 ### W3. Confirm assignment details with the instructor
 - The Elena interview was an AI-simulated review. The challenge log says any instructor-specific transcript requirement is a separate responsibility, so confirm it is acceptable and label it as simulated everywhere.
@@ -40,14 +26,13 @@ Part 3 grades the site against the claim, default view, key interactions and acc
 - Use GitHub Pages (Actions workflow or a `gh-pages` branch). Check that the repository can publish Pages and that visitors can open it.
 - Load data with relative URLs only; nothing may point to your computer. Test locally with `python -m http.server` because `fetch` does not work from `file://`.
 
-### W5. Build the site data from notebook export N1
-- Copy the N1 output into `site/data/`.
-- Spot-check against sources: national Cycle 9 loneliness 21.0 vs 8.2, anxiety 26.9 vs 9.7, worked/under-$50k hardship 55.8; Virginia 2.8 → 2.9, Virginia valid n 98 and effective n ≈ 49.2; 21 of 51; Virginia loneliness 25.7 vs 6.4 and anxiety 33.8 vs 7.4 (Cycle 9).
-- Keep page load fast: files should be small and loaded only for the visible view.
+### W5. Wire the verified notebook exports into the site
+- The nine view files and dictionary are already in [`site/data/`](../site/data/). Load the opening chart's data first and load the other view files as readers reach those sections. [Data layout](DATA_AND_SOURCES.md#public-dashboard-inputs)
+- Repeat the source spot checks in the rendered views. For Cycle 9, check U.S. hardship 37.1%, recent workers under $50,000 55.8%, loneliness 21.0% vs. 8.2%, and frequent anxiety symptoms 26.9% vs. 9.7%. Check Virginia's suppressed work/income cell (valid n 98, effective n about 49.2), Virginia's annual rates of 2.8% and 2.9%, and the annual benchmark count of 21 out of 51.
 
 ### W6. Build the story (20%)
 An opening sequence of three or four short text-plus-chart steps, understandable without touching controls. Suggested order:
-1. Hardship is common: national weighted share with difficulty paying expenses, with the definition.
+1. Start with the national Cycle 9 hardship estimate (37.1%) and define the measure as somewhat or very difficult to pay usual household expenses.
 2. Recent work does not rule it out: national work × income chart (about 55.8% for recent workers under $50,000).
 3. Unemployment alone is not enough: the weak state-level association and the labor-market table (Virginia 2.8 → 2.9; states with lower rates but fewer people employed, for example Louisiana and Maryland).
 4. Hardship goes with higher self-reported loneliness and anxiety symptoms, with the not-causal note.
@@ -91,9 +76,9 @@ Every chart needs a title, labeled axes with units, a legend where needed, a cle
 - **AI-use note** at the end of the PDF. Use the existing README paragraph as a starting point and cover: LLM-assisted research, code, notebook, documentation and site code; the LLM persona interviews (Maya and Jordan via HOKIEAI ONEchat, Elena simulated); what the team verified itself and what was only checked by automated tests.
 
 ### W12. Update repository documentation
-- [README.md](../README.md): remove "The dashboard has not been built" and "no dashboard has been implemented", add the live URL and the site folder to the contents table, and update the human-review status from W1.
-- Update [START_HERE.md](START_HERE.md) and [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md) where they refer to review status or the notebook outputs changed in N-items.
-- Run the repository check scripts and update any that assume there is no site.
+- The [README](../README.md), [notebook walkthrough](START_HERE.md), [data guide](DATA_AND_SOURCES.md), and [validation notes](LOCAL_VALIDATION.md) document the pre-build state.
+- After deployment, add the live URL, local site startup instructions, and submission locations to the README. Record the human-review status when the team completes W1.
+- Rerun the repository checks and link the website test results from the documentation.
 
 ---
 
