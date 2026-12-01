@@ -17,9 +17,9 @@ Ordered by priority. N-numbers refer to the [notebook revision plan](NOTEBOOK_RE
 ### W2. Use the documented claim and acceptance criteria
 The current [dashboard requirements](Dashboard_Requirements.md#7-website-acceptance-checklist) record the claim, default explorer view, and test checklist. Part 3 grades the site against those requirements. Record any deviations and their reasons during implementation for the final PDF.
 
-### W3. Confirm assignment details with the instructor
-- The Elena interview was an AI-simulated review. The challenge log says any instructor-specific transcript requirement is a separate responsibility, so confirm it is acceptable and label it as simulated everywhere.
-- Confirm the presentation date and what "live on the day" means for hosting.
+### W3. Confirm assignment details with the instructor (confirmed)
+- The AI persona interviews (Maya, Jordan and Elena) are acceptable. They were always meant to be AI role-play. Keep labeling the Elena review as simulated everywhere.
+- GitHub Pages is allowed. The site must be reachable from a public link. It does not need to stay online after the presentation.
 
 ### W4. Choose hosting and repository layout
 - Put the site in its own folder (for example `site/` with `index.html`, `css/`, `js/`, `data/`), not in `docs/`, which holds project documents.
