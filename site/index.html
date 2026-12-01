@@ -30,13 +30,26 @@
       </header>
       <figure class="figure wide lead-figure" aria-labelledby="lead-title">
         <div class="figure-head">
-          <div><p class="eyebrow">Difficulty paying expenses</p><h2 id="lead-title">More than one in three</h2></div>
+          <div><p class="eyebrow">Financial hardship and social well-being</p><h2 id="lead-title">The gap follows people across both measures</h2></div>
           <p class="date-label">August 20 to September 16, 2024</p>
         </div>
-        <div class="chart story-chart"><picture><source media="(max-width: 37rem)" srcset="./figures/story-hardship-narrow.png"><img src="./figures/story-hardship.png" alt="Two bars show 37.1% for the United States and 34.8% for Virginia."></picture></div>
+        <div class="story-comparison-grid">
+          <article class="social-wellness-card">
+            <h3>Social wellness by difficulty paying</h3>
+            <div class="legend"><span><i style="--series:#9a432f"></i>Struggled to pay</span><span><i style="--series:#28594d"></i>Little or no difficulty</span></div>
+            <div class="chart" id="lead-social-bars"></div>
+          </article>
+          <article>
+            <h3>How states compare with the nation</h3>
+            <div class="double-scatter-grid">
+              <article><h4>Gap in loneliness</h4><div class="chart" id="lead-scatter-lonely"></div></article>
+              <article><h4>Gap in anxiety</h4><div class="chart" id="lead-scatter-anxiety"></div></article>
+            </div>
+          </article>
+        </div>
         <figcaption>
-          <p><strong>About 37 in every 100 adults nationwide and 35 in every 100 in Virginia</strong> said paying their usual expenses was somewhat or very difficult.</p>
-          <p class="read-chart"><strong>How to read it.</strong> A longer bar means a larger share of adults had trouble paying. The thin line at the end shows how much the estimate might vary because the Census surveyed a sample of adults. A longer thin line means more uncertainty.</p>
+          <p><strong>Adults who struggled to pay reported loneliness and anxiety more often.</strong> In both state-level plots, the horizontal axis shows a state’s hardship gap from the U.S.; the vertical axis shows the gap between adults with trouble paying and adults with little or no trouble.</p>
+          <p class="read-chart"><strong>How to read it.</strong> On the bar chart, a longer bar means a larger share reported loneliness or anxiety. In each scatterplot, farther right means the state had more financial hardship than the U.S.; farther up means the social gap was larger.</p>
           <small>U.S. Census Bureau, Household Pulse Survey.</small>
         </figcaption>
       </figure>
@@ -50,10 +63,10 @@
         <figure class="figure wide">
           <h3>Who had trouble paying for everyday expenses?</h3>
           <p class="figure-sub">United States · August 20 to September 16, 2024</p>
-          <div class="chart story-chart"><picture><source media="(max-width: 37rem)" srcset="./figures/story-work-narrow.png"><img src="./figures/story-work.png" alt="Six estimates by income and recent work. The highest estimate is 55.8% among recent workers in households below $50,000." loading="lazy"></picture></div>
+          <div class="legend"><span><i style="--series:#28594d"></i>Worked in the last seven days</span><span><i style="--series:#818c7d"></i>Did not work in the last seven days</span></div>
+          <div class="chart" id="work-a1"></div>
           <figcaption>
-            <p>The chart groups adults by how much their household made in 2023 and whether they worked for pay or profit in the past week.</p>
-            <p class="read-chart"><strong>How to read it.</strong> A dot farther right means more adults out of every 100 had trouble paying. Follow the darker dots from the lowest income group to the highest. The lighter dots show adults who didn’t work that week, a group that can include retirees and others who weren’t looking for work.</p>
+            <p class="read-chart"><strong>How to read it.</strong> Longer bars mean a larger share of adults in that income and work group had trouble paying. Compare across the 0% to 100% scale, and follow the thin lines for each estimate’s 90% uncertainty range.</p>
             <small>U.S. Census Bureau, Household Pulse Survey.</small>
           </figcaption>
         </figure>
@@ -82,16 +95,6 @@
           <h2>People struggling with bills also felt lonely or anxious more often</h2>
           <p>In the last survey round, <strong>21.0%</strong> of U.S. adults struggling to pay their usual expenses said they felt lonely usually or always. Among adults with little or no trouble paying, the share was <strong>8.2%</strong>. Feeling nervous, anxious or on edge most days was also more common among adults struggling to pay, at <strong>26.9%</strong> compared with <strong>9.7%</strong>.</p>
         </div>
-        <figure class="figure wide">
-          <h3>Loneliness and anxiety among adults with and without trouble paying bills</h3>
-          <p class="figure-sub">United States · August 20 to September 16, 2024</p>
-          <div class="chart story-chart"><picture><source media="(max-width: 37rem)" srcset="./figures/story-social-narrow.png"><img src="./figures/story-social.png" alt="In both rows, the adults with trouble paying bills reported loneliness or anxiety symptoms more often." loading="lazy"></picture></div>
-          <figcaption>
-            <p>The survey asked separately about loneliness and anxiety symptoms. The groups may also differ in other ways, such as income.</p>
-            <p class="read-chart"><strong>How to read it.</strong> Compare the two dots for loneliness, then do the same for anxiety. In both pairs, the dot for adults struggling to pay is farther right. The thin lines show the uncertainty around each estimate.</p>
-            <small>U.S. Census Bureau, Household Pulse Survey.</small>
-          </figcaption>
-        </figure>
       </section>
     </article>
 

@@ -114,7 +114,13 @@ details p, details .table-region { margin-top: .5rem; }
 .source-links { padding-left: 1.2rem; }
 .page-footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .84rem; }
 .load-error { padding: .65rem; background: #f7eee6; color: #723320; font-size: .92rem; }
-
+.story-comparison-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: start; }
+.story-comparison-grid article { min-width: 0; }
+.social-wellness-card { border: 1px solid #d6dacd; background: #faf9f3; padding: .75rem .55rem .25rem; }
+.story-comparison-grid h3 { margin: .15rem 0 .35rem; }
+.double-scatter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.double-scatter-grid article { min-width: 0; border: 1px solid #d6dacd; background: #faf9f3; padding: .55rem; }
+.double-scatter-grid h4 { margin: 0; font-size: .9rem; }
 @media (max-width: 37rem) {
   .wordmark span { display: none; }
   .hero { padding-top: 2.1rem; }
@@ -125,6 +131,11 @@ details p, details .table-region { margin-top: .5rem; }
   .selection { flex-basis: 100%; padding-bottom: 0; }
   .chart svg text { font-size: 12px; }
   .chart svg .chart-label { font-size: 11px; }
+  .double-scatter-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 56rem) {
+  .story-comparison-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

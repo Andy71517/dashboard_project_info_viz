@@ -375,7 +375,7 @@ function laborView(panel, data, monthly) {
   const focused = data.find(row => row.state_fips === fips);
   scopeTitle(panel, "How jobs and unemployment changed", "U.S. Bureau of Labor Statistics · 2019–2024");
   panel.append(element("h4", "Before, during and after the 2020 spike"));
-  const trends = focused ? [focused] : [virginia, "22", "24"].map(code => data.find(row => row.state_fips === code));
+  const trends = focused ? [focused] : [virginia, "27", "13"].map(code => data.find(row => row.state_fips === code));
   chartGuide(panel, focused ? "Compare " + focused.state_name + "’s full-year unemployment rates and see how high the monthly rate got in 2020."
     : "The U.S. selection shows the three states from the story so you can compare their full-year rates and see how high their monthly rates got in 2020.",
     "The connected marks are the 2019 and 2024 rates. Compare those first, then find the gold dot for the highest month in 2020. Farther right means higher unemployment.");
@@ -511,6 +511,132 @@ function scatterView(panel, data) {
   panel.append(element("p", "The unemployment rates are matched to roughly the same dates as the survey. This chart compares whole states, so it can’t tell us whether an individual adult who had trouble paying was also unemployed.", "chart-note"));
 }
 
+// Story-chart additions for the selected A1 and state-correlation layouts.
+const d3Story = () => window.d3;
+
+function storyCanvas(node, width, height, title) {
+  const d3 = d3Story();
+  const svg = d3.select(node).selectAll("svg").data([null]).join("svg")
+    .attr("width", width).attr("height", height).attr("viewBox", [0, 0, width, height])
+    .attr("role", "img").attr("aria-label", title);
+  svg.selectAll("*").remove();
+  return svg;
+}
+
+function storyFullBars(node, width, groups, title) {
+  const d3 = d3Story(), rows = groups.flatMap(group => group.rows);
+  const wide = width >= 560;
+  const left = Math.min(Math.round(width * (wide ? .27 : .34)), 190);
+  const bar = 20, pitch = 32, heading = 28, gap = 12;
+  const x = d3.scaleLinear([0, 100], [left, width - 10]);
+  const marks = []; let y = 4;
+  for (const group of groups) {
+    if (group.heading) { marks.push({ heading: group.heading, y: y + 13 }); y += heading; }
+    for (const row of group.rows) { marks.push({ row, y: y + pitch / 2 }); y += pitch; }
+    y += gap;
+  }
+  const axis = y - gap + 6;
+  const svg = storyCanvas(node, width, axis + 38, title);
+  for (const tick of [0, 25, 50, 75, 100]) {
+    svg.append("line").attr("x1", x(tick)).attr("x2", x(tick)).attr("y1", 0).attr("y2", axis)
+      .attr("stroke", tick === 0 || tick === 100 ? "#a7ada0" : "#dce1d7");
+    svg.append("text").attr("class", "measure-label").attr("x", x(tick)).attr("y", axis + 16)
+      .attr("text-anchor", tick === 0 ? "start" : tick === 100 ? "end" : "middle").text(tick + "%");
+  }
+  for (const mark of marks) {
+    if (mark.heading) { svg.append("text").attr("class", "mark-label").attr("x", 0).attr("y", mark.y).text(mark.heading); continue; }
+    const row = mark.row, g = svg.append("g").attr("transform", `translate(0,${mark.y})`);
+    g.append("title").text(`${row.label}: ${row.pct.toFixed(1)}%, 90% range ${row.ci90_lower.toFixed(1)}–${row.ci90_upper.toFixed(1)}%`);
+    g.append("text").attr("class", "chart-label").attr("x", left - 8).attr("y", 4).attr("text-anchor", "end").text(row.label);
+    g.append("rect").attr("x", x(0)).attr("y", -bar / 2).attr("width", x(100) - x(0)).attr("height", bar).attr("fill", "#e5e8de");
+    g.append("rect").attr("x", x(0)).attr("y", -bar / 2).attr("width", x(row.pct) - x(0)).attr("height", bar).attr("fill", row.color);
+    g.append("line").attr("x1", x(row.ci90_lower)).attr("x2", x(row.ci90_upper)).attr("y1", 0).attr("y2", 0).attr("stroke", "#202820").attr("stroke-width", 2.5);
+    g.append("line").attr("x1", x(row.ci90_lower)).attr("x2", x(row.ci90_lower)).attr("y1", -7).attr("y2", 7).attr("stroke", "#202820").attr("stroke-width", 1.5);
+    g.append("line").attr("x1", x(row.ci90_upper)).attr("x2", x(row.ci90_upper)).attr("y1", -7).attr("y2", 7).attr("stroke", "#202820").attr("stroke-width", 1.5);
+    g.append("text").attr("class", "mark-label").attr("x", x(row.pct)).attr("y", -bar / 2 - 5).attr("text-anchor", "middle").text(row.pct.toFixed(1) + "%");
+  }
+}
+
+function storyStateGapRows(hardship, social, outcome) {
+  const national = hardship.find(row => row.cycle === latest && row.state_fips === "US");
+  const socialRows = social.filter(row => row.cycle === latest);
+  return hardship.filter(row => row.cycle === latest && row.state_fips !== "US").map(place => {
+    const trouble = socialRows.find(row => row.state_fips === place.state_fips && row.outcome === outcome && row.group === "Somewhat/very difficult");
+    const noTrouble = socialRows.find(row => row.state_fips === place.state_fips && row.outcome === outcome && row.group === "Not at all/a little difficult");
+    if (!trouble || !noTrouble || trouble.suppressed || noTrouble.suppressed) return null;
+    return { code: place.state_fips, name: place.state_name, x: place.pct - national.pct, y: trouble.pct - noTrouble.pct,
+      hardship: place.pct, trouble: trouble.pct, noTrouble: noTrouble.pct };
+  }).filter(Boolean);
+}
+
+function storyDoubleScatter(node, width, rows, title, xDomain, yDomain) {
+  const d3 = d3Story();
+  const small = width < 560;
+  const height = small ? 300 : 330;
+  const left = small ? 48 : 54, right = width - 12, top = 16, bottom = height - 54;
+  const svg = storyCanvas(node, width, height, title);
+  const x = d3.scaleLinear(xDomain, [left, right]);
+  const y = d3.scaleLinear(yDomain, [bottom, top]);
+  svg.append("g").attr("class", "grid").attr("transform", `translate(${left},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(right-left)).tickFormat(() => ""));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${left},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(value => value + "%"));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${bottom})`).call(d3.axisBottom(x).ticks(small ? 5 : 7).tickFormat(value => (value > 0 ? "+" : "") + value));
+  svg.append("line").attr("class", "reference").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top).attr("y2", bottom);
+  svg.append("text").attr("class", "measure-label").attr("x", left).attr("y", 10).text("Social gap (percentage points)");
+  svg.append("text").attr("class", "measure-label").attr("x", (left + right) / 2).attr("y", height - 8).attr("text-anchor", "middle").text("Hardship gap vs. U.S.");
+  const named = new Set([virginia, "27", "13"]);
+  const ordered = [...rows].sort((a, b) => named.has(a.code) - named.has(b.code));
+  for (const row of ordered) {
+    const highlight = named.has(row.code);
+    const g = svg.append("g").attr("transform", `translate(${x(row.x)},${y(row.y)})`);
+    g.append("title").text(`${row.name}: hardship ${row.hardship.toFixed(1)}%, social gap ${row.y.toFixed(1)} points (${row.trouble.toFixed(1)} vs. ${row.noTrouble.toFixed(1)}%)`);
+    g.append("circle").attr("r", highlight ? 6.5 : 4).attr("fill", highlight ? (row.code === virginia ? colors.rust : colors.gold) : colors.green)
+      .attr("opacity", highlight ? 1 : .65).attr("stroke", "#fffef9");
+    if (highlight) g.append("text").attr("class", "dot-label").attr("x", 9).attr("y", -7).text(row.name);
+  }
+}
+
+async function storyCharts() {
+  const d3 = d3Story();
+  const [hardship, work, social] = await Promise.all([
+    read("hardship_overview"), read("work_income"), read("social_by_hardship")
+  ]);
+  const responsiveDraw = (id, draw) => {
+    const node = document.getElementById(id);
+    if (node) responsive(node, width => draw(node, width));
+  };
+
+  const latestSocial = social.filter(row => row.cycle === latest && row.state_fips === "US");
+  const socialGroups = [["Somewhat/very difficult", "Struggled to pay", colors.rust], ["Not at all/a little difficult", "Little or no difficulty", colors.green]];
+  const socialRows = [["lonely", "Felt lonely"], ["frequent_anxiety", "Felt anxious"]].map(([outcome, heading]) => ({
+    heading, rows: socialGroups.map(([group, label, color]) => {
+      const row = latestSocial.find(item => item.outcome === outcome && item.group === group);
+      return { label, pct: row.pct, ci90_lower: row.ci90_lower, ci90_upper: row.ci90_upper, color };
+    })
+  }));
+  responsiveDraw("lead-social-bars", (node, width) => storyFullBars(node, width, socialRows, "Social well-being by difficulty paying"));
+
+  const workNational = work.filter(row => row.cycle === latest && row.state_fips === "US");
+  const bands = [["Under $50k", "Under $50,000"], ["$50k-$99,999", "$50,000–$99,999"], ["$100k+", "$100,000 or more"]];
+  const workRows = bands.map(([band, heading]) => ({
+    heading: "Household income: " + heading,
+    rows: [["Worked in last 7 days", "Worked", colors.green], ["Did not work in last 7 days", "Did not work", colors.gray]].map(([status, label, color]) => {
+      const row = workNational.find(item => item.group === status + " / " + band);
+      return { label, pct: row.pct, ci90_lower: row.ci90_lower, ci90_upper: row.ci90_upper, color };
+    })
+  }));
+  responsiveDraw("work-a1", (node, width) => storyFullBars(node, width, workRows, "Trouble paying by work and income"));
+
+  const lonely = storyStateGapRows(hardship, social, "lonely");
+  const anxiety = storyStateGapRows(hardship, social, "frequent_anxiety");
+  const xValues = [...lonely, ...anxiety].map(row => row.x);
+  const yValues = [...lonely, ...anxiety].map(row => row.y);
+  const xExtent = d3.extent(xValues);
+  const yExtent = d3.extent(yValues);
+  const xDomain = [Math.floor(Math.min(-12, xExtent[0]) / 5) * 5, Math.ceil(Math.max(12, xExtent[1]) / 5) * 5];
+  const yDomain = [0, Math.ceil(Math.max(yExtent[1], 30) / 5) * 5];
+  responsiveDraw("lead-scatter-lonely", (node, width) => storyDoubleScatter(node, width, lonely, "Loneliness gap by state", xDomain, yDomain));
+  responsiveDraw("lead-scatter-anxiety", (node, width) => storyDoubleScatter(node, width, anxiety, "Anxiety gap by state", xDomain, yDomain));
+}
 const views = {
   hardship: ["hardship_overview", ["EXPNS_DIF"]],
   work: ["work_income", ["EXPNS_DIF", "ANYWORK", "INCOME"]],
@@ -580,3 +706,5 @@ explorer().catch(error => {
   select("panel").replaceChildren(element("p", "We couldn’t load the explorer. Reload the page to try again.", "load-error"));
   console.error(error);
 });
+
+storyCharts().catch(error => console.error("Could not draw the story charts", error));
