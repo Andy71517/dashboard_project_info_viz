@@ -45,75 +45,56 @@ def save_story(fig, name):
     plt.close(fig)
 
 
-def article_chart(name, rows, top, percent_label, *, bars=False, labels=False):
-    fig, ax = plt.subplots(figsize=(8.3, 1.1 + .39 * len(rows)), layout="constrained")
-    fig.patch.set_facecolor(PAPER)
+def story_bars(ax, labels, values, colors, *, limit, label, unit, intervals=None):
     ax.set_facecolor(PAPER)
     ax.set_axisbelow(True)
     ax.xaxis.grid(color=GRID)
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.spines["bottom"].set_color("#a7ada0")
-    ax.tick_params(axis="both", length=0, color=INK, labelcolor=INK)
-    for i, (label, value, low, high, color) in enumerate(rows):
-        if bars:
-            ax.barh(i, value, color=color, height=.34)
-        else:
-            ax.scatter(value, i, color=color, s=38, zorder=4, edgecolor=PAPER)
-        ax.hlines(i, low, high, color=INK, linewidth=1.25, zorder=3)
-        if labels:
-            ax.annotate(f"{value:.1f}%", (high, i), xytext=(6, 0), textcoords="offset points",
-                        va="center", color=INK, fontsize=10, fontweight="bold")
-    ax.set(yticks=range(len(rows)), yticklabels=[row[0] for row in rows], xlim=(0, top), xlabel=percent_label)
-    ax.xaxis.set_major_formatter(lambda x, _: f"{x:g}%")
+    ax.tick_params(axis="both", length=0, labelcolor=INK)
+    positions = range(len(labels))
+    ax.barh(positions, values, color=colors, height=.43)
+    for i, value in enumerate(values):
+        end = value
+        if intervals is not None:
+            low, end = intervals[i]
+            ax.hlines(i, low, end, color=INK, linewidth=1.25)
+        ax.annotate(f"{value:.1f}{unit}", (end, i), xytext=(6, 0), textcoords="offset points",
+                    va="center", color=INK, fontsize=10, fontweight="bold")
+    ax.set(yticks=positions, yticklabels=labels, xlim=(0, limit), xlabel=label)
+    ax.xaxis.set_major_formatter(lambda tick, _: f"{tick:g}{unit}")
     ax.invert_yaxis()
-    save_story(fig, name)
 
 
-def story_figures(hardship, labor):
-    def row(record, label, color):
-        return label, record["pct"], record["ci90_lower"], record["ci90_upper"], color
+def story_figures(hardship):
+    social = {(row["state_fips"], row["outcome"], row["group"]): row
+              for row in read("social_by_hardship") if row["cycle"] == LATEST}
+    trouble = "Somewhat/very difficult"
+    little = "Not at all/a little difficult"
+    outcomes = [("lonely", "Loneliness"), ("frequent_anxiety", "Anxiety symptoms")]
+    groups = [(trouble, "Trouble paying", RUST), (little, "Little or no trouble", GREEN)]
+    rows = [(f"{outcome_label}\n{group_label}", social["US", outcome, group], color)
+            for outcome, outcome_label in outcomes for group, group_label, color in groups]
+    fig, ax = plt.subplots(figsize=(8.3, 2.75), layout="constrained", facecolor=PAPER)
+    story_bars(ax, [label for label, _, _ in rows], [row["pct"] for _, row, _ in rows],
+               [color for _, _, color in rows], limit=38, label="Adults reporting this experience (%)", unit="%",
+               intervals=[(row["ci90_lower"], row["ci90_upper"]) for _, row, _ in rows])
+    save_story(fig, "story-social")
 
-    overview = {entry["state_fips"]: entry for entry in hardship if entry["cycle"] == LATEST}
-    article_chart("story-hardship",
-                  [row(overview[code], overview[code]["state_name"], color)
-                   for code, color in [("US", GREEN), (VIRGINIA, RUST)]],
-                  55, "Adults having trouble paying (%)", bars=True, labels=True)
-    work_rows = {entry["group"]: entry for entry in read("work_income")
-                 if entry["cycle"] == LATEST and entry["state_fips"] == "US"}
-    article_chart("story-work", [
-        row(work_rows[f"{work} / {band}"], f"{band} · {label}", color)
-        for band in ("Under $50k", "$50k-$99,999", "$100k+")
-        for work, label, color in [("Worked in last 7 days", "Worked", GREEN),
-                                   ("Did not work in last 7 days", "No work", GRAY)]
-    ], 65, "Adults having trouble paying (%)")
-    social_rows = [entry for entry in read("social_by_hardship")
-                   if entry["cycle"] == LATEST and entry["state_fips"] == "US"]
-    article_chart("story-social", [
-        row(next(entry for entry in social_rows if entry["outcome"] == metric and entry["group"] == group),
-            f"{label} · {short}", color)
-        for metric, label in [("lonely", "Loneliness"), ("frequent_anxiety", "Anxiety")]
-        for group, short, color in [("Somewhat/very difficult", "Trouble paying", RUST),
-                                    ("Not at all/a little difficult", "Little or none", GREEN)]
-    ], 34, "Adults reporting this experience (%)")
-    fig, ax = plt.subplots(figsize=(8.3, 2.55), layout="constrained")
-    fig.patch.set_facecolor(PAPER)
-    ax.set_facecolor(PAPER)
-    places = [{item["state_fips"]: item for item in labor}[code] for code in (VIRGINIA, "22", "24")]
-    for i, place in enumerate(places):
-        old, new = place["rate_2019_pct"], place["rate_2024_pct"]
-        ax.hlines(i, min(old, new), max(old, new), color="#5c6559", linewidth=1.5)
-        ax.scatter(old, i, color=GREEN, s=46, label="2019" if i == 0 else None, zorder=3)
-        ax.scatter(new, i, color=RUST, marker="s", s=35, label="2024" if i == 0 else None, zorder=4)
-    ax.set(yticks=range(len(places)), yticklabels=[place["state_name"] for place in places], xlim=(0, 5.5),
-           xlabel="Full-year unemployment rate (%)")
-    ax.xaxis.set_major_formatter(lambda x, _: f"{x:g}%")
-    ax.invert_yaxis()
-    ax.set_axisbelow(True)
-    ax.xaxis.grid(color=GRID)
-    ax.spines[["top", "right", "left"]].set_visible(False)
-    ax.tick_params(length=0)
-    ax.legend(loc="upper left", frameon=False, ncol=2)
-    save_story(fig, "story-labor")
+    overview = {row["state_fips"]: row for row in hardship if row["cycle"] == LATEST}
+    codes = ("13", VIRGINIA)
+    places = [overview[code] for code in codes]
+    labels = [row["state_name"] for row in places]
+    palette = [GOLD, RUST]
+    gaps = [social[code, "frequent_anxiety", trouble]["pct"] -
+            social[code, "frequent_anxiety", little]["pct"] for code in codes]
+    fig, (prevalence, gap) = plt.subplots(2, figsize=(8.3, 3.5), layout="constrained", facecolor=PAPER)
+    story_bars(prevalence, labels, [row["pct"] for row in places], palette,
+               limit=57, label="Adults who had trouble paying (%)", unit="%",
+               intervals=[(row["ci90_lower"], row["ci90_upper"]) for row in places])
+    story_bars(gap, labels, gaps, palette, limit=35,
+               label="Anxiety gap (percentage points)", unit="")
+    save_story(fig, "story-state-gap")
 
 
 def plotly_options(hardship, labor):
@@ -199,7 +180,7 @@ def vendor(package, runtime, target):
 def main():
     FIGURES.mkdir(exist_ok=True)
     hardship, labor = read("hardship_overview"), read("labor_market")
-    story_figures(hardship, labor)
+    story_figures(hardship)
     plotly_options(hardship, labor)
     monthly_bokeh(read("monthly_unemployment"))
     vendor("plotly", "plotly/package_data/plotly.min.js", "plotly.min.js")

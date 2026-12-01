@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An interactive story about work, household expenses, and well-being in the 2024 Household Pulse Survey.">
   <meta name="theme-color" content="#f9f7f1">
-  <title>When work isn't enough | Group 6</title>
+  <title>When bills are hard to pay | Group 6</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./vendor/d3.v7.9.0.min.js" defer></script>
   <script type="module" src="./site.js"></script>
@@ -23,91 +23,53 @@
   <main id="story">
     <article aria-labelledby="headline">
       <header class="hero">
-        <p class="eyebrow">Work and household well-being <span>2024 survey</span></p>
-        <h1 id="headline">When work<br>isn’t enough</h1>
-        <p class="deck">How much does a state’s unemployment rate tell us about who’s struggling to pay bills? In a 2024 survey, many people said they had trouble covering everyday expenses even though they had worked that week.</p>
+        <p class="eyebrow">Household expenses and well-being <span>2024 survey</span></p>
+        <h1 id="headline">When bills are<br>hard to pay</h1>
+        <p class="deck">In a 2024 U.S. Census survey, adults who struggled to pay their usual expenses reported loneliness and anxiety symptoms more often than adults with little or no trouble paying.</p>
         <p class="byline">By Anirudh Reddy Alledula, Shane Malamut and Yuxing Zhou</p>
       </header>
       <figure class="figure wide lead-figure" aria-labelledby="lead-title">
         <div class="figure-head">
-          <div><p class="eyebrow">Financial hardship and social well-being</p><h2 id="lead-title">The gap follows people across both measures</h2></div>
-          <p class="date-label">August 20 to September 16, 2024</p>
+          <h2 id="lead-title">Loneliness and anxiety were more common among adults struggling to pay</h2>
+          <p class="date-label">United States · August 20 to September 16, 2024</p>
         </div>
-        <div class="story-comparison-grid">
-          <article class="social-wellness-card">
-            <h3>Social wellness by difficulty paying</h3>
-            <div class="legend"><span><i style="--series:#9a432f"></i>Struggled to pay</span><span><i style="--series:#28594d"></i>Little or no difficulty</span></div>
-            <div class="chart" id="lead-social-bars"></div>
-          </article>
-          <article>
-            <h3>How states compare with the nation</h3>
-            <div class="double-scatter-grid">
-              <article><h4>Gap in loneliness</h4><div class="chart" id="lead-scatter-lonely"></div></article>
-              <article><h4>Gap in anxiety</h4><div class="chart" id="lead-scatter-anxiety"></div></article>
-            </div>
-          </article>
-        </div>
+        <div class="chart story-chart"><picture><source media="(max-width: 37rem)" srcset="./figures/story-social-narrow.png"><img src="./figures/story-social.png" alt="Loneliness was 21.0% among adults with trouble paying and 8.2% among those with little or no trouble. For anxiety symptoms, the figures were 26.9% and 9.7%."></picture></div>
         <figcaption>
-          <p><strong>Adults who struggled to pay reported loneliness and anxiety more often.</strong> In both state-level plots, the horizontal axis shows a state’s hardship gap from the U.S.; the vertical axis shows the gap between adults with trouble paying and adults with little or no trouble.</p>
-          <p class="read-chart"><strong>How to read it.</strong> On the bar chart, a longer bar means a larger share reported loneliness or anxiety. In each scatterplot, farther right means the state had more financial hardship than the U.S.; farther up means the social gap was larger.</p>
+          <p class="read-chart"><strong>How to read it.</strong> Compare the two bars for loneliness, then the two for anxiety. A longer bar means more adults reported that experience. The thin lines show uncertainty around each survey estimate.</p>
+          <p>Loneliness means feeling lonely usually or always. Anxiety symptoms mean feeling nervous, anxious or on edge more than half the days in the past two weeks.</p>
           <small>U.S. Census Bureau, Household Pulse Survey.</small>
         </figcaption>
       </figure>
-      <p class="prose opening">We started by asking whether it got easier to cover everyday expenses as unemployment came down after 2020. We looked at state unemployment rates from 2019 to 2024, then turned to a 2024 survey that asked adults directly how hard it was to pay for things.</p>
+      <p class="prose opening">About <strong>37 in every 100 adults nationwide</strong> had trouble paying their usual expenses in the last survey round. In all nine rounds, adults who struggled to pay reported each of these experiences more often. The survey leaves open what caused the differences.</p>
 
       <section class="chapter">
         <div class="prose">
-          <h2>A week of work could still leave people stretched</h2>
-          <p>In the last round of the survey, <strong>55.8%</strong> of adults who had worked in the past week and lived in households that made less than $50,000 in 2023 had trouble paying their usual expenses. That’s more than half. The share was lower among people who had worked and lived in households that made more.</p>
+          <h2>Georgia had more trouble paying. Virginia had a wider anxiety gap.</h2>
+          <p>In the last survey round, <strong>41.5%</strong> of adults in Georgia had trouble paying their usual expenses, compared with <strong>34.8%</strong> in Virginia. But when we compared the two groups within each state, the estimated anxiety gap was <strong>26.4 percentage points</strong> in Virginia and <strong>11.5</strong> in Georgia.</p>
         </div>
         <figure class="figure wide">
-          <h3>Who had trouble paying for everyday expenses?</h3>
-          <p class="figure-sub">United States · August 20 to September 16, 2024</p>
-          <div class="legend"><span><i style="--series:#28594d"></i>Worked in the last seven days</span><span><i style="--series:#818c7d"></i>Did not work in the last seven days</span></div>
-          <div class="chart" id="work-a1"></div>
+          <h3>Two ways to compare Georgia and Virginia</h3>
+          <p class="figure-sub">August 20 to September 16, 2024</p>
+          <div class="chart story-chart"><picture><source media="(max-width: 37rem)" srcset="./figures/story-state-gap-narrow.png"><img src="./figures/story-state-gap.png" alt="More adults struggled to pay in Georgia than in Virginia, 41.5% versus 34.8%. Virginia had the wider estimated anxiety gap, 26.4 versus 11.5 percentage points."></picture></div>
           <figcaption>
-            <p class="read-chart"><strong>How to read it.</strong> Longer bars mean a larger share of adults in that income and work group had trouble paying. Compare across the 0% to 100% scale, and follow the thin lines for each estimate’s 90% uncertainty range.</p>
+            <p class="read-chart"><strong>How to read it.</strong> The first panel shows how common trouble paying was in each state. The second shows how far apart the two groups were on anxiety symptoms within each state. In Virginia, that gap is the difference between 33.8% and 7.4%.</p>
+            <p>The first panel shows survey uncertainty for each percentage. The second shows estimated gaps. Each gap uses unrounded percentages, and we haven’t formally tested the difference between the states.</p>
             <small>U.S. Census Bureau, Household Pulse Survey.</small>
           </figcaption>
         </figure>
-      </section>
-
-      <section class="chapter">
-        <div class="prose">
-          <h2>What a change in unemployment can hide</h2>
-          <p>Virginia’s unemployment rate nudged up from <strong>2.8% in 2019 to 2.9% in 2024</strong>, even as about 136,000 more residents were working. In Louisiana and Maryland, the rate fell and fewer residents were working.</p>
-          <p>The unemployment rate measures how many people are out of work and looking for a job, out of everyone working or looking. That group is called the labor force. Its size can change, so it helps to check how many people are working alongside the rate. We also found that states with higher unemployment in 2024 didn’t consistently have more adults struggling to pay bills.</p>
-        </div>
-        <figure class="figure wide">
-          <h3>Unemployment in three states, before and after 2020</h3>
-          <p class="figure-sub">Full-year unemployment rates for 2019 and 2024</p>
-          <div class="chart story-chart"><picture><source media="(max-width: 37rem)" srcset="./figures/story-labor-narrow.png"><img src="./figures/story-labor.png" alt="Connected annual unemployment rates rise slightly in Virginia and fall in Louisiana and Maryland." loading="lazy"></picture></div>
-          <figcaption>
-            <p>Virginia’s rate changed very little. Louisiana’s and Maryland’s rates fell.</p>
-            <p class="read-chart"><strong>How to read it.</strong> Start with the 2019 circle for each state and look for the 2024 square. A square to the left means the rate fell. In Virginia the two marks nearly touch.</p>
-            <small>U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics.</small>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="chapter">
-        <div class="prose">
-          <h2>People struggling with bills also felt lonely or anxious more often</h2>
-          <p>In the last survey round, <strong>21.0%</strong> of U.S. adults struggling to pay their usual expenses said they felt lonely usually or always. Among adults with little or no trouble paying, the share was <strong>8.2%</strong>. Feeling nervous, anxious or on edge most days was also more common among adults struggling to pay, at <strong>26.9%</strong> compared with <strong>9.7%</strong>.</p>
-        </div>
       </section>
     </article>
 
     <section class="explorer" id="explore" aria-labelledby="explore-title">
       <div class="explore-wrap">
         <header class="explore-head">
-          <div><p class="eyebrow">Explore the data</p><h2 id="explore-title">Look closer at your state</h2></div>
-          <p>Pick a place and a set of survey dates, then choose a topic. Try Virginia first, or choose United States to see the national picture.</p>
+          <div><p class="eyebrow">Explore the data</p><h2 id="explore-title">Explore the U.S. and individual states</h2></div>
+          <p>Start with the U.S. figures, then choose a state, survey dates, and a topic.</p>
         </header>
         <div class="controls">
-          <label for="state">Place <select id="state" disabled><option>Virginia</option></select></label>
+          <label for="state">Place <select id="state" disabled><option>United States</option></select></label>
           <label for="cycle">Survey dates <select id="cycle" disabled><option>August 20 to September 16, 2024</option></select></label>
-          <p id="selection" class="selection" aria-live="polite">Virginia · August 20 to September 16, 2024</p>
+          <p id="selection" class="selection" aria-live="polite">United States · August 20 to September 16, 2024</p>
         </div>
         <nav class="view-nav" aria-label="Explorer views">
           <button type="button" data-view="hardship" aria-pressed="true">Paying bills</button>
@@ -118,7 +80,7 @@
           <button type="button" data-view="scatter" aria-pressed="false">Unemployment and bills</button>
         </nav>
         <div id="panel" class="panel" aria-busy="true"><p>Loading the survey data…</p></div>
-        <noscript><p>Turn on JavaScript to use the explorer. You can still read the story and see the four charts above.</p></noscript>
+        <noscript><p>Turn on JavaScript to use the explorer. You can still read the story and see the two charts above.</p></noscript>
       </div>
     </section>
 
@@ -135,7 +97,7 @@
         <p>We leave an estimate out if fewer than 100 people answered or if its effective sample size is below 30. The effective sample size is a way to describe how much information the answers give us after weighting. It can be much smaller than the actual number of answers.</p>
       </details>
       <h2>What we learned</h2>
-      <p>Many adults who worked still had trouble paying everyday expenses, and adults struggling to pay reported loneliness and anxiety more often. State unemployment figures give us one part of the picture. The survey helps us see what people were dealing with at home.</p>
+      <p>Adults struggling to pay reported loneliness and anxiety symptoms more often. Our two-state example shows that how common trouble paying is and how widely reported anxiety differs between groups can vary separately.</p>
       <p>These comparisons leave open what caused the differences, which neighborhoods need help, and how many people would use local services. The questions about well-being here cover 2024.</p>
       <details>
         <summary>How we checked our work</summary>

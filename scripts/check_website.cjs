@@ -28,19 +28,19 @@ async function verify(browserType, width) {
     await page.goto(base);
     const d3 = panel.locator('svg[data-library="d3"]');
     await d3.first().waitFor();
-    assert.equal(await page.locator("#state").inputValue(), "51");
+    assert.equal(await page.locator("#state").inputValue(), "US");
     assert.equal(await page.locator("#cycle").inputValue(), "9");
-    await checkGuides(page.locator("article"), 4);
+    await checkGuides(page.locator("article"), 2);
     await checkGuides(panel, 3);
-    assert.equal(await page.locator("article img").count(), 4);
-    for (const image of await page.locator("article img").all()) {
-      await image.scrollIntoViewIfNeeded();
-      await image.evaluate(node => node.decode());
-      assert(await image.evaluate(node => node.naturalWidth > 0));
-    }
+    const images = page.locator("article .story-chart img");
+    assert.equal(await images.count(), 2);
+    assert.match(await images.first().getAttribute("src"), /story-social\.png$/);
+    assert.match(await images.last().getAttribute("src"), /story-state-gap\.png$/);
+    await page.waitForFunction(() => Array.from(document.querySelectorAll("article .story-chart img"))
+      .every(image => image.complete && image.naturalWidth > 0));
     assert.equal(await d3.count(), 2);
     await plot("Trouble paying bills over the nine survey rounds").locator(".plot-container").waitFor();
-    assert.match(await panel.locator(".reliability").first().textContent(), /Virginia · 34.8%/);
+    assert.match(await panel.locator(".reliability").first().textContent(), /United States · 37.1%/);
     await panel.getByRole("button", { name: "Estimated adults" }).click();
     await d3.first().getByText("Estimated number of adults").waitFor();
     assert.match(await panel.locator(".read-chart").first().textContent(), /A longer bar means more adults/);
@@ -48,6 +48,7 @@ async function verify(browserType, width) {
 
     await view("work", "Trouble paying bills by work and income");
     const work = plot("Trouble paying bills by work and income");
+    await page.locator("#state").selectOption("51");
     await work.getByText("Too little data", { exact: true }).waitFor();
     assert.match(await panel.locator(".reliability").textContent(), /Too little survey data.*98 usable answers/);
     await panel.getByText("See the numbers and survey answers", { exact: true }).click();
@@ -75,6 +76,14 @@ async function verify(browserType, width) {
     await view("labor", "How jobs and unemployment changed", 2);
     const monthly = plot("Monthly unemployment rates from 2019 to 2024");
     await monthly.locator("canvas").first().waitFor();
+    await page.locator("#state").selectOption("US");
+    await panel.getByText(/The U.S. selection shows Virginia, Louisiana and Maryland/).waitFor();
+    await panel.getByText("See the unemployment rate for each month", { exact: true }).click();
+    const monthTable = panel.getByRole("table", { name: "Seasonally adjusted monthly unemployment rates" });
+    const monthPlaces = new Set(await monthTable.locator("tbody td:first-child").allTextContents());
+    assert.deepEqual([...monthPlaces].sort(), ["Louisiana", "Maryland", "Virginia"]);
+    const timelineLegend = await panel.locator(".legend").last().allTextContents();
+    for (const place of monthPlaces) assert(timelineLegend[0].includes(place));
     await plot("Before, during and after the 2020 spike").locator(".plot-container").waitFor();
     await panel.getByRole("button", { name: "2024 unemployment (%)" }).click();
     assert.equal(await panel.locator('th[aria-sort="ascending"]').textContent(), "2024 unemployment (%)");

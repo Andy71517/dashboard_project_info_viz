@@ -10,13 +10,13 @@ How much does a state's unemployment rate tell us about the financial strain tha
 |---|---|
 | Part 1 · Source research | Evaluated HPS, LAUS, and a potential third source, CDC BRFSS. The core analysis uses HPS and LAUS. [Research reports](reports/phase1/) · [Source audit](audit/phase1/) |
 | Part 2 · Analysis and requirements | Cleaned and joined the data, prepared exploratory charts, recorded the Maya and Jordan stakeholder rounds, and used a labeled AI simulation of Elena to challenge the analysis. [Round 1 closeout](personas/round1_completion.md) · [Round 2 synthesis](personas/round2_completion.md) · [Round 3 challenge log](personas/round3_challenge_log.md) · [Part 2 requirements](reports/step3_requirement.md) |
-| Part 3 · Website and submission | The revised notebook supplies data for **When work isn’t enough**, our article and six-view explorer. The site source and public JSON are in `site/`. [Executed notebook](notebooks/COVID_Recovery_Step0.ipynb) · [Website files](site/) · [Website requirements](docs/Dashboard_Requirements.md) · [Work plan](docs/PART_3_WORK_PLAN.md) |
+| Part 3 · Website and submission | The revised notebook supplies data for **When bills are hard to pay**, our article and six-view explorer. The site source and public JSON are in `site/`. [Executed notebook](notebooks/COVID_Recovery_Step0.ipynb) · [Website files](site/) · [Website requirements](docs/Dashboard_Requirements.md) · [Work plan](docs/PART_3_WORK_PLAN.md) |
 
 The notebook passed all 20 automated case comparisons. On December 1, 2026, a teammate (SM) also compared those 20 original responses with their cleaned values and found no discrepancies. The detailed case file stays private. [Validation record](docs/LOCAL_VALIDATION.md)
 
 ## Open the website locally
 
-The public site is available at [When work isn’t enough](https://andy71517.github.io/dashboard_project_info_viz/).
+The public site is available at [When bills are hard to pay](https://andy71517.github.io/dashboard_project_info_viz/).
 
 From the repository root, run the command below. Open [the local story](http://localhost:8000/) in a browser and use the **Explore** link to try a state or cycle.
 
@@ -24,7 +24,7 @@ From the repository root, run the command below. Open [the local story](http://l
 python -m http.server 8000 --directory site
 ```
 
-Matplotlib draws the four article figures. In the explorer, D3 draws two hardship comparisons and the state scatterplot, Plotly handles group comparisons and annual benchmarks, and Bokeh shows the monthly unemployment timeline. The table and estimate details use standard HTML. The browser libraries and licenses are included. [All figures](docs/FIGURE_INVENTORY.md)
+Matplotlib draws the two article figures. In the explorer, D3 draws two hardship comparisons and the state scatterplot, Plotly handles group comparisons and annual benchmarks, and Bokeh shows the monthly unemployment timeline. The table and estimate details use standard HTML. The browser libraries and licenses are included. [All figures](docs/FIGURE_INVENTORY.md)
 
 The checked-in site runs as-is. To rebuild the figures after changing the source data, run `python -m pip install -r scripts/site-requirements.txt` and `python scripts/build_site_figures.py` from the repository root. To publish, select **GitHub Actions** in Pages settings and run **Publish data story** from `main`. [Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 

@@ -1,13 +1,11 @@
 # Figure inventory
 
-The site has four article figures and nine explorer charts, plus a sortable labor-market table and estimate tables. All figures draw on the same verified notebook exports.
+The site has two article figures and nine explorer charts, plus a sortable labor-market table and estimate tables. All figures draw on the same verified notebook exports.
 
 | Where | Chart | Library |
 |---|---|---|
-| Article | U.S. and Virginia hardship in Cycle 9 | Matplotlib |
-| Article | National hardship by work and 2023 household income | Matplotlib |
-| Article | 2019 and 2024 unemployment rates in Virginia, Louisiana, and Maryland | Matplotlib |
-| Article | National loneliness and anxiety symptoms by hardship group | Matplotlib |
+| Article | National loneliness and anxiety by difficulty paying bills | Matplotlib |
+| Article | Georgia and Virginia hardship rates and estimated anxiety gaps | Matplotlib |
 | Hardship | Selected state and U.S. hardship, percent or adults | D3 |
 | Hardship | Sorted hardship estimates for all 50 states and D.C. | D3 |
 | Hardship | State and U.S. hardship across nine survey cycles | Plotly |
@@ -18,7 +16,7 @@ The site has four article figures and nine explorer charts, plus a sortable labo
 | Labor market | Seasonally adjusted monthly unemployment from 2019 to 2024 | Bokeh |
 | Unemployment and hardship | State-level scatterplot with a rank correlation for the selected cycle | D3 |
 
-The four article figures help readers follow the findings in order. The explorer gives them the state, cycle, and outcome controls. The 23 notebook figures below document a wider set of analysis and reliability checks.
+The two article figures help readers follow the findings in order. The explorer gives them the state, cycle, and outcome controls. The 23 notebook figures below document a wider set of analysis and reliability checks.
 
 ## Notebook figures
 

@@ -46,7 +46,7 @@ These choices reflect the stakeholder rounds. Maya asked for a fuller picture of
 
 We want users to be able to answer their own follow-up questions without digging through separate files. The main interactions will be: 
 
-1. **Select a state and HPS cycle,** with Virginia as the initial state and a national comparison where available. Show the dates covered by each cycle. 
+1. **Select a state and HPS cycle,** with the United States as the initial selection and a national comparison when a state is selected. Show the dates covered by each cycle. 
 
 2. **Explore labor-market changes:** sort and filter states by annual unemployment rates, 2020 monthly peak, employment change, labor-force change, and the strict 2019-versus-2024 benchmark. Make it easy to find states whose unemployment rate improved while their employment or labor-force counts fell. 
 
@@ -72,7 +72,7 @@ We want users to be able to answer their own follow-up questions without digging
 
 - A **state hardship overview** , with weighted percentages, national comparison, 90% intervals, and a companion affected-adult point estimate. 
 
-- A **state profile** (Virginia by default) with work/income hardship, loneliness and anxiety comparisons, age/social-support context, and clear suppression labels. 
+- A **state profile** (available when a state is selected) with work/income hardship, loneliness and anxiety comparisons, age/social-support context, and clear suppression labels. 
 
 - A **labor-market comparison** with sortable state records, annual unemployment rates, 2020 monthly peaks, and employment/labor-force changes since 2019. 
 
@@ -88,7 +88,7 @@ On December 1, 2026, a team member (initials SM) completed a **manual review of 
 
 **Main claim.** State unemployment rates describe labor-market conditions, and the 2024 survey shows that recent workers can still struggle to pay expenses and that reported hardship is associated with more frequent loneliness and anxiety symptoms.
 
-**Opening and defaults.** The opening leads with the national Cycle 9 hardship finding and a chart. The interactive explorer starts on Virginia, Cycle 9 (August 20–September 16, 2024), with a U.S. comparison where available and a prominent link to labor-market benchmarks. The age view starts with the national age pattern and offers the selected jurisdiction's available estimates for comparison.
+**Opening and defaults.** The article opens with the national Cycle 9 comparison of loneliness and anxiety by difficulty paying bills, followed by a Georgia and Virginia example. The explorer opens on the United States and Cycle 9. The earlier plan put the national hardship rate first and opened the explorer on Virginia. This revision puts the well-being finding first and uses the same national starting point in both places. The jobs and unemployment views and the state profiles remain available in the explorer.
 
 - [ ] The opening claim and first chart are understandable before a reader uses any control.
 - [ ] State and cycle controls update the applicable views, geography labels, and survey dates. Cycle-based views explain the survey contact-frame change, and HPS time series mark Cycle 8.
