@@ -22,7 +22,9 @@ From the repository root, run the command below. Open [the local story](http://l
 python -m http.server 8000 --directory site
 ```
 
-HTML and CSS lay out the story. JavaScript runs the explorer, and D3 draws the charts from the JSON files. The D3 bundle and its license are included, so the site can run locally without downloading libraries. The labor-market table and estimate details use standard HTML. To publish the site, select **GitHub Actions** in the repository's Pages settings and run **Publish data story**. [Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Matplotlib draws the four article figures. In the explorer, D3 draws two hardship comparisons and the state scatterplot, Plotly handles group comparisons and annual benchmarks, and Bokeh shows the monthly unemployment timeline. The table and estimate details use standard HTML. The browser libraries and licenses are included. [All figures](docs/FIGURE_INVENTORY.md)
+
+The checked-in site runs as-is. To rebuild the figures after changing the source data, run `python -m pip install -r scripts/site-requirements.txt` and `python scripts/build_site_figures.py` from the repository root. To publish, select **GitHub Actions** in Pages settings and run **Publish data story** from `main`. [Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## What the analysis found
 

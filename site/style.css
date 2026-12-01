@@ -51,7 +51,8 @@ h1 { margin: .65rem 0 1.05rem; font: 700 clamp(3.35rem, 9vw, 7.4rem)/.91 var(--s
 figcaption, .chart-note { font-size: .89rem; color: var(--muted); line-height: 1.5; }
 figcaption small { display: block; margin-top: .38rem; font-size: .77rem; }
 .chart { width: 100%; min-width: 0; margin: .7rem 0 .35rem; }
-.lead-chart { min-height: 12rem; }
+.story-chart img { display: block; width: 100%; height: auto; }
+.python-chart { min-height: 10rem; }
 .chart svg { display: block; max-width: 100%; overflow: visible; font-family: var(--sans); }
 .axis text, .chart-label { fill: var(--ink); font-size: 13px; }
 .axis line, .axis path { stroke: #a7ada0; }

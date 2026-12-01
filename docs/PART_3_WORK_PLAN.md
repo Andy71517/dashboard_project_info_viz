@@ -8,7 +8,7 @@ Ordered by priority. N-numbers refer to the [notebook revision plan](NOTEBOOK_RE
 
 The page will read like a short reported story from our team. The title and opening chart introduce the contrast between Virginia and the U.S. in the last survey cycle. The next sections follow recent work and household income, the labor-market benchmarks, and the two separate social outcomes. Each chart sits beside the paragraph that explains what to look for. The reader then reaches an explorer with Virginia and Cycle 9 selected, followed by the sources, methods, and limits.
 
-We will give the page a distinct editorial design with a serif headline, a readable article column, wider figures, and a small palette shared by the charts. We will write in our own voice and explain terms such as effective sample size where readers encounter them. The site will use static HTML, CSS, and JavaScript. D3 will draw the charts by binding data to SVG marks. The sortable labor table and the estimate details will use browser-native HTML controls and a small amount of JavaScript. There is no second chart library or build step.
+The page uses an editorial layout, with a serif headline, a readable article column, and a small palette shared across the charts. Matplotlib draws the four story figures. D3 binds data to SVG marks for three explorer charts, Plotly displays the grouped estimates, hardship over time, and annual benchmarks, and Bokeh shows the monthly labor series. The sortable table and estimate details use HTML. [Figure inventory](FIGURE_INVENTORY.md)
 
 We will publish the `site/` directory through GitHub Pages and package that same public site in a ZIP. The PDF will show the views, explain the choices and limits, and record the checks we actually ran.
 

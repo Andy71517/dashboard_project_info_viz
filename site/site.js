@@ -1,4 +1,5 @@
-import { colors, connected, horizontal, integer, lineChart, percent, responsive, scatter } from "./charts.js";
+import { colors, horizontal, integer, percent, responsive, scatter } from "./charts.js";
+import { bokehChart, groupSpec, plotlyChart } from "./python-charts.js";
 
 const select = id => document.getElementById(id);
 const files = new Map();
@@ -47,15 +48,22 @@ const date = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", 
 const month = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
 let cycles, names, renderVersion = 0, cleanup = [];
 
-function read(name) {
-  if (!files.has(name)) {
-    const promise = fetch("./data/" + name + ".json").then(response => {
+function read(name, folder = "data") {
+  const path = "./" + folder + "/" + name + ".json";
+  if (!files.has(path)) {
+    const promise = fetch(path).then(response => {
       if (!response.ok) throw new Error("Could not load " + name);
       return response.json();
-    }).catch(error => { files.delete(name); throw error; });
-    files.set(name, promise);
+    }).catch(error => { files.delete(path); throw error; });
+    files.set(path, promise);
   }
-  return files.get(name);
+  return files.get(path);
+}
+
+function pythonChart(target, draw) {
+  const node = element("div", "", "chart python-chart");
+  target.append(node);
+  cleanup.push(draw(node));
 }
 
 function element(tag, text, className) {
@@ -206,11 +214,10 @@ function workRows(rows) {
   }));
 }
 
-function socialRows(rows, showOutcome = false) {
+function socialRows(rows) {
   return rows.map(row => {
     const hardship = row.group === "Somewhat/very difficult";
-    const label = showOutcome ? (row.outcome === "lonely" ? "Loneliness" : "Anxiety") + (hardship ? " · Hardship" : " · Little or none")
-      : hardship ? "Somewhat or very difficult" : "Little or no difficulty";
+    const label = hardship ? "Somewhat or very difficult" : "Little or no difficulty";
     return { ...row, key: row.group + row.outcome, label, color: hardship ? colors.rust : colors.green };
   }).sort((a, b) => Number(b.color === colors.rust) - Number(a.color === colors.rust));
 }
@@ -274,16 +281,16 @@ function hardshipView(panel, data) {
   }), true, true);
   panel.append(element("p", "Ordering follows the point estimates. The intervals do not establish a ranking.", "chart-note"));
   panel.append(element("h4", "Share reporting hardship across survey cycles"));
-  const geography = [...new Set([state.fips, "US"])];
-  const series = geography.map((code, index) => ({
-    color: index || code === "US" ? colors.green : colors.rust,
-    points: data.filter(row => row.state_fips === code).sort((a, b) => a.cycle - b.cycle)
-      .map(row => ({ x: row.cycle, y: row.pct })),
-  }));
-  legend(panel, geography.map((code, i) => [names.get(code), series[i].color, true]));
-  chart(panel, (node, width) => lineChart(node, width, series, {
-    title: "Share of adults reporting hardship across cycles", label: units.hardship, breakAt: 8,
-  }), true);
+  const fips = state.fips;
+  const geography = [...new Set([fips, "US"])];
+  legend(panel, geography.map(code => [names.get(code), code === "US" ? colors.green : colors.rust, true]));
+  pythonChart(panel, node => plotlyChart(node, "Share of adults reporting hardship across cycles",
+    async () => (await read("plotly", "figures")).history[fips]));
+  panel.append(element("p", "The break in the lines marks the Cycle 8 contact-frame change.", "chart-note"));
+  const history = details(panel, "Estimates by cycle");
+  table(history, ["Place", "Cycle", "Estimate", "90% interval (%)", "Valid answers", "Effective sample", "Missing answers"],
+    data.filter(row => geography.includes(row.state_fips)).map(row =>
+      [row.state_name, String(row.cycle), estimateText(row), ...estimateFields(row)]), "Hardship estimates across cycles");
 }
 
 function surveyGroupView(panel, data, view) {
@@ -329,9 +336,9 @@ function surveyGroupView(panel, data, view) {
   const detailBlock = element("div");
   panel.append(chartBlock, detailBlock);
   const onSelect = reliability(detailBlock, rows);
-  chart(chartBlock, (node, width) => horizontal(node, width, rows, {
-    title: heading, label, onSelect, left: view === "social" ? 172 : 153,
-  }), true);
+  pythonChart(chartBlock, node => plotlyChart(node, heading,
+    async () => groupSpec((await read("plotly", "figures")).group, rows, label),
+    index => onSelect(rows[index])));
 }
 
 function formatLabor(row, key, kind) {
@@ -346,28 +353,29 @@ function formatLabor(row, key, kind) {
 }
 
 function laborView(panel, data, monthly) {
-  const focused = data.find(row => row.state_fips === state.fips);
+  const fips = state.fips;
+  const focused = data.find(row => row.state_fips === fips);
   scopeTitle(panel, "How state labor markets changed", "BLS Local Area Unemployment Statistics · 2019–2024");
   panel.append(element("p", "Published rates were at or below the 2019 rate in 21 of 51 jurisdictions. Use the table to compare that benchmark with changes in employment and the labor force.", "chart-note"));
-  const trends = focused ? [focused] : data.filter(row => ["22", "24", virginia].includes(row.state_fips));
+  const trends = focused ? [focused] : [virginia, "22", "24"].map(code => data.find(row => row.state_fips === code));
   const fullLegend = [...annualLegend, ["2020 annual (unadjusted)", colors.gray, true], ["2020 monthly peak (adjusted)", colors.gold, true]];
   legend(panel, fullLegend);
-  chart(panel, (node, width) => connected(node, width, trends, {
-    title: "Annual unemployment benchmarks and the 2020 monthly peak", full: true,
-  }), true);
+  pythonChart(panel, node => plotlyChart(node, "Annual unemployment benchmarks and the 2020 monthly peak",
+    async () => (await read("plotly", "figures")).benchmarks[fips]));
   if (focused) panel.append(element("p", focused.state_name + " · Employment change " +
     formatLabor(focused, "employment_change_persons", "number") + " people · Labor-force change " +
     formatLabor(focused, "labor_force_change_persons", "number") + " people.", "chart-note"));
   panel.append(element("h4", "Monthly unemployment"));
   const lineColors = [colors.green, colors.rust, colors.gold];
-  const series = trends.map((row, index) => ({ color: lineColors[index], points: monthly
-    .filter(point => point.state_fips === row.state_fips && point.seasonal === "S")
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .map(point => ({ x: new Date(point.date), y: point.unemployment_rate_pct })) }));
   legend(panel, trends.map((row, index) => [row.state_name, lineColors[index], true]));
-  chart(panel, (node, width) => lineChart(node, width, series, {
-    title: "Monthly unemployment rates from 2019 to 2024", label: "Unemployment rate (%, adjusted)", dates: true,
-  }), true);
+  pythonChart(panel, node => bokehChart(node, "Monthly unemployment rates from 2019 to 2024",
+    async () => (await read("monthly-bokeh", "figures"))[fips]));
+  const monthlyTable = details(panel, "Monthly rates");
+  const codes = trends.map(row => row.state_fips);
+  const monthRows = monthly.filter(row => codes.includes(row.state_fips) && row.seasonal === "S");
+  table(monthlyTable, ["Place", "Month", "Unemployment rate (%), adjusted"],
+    monthRows.map(row => [row.state_name, row.date.slice(0, 7), percent(row.unemployment_rate_pct)]),
+    "Seasonally adjusted monthly unemployment rates");
 
   panel.append(element("h4", "Compare all jurisdictions"));
   const tableControls = element("div", "", "local-controls");
@@ -539,45 +547,6 @@ async function explorer() {
   await render();
 }
 
-function story(id, file, draw, keys) {
-  const node = select(id);
-  const paint = async () => {
-    try {
-      const data = await read(file);
-      if (keys) legend(node.parentElement, keys, node);
-      responsive(node, width => draw(node, width, data));
-    } catch (error) {
-      node.replaceChildren(element("p", "The chart could not load. The finding is included in the caption.", "load-error"));
-      console.error(error);
-    }
-  };
-  if (id === "story-hardship") paint();
-  else {
-    const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      observer.disconnect();
-      paint();
-    }, { rootMargin: "280px" });
-    observer.observe(node.closest("figure"));
-  }
-}
-
-story("story-hardship", "hardship_overview", (node, width, data) => {
-  const rows = [...selected(data, "US", latest), ...selected(data, virginia, latest)].map(labelHardship);
-  horizontal(node, width, rows, { title: "37.1% nationwide and 34.8% in Virginia", label: units.hardship,
-    domain: 55, bar: true, short: true });
-});
-story("story-work", "work_income", (node, width, data) => horizontal(node, width, workRows(selected(data, "US", latest)),
-  { title: "Expense difficulty by recent work and 2023 household income", label: units.hardship, left: 153, domain: 65 }), workLegend);
-story("story-labor", "labor_market", (node, width, data) => connected(node, width,
-  ["51", "22", "24"].map(code => data.find(row => row.state_fips === code)),
-  { title: "2019 and 2024 annual unemployment rates for Virginia, Louisiana, and Maryland" }), annualLegend);
-story("story-social", "social_by_hardship", (node, width, data) => {
-  const rows = ["lonely", "frequent_anxiety"].flatMap(outcome =>
-    socialRows(selected(data, "US", latest).filter(row => row.outcome === outcome), true));
-  horizontal(node, width, rows, { title: "National loneliness and anxiety symptoms by hardship group",
-    label: units.social, left: 165, domain: 34 });
-}, socialLegend);
 explorer().catch(error => {
   select("panel").setAttribute("aria-busy", "false");
   select("panel").replaceChildren(element("p", "We couldn’t load the explorer. Reload the page to try again.", "load-error"));
