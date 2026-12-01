@@ -10,9 +10,35 @@ The Phase 1 report includes the full candidate evaluation and policy references.
 
 ## Analytical units and join
 
-HPS raw records represent individual adult responses within a collection cycle. We aggregate before attaching BLS state context. The main analytical key is `state_fips, cycle`: 459 state-cycle rows. A demographic view can attach the same state context many-to-one; it must not be called that demographic group's unemployment rate.
+HPS records represent individual adult responses within a collection cycle. The project aggregates those responses before attaching state-level BLS context. The main join yields 459 state-cycle rows with zero unmatched keys.
 
-Collection cycles can span two months. We align unadjusted monthly BLS counts with collection-day overlaps, then derive the unemployment rate. This is approximate context, not observed daily unemployment. The midpoint-month sensitivity table is included. Adjusted monthly series are used separately for the timeline, and published unadjusted M13 values for annual comparisons.
+| Inputs | Key and grain |
+|---|---|
+| HPS responses and person replicate weights | `SCRAM` within each cycle, one-to-one. The nine cycles are stacked. HPS aggregates are identified by `state_fips`, `cycle`, `dimension`, and `group`. |
+| LAUS observations and series dictionary | `series_id`, many-to-one. The two-digit FIPS is derived from the BLS area code and used to look up the state name. The wide LAUS table uses `state_fips`, `year`, `period`, and `seasonal`. |
+| Statewide HPS aggregates and aligned LAUS | `state_fips` and `cycle`, one-to-one. HPS uses the two-digit form of `EST_ST`. Both input tables contain 50 states and D.C. across nine cycles. |
+| HPS state subgroups and aligned LAUS | `state_fips` and `cycle`, many-to-one. Each subgroup receives the same state-level unemployment context. The directly weighted U.S. HPS estimates stay in their own rows. |
+| Published annual LAUS benchmarks and 2020 monthly peaks | `state_fips`, one-to-one after both are reduced to one record per jurisdiction. |
+
+Collection cycles can span two months. The [cycle-to-month bridge](../data/processed/period_month_bridge.csv) records the share of collection days in each month. The notebook weights the unadjusted monthly counts by these shares, then divides aligned unemployment by the aligned labor force. It uses the same month weights in 2019 for the baseline comparison and also checks alignment using the cycle's midpoint month. The result is approximate period context. The timeline uses seasonally adjusted monthly values, and the annual benchmarks use the published unadjusted `M13` records.
+
+## Public dashboard inputs
+
+The notebook's export cell writes nine view JSONs and a field dictionary to `results/site_data/`, including within the briefing ZIP as `site_data/`. The verified copies are in the repository under [`site/data/`](../site/data/).
+
+| File | Grain |
+|---|---|
+| `hardship_overview.json` | Jurisdiction or U.S. × cycle |
+| `work_income.json` | Jurisdiction or U.S. × cycle × work/income group |
+| `social_by_hardship.json` | Jurisdiction or U.S. × cycle × hardship group × outcome |
+| `age_social.json` | Jurisdiction or U.S. × cycle × age group × outcome |
+| `unemployment_hardship_scatter.json` | Jurisdiction × cycle |
+| `labor_market.json` | Jurisdiction |
+| `monthly_unemployment.json` | Jurisdiction × month × adjustment status |
+| `cycles.json` | HPS cycle, with dates and the Cycle 8 marker |
+| `missingness.json` | HPS cycle × survey variable, national |
+
+Geography codes are strings. `US` is the national estimate. Suppressed values use JSON `null` with a reason, and affected-adult totals are weighted point estimates. The field dictionary supplies units, labels, and evidence categories. [Field dictionary](../site/data/site_data_dictionary.json)
 
 ## Missingness, reliability, and privacy
 

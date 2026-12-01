@@ -1,6 +1,6 @@
 # Run the COVID Step 0 notebook in Colab
 
-This notebook covers the assignment screenshot's **Step 0: clean and explore the data**. It prepares the data and briefing for a stakeholder discussion. It does not invent stakeholder interviews or build the dashboard.
+The notebook runs the Step 0 data preparation and exploratory analysis. Its saved outputs support the stakeholder briefing and the Part 3 website build.
 
 **Updated stage.** The notebook includes Charts 1–23, the Round 1 follow-up analysis and ten JSON files for Part 3. Virginia is the default. See the [Part 3 notebook checks](LOCAL_VALIDATION.md) and the [website work plan](PART_3_WORK_PLAN.md). The six-chart descriptions below cover the initial briefing subset.
 
@@ -12,7 +12,7 @@ This notebook covers the assignment screenshot's **Step 0: clean and explore the
 4. Give your notebook a team name and save a copy in your Google Drive.
 5. Use a standard CPU runtime. No GPU or paid runtime is needed.
 
-The notebook already contains the results of a local execution so you can inspect the finished charts. Run it yourself in Colab to create the files in your own workspace. The expanded notebook retains the full preparation; follow-up cells do not invent later persona replies. Local execution does not mean the notebook has already run in your Google account.
+The notebook contains the results of a complete local execution, so you can inspect the charts immediately. Run it in Colab to regenerate the files and create the private review table in your own workspace.
 
 ## 2 BLS files load automatically
 
@@ -58,7 +58,7 @@ Use each code cell's ▶ button. Read the explanation above the cell first. You 
 | 8 Join | Run time alignment and join | 459 joined rows; zero unmatched left and right |
 | 9 Evidence | Read the missingness and cleaning logs | Issues have actual affected-row counts |
 | 10 Charts | Run all initial and follow-up chart cells | Titles, units, sources, and data-derived captions |
-| 11 Drill-down | Inspect age groups nationally and in New York | Small groups are flagged/hidden, not replaced with zero |
+| 11 Drill-down | Inspect age groups nationally and in the selected state | Suppression flags identify small groups |
 | 12 Export | Run both export cells and download the ZIP | HTML briefing, charts, aggregate data, logs, provenance and `site_data/` |
 
 The main processing cell takes the longest. Wait for it to finish. A traceback means a check failed: read the last error and investigate rather than removing the check. Raw row counts, overlapping aggregate views, and joined rows are different quantities.
@@ -99,6 +99,8 @@ Do not calculate the hardship percentage within a group already defined as havin
 ## 8 Save your outputs
 
 Download **COVID_Step0_Briefing_Pack.zip** from the project folder. Extract it and open **briefing_pack.html** in a browser. All 23 images are embedded, so the briefing can be shared as a single HTML file. Save the notebook too using **File → Download → Download .ipynb**.
+
+The ZIP's `site_data/` folder contains the nine dashboard inputs and the field dictionary. The verified copies for website development are already in [`site/data/`](../site/data/).
 
 Runtime-only files disappear when Colab resets. A Drive-based project persists in Drive. Review your own saved outputs before submitting.
 

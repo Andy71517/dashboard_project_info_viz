@@ -4,6 +4,8 @@
 
 **LLM interviews:** Maya Rodriguez and Jordan Lee — **GPT-5.6 Terra** (HOKIEAI ONEchat); Dr. Elena Chen — **GPT-6** (simulated ChatGPT interview). 
 
+This document is the website specification. The [Part 2 requirements report](../reports/step3_requirement.md) preserves the submission version. The [Part 3 work plan](PART_3_WORK_PLAN.md) tracks implementation and deployment.
+
 ## **1. The Real Need** 
 
 When we started this project, our main question was whether improving employment conditions went along with less financial hardship and better social well-being after the pandemic. We expected unemployment to be a useful starting point. After talking with our stakeholders, we realized that it doesn't tell the whole story. A state's unemployment rate can improve even if its labor force shrinks, and people who worked recently can still struggle to pay their bills. 
@@ -81,3 +83,20 @@ We want users to be able to answer their own follow-up questions without digging
 **Nice to have if time and data allow:** a state map, small-multiple unemployment timelines, downloadable filtered data, and a user option to switch between the strict unemployment-rate benchmark and the ±0.1-point display band. More local indicators or organizational service-demand data could make a later version more actionable, but they would require additional datasets and careful validation. Formal tests of state or subgroup differences would also require additional survey-design analysis. 
 
 On December 1, 2026, a team member (initials SM) completed a **manual review of 20 raw-versus-cleaned rows** from the private spot-check file and found no discrepancies. This is recorded separately from the notebook's 20 successful _automated_ comparisons, and it covers those 20 sampled rows only. The Elena conversation was an AI-simulated expert review, not an independent audit of the survey variance calculations. We have kept those limits explicit rather than claiming work we did not do. 
+
+## 7. Website acceptance checklist
+
+**Main claim.** State unemployment rates describe labor-market conditions, and the 2024 survey shows that recent workers can still struggle to pay expenses and that reported hardship is associated with more frequent loneliness and anxiety symptoms.
+
+**Opening and defaults.** The opening leads with the national Cycle 9 hardship finding and a chart. The interactive explorer starts on Virginia, Cycle 9 (August 20–September 16, 2024), with a U.S. comparison where available and a prominent link to labor-market benchmarks. The age view starts with the national age pattern and offers the selected jurisdiction's available estimates for comparison.
+
+- [ ] The opening claim and first chart are understandable before a reader uses any control.
+- [ ] State and cycle controls update the applicable views, geography labels, and survey dates. Cycle-based views explain the survey contact-frame change, and HPS time series mark Cycle 8.
+- [ ] The hardship overview switches between weighted percentages and weighted adult point estimates. It updates axis labels and units, shows the U.S. reference and 90% intervals in the percentage view, and describes sorting as ordering by point estimate. The count view describes the scale in adults.
+- [ ] The work/income chart shows six defined groups. The hardship comparison switches between frequent loneliness and frequent anxiety symptoms, and the age view identifies the national and selected-state estimates with distinct labels.
+- [ ] The labor-market table sorts and filters the required measures and surfaces jurisdictions with lower rates and lower employment or labor-force counts. The chart and table distinguish the strict published-rate benchmark from the ±0.1 percentage-point band and label annual and monthly adjustment status. A monthly timeline shows how rates changed over time.
+- [ ] The unemployment–hardship scatter updates by cycle and labels its comparison as exploratory state-level context.
+- [ ] Each HPS estimate exposes valid n, Kish effective n, missing responses, and the 90% interval where available. Suppressed cells visibly give the reason and stay out of plotted estimates and numerical sorting.
+- [ ] At least two charts use D3 to bind data to SVG. Every chart has a title, units, and a legend where needed. Controls and reliability details work with keyboard and touch input.
+- [ ] The interpretation describes descriptive associations, self-reported outcomes, state-level scope, and weighted point counts. The public site explains the sources, join, and limits and loads the public JSON from the hosted site.
+- [ ] The live site and submission ZIP and PDF are checked against the rubric. The PDF records any deviations, their reasons, and the status of human review.
