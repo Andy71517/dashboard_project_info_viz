@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive story about work, household expenses, and well-being in the 2024 Household Pulse Survey.">
+  <meta name="theme-color" content="#f9f7f1">
+  <title>When work isn't enough | Group 6</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./vendor/d3.v7.9.0.min.js" defer></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#story">Skip to the story</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="wordmark" href="#story">Group 6 <span>Virginia Tech</span></a>
+      <nav aria-label="Page sections">
+        <a href="#story">Story</a><a href="#explore">Explore</a><a href="#methods">Methods</a>
+      </nav>
+    </div>
+  </header>
+  <main id="story">
+    <article aria-labelledby="headline">
+      <header class="hero">
+        <p class="eyebrow">Work and household well-being <span>2024 survey</span></p>
+        <h1 id="headline">When work<br>isn’t enough</h1>
+        <p class="deck">A state’s unemployment rate tells us how its labor market is doing. In 2024, many people who had worked that week still said they struggled to pay their bills.</p>
+        <p class="byline">By Anirudh Reddy Alledula, Shane Malamut and Yuxing Zhou</p>
+      </header>
+      <figure class="figure wide lead-figure" aria-labelledby="lead-title">
+        <div class="figure-head">
+          <div><p class="eyebrow">Difficulty paying expenses</p><h2 id="lead-title">More than one in three</h2></div>
+          <p class="date-label">Aug. 20–Sept. 16, 2024</p>
+        </div>
+        <div class="chart lead-chart" id="story-hardship"></div>
+        <figcaption><strong>37.1% nationwide, 34.8% in Virginia.</strong> These are weighted shares of adults with a valid answer who said paying their usual expenses was somewhat or very difficult. Lines show 90% sampling intervals.<small>Source / U.S. Census Bureau, Household Pulse Survey, Cycle 9.</small></figcaption>
+      </figure>
+      <p class="prose opening">We started with a question about the years after the pandemic. When unemployment came down, did it also get easier for people to pay for everyday expenses? We could compare state unemployment rates over several years, and we could see what people reported in 2024. The two sources describe different parts of life, and putting them side by side made that clearer.</p>
+
+      <section class="chapter">
+        <div class="prose">
+          <h2>A week of work could still leave people stretched</h2>
+          <p>In the last survey cycle, <strong>55.8%</strong> of U.S. adults who had worked for pay or profit in the previous seven days and lived in households with 2023 income below $50,000 reported difficulty paying expenses. The share was lower among recent workers in higher-income households. Here, income means the household’s income for 2023, and recent work describes one week.</p>
+        </div>
+        <figure class="figure wide">
+          <h3>Expense difficulty by recent work and income</h3>
+          <p class="figure-sub">United States · Cycle 9 · Household income in 2023</p>
+          <div class="chart" id="story-work"></div>
+          <figcaption>Start with the three darker marks for people who worked in the past week. Each income band also shows people who did not work that week, a group that includes people outside the labor force.<small>Source / U.S. Census Bureau, Household Pulse Survey.</small></figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter">
+        <div class="prose">
+          <h2>What a change in unemployment can hide</h2>
+          <p>Virginia’s published annual unemployment rate went from <strong>2.8% in 2019 to 2.9% in 2024</strong>, even as employment and the labor force grew. Louisiana and Maryland went the other way on the rate, and both had fewer employed residents. The unemployment rate is the share of the labor force that is unemployed, so it helps to look at the number of people working and the size of the labor force alongside it.</p>
+          <p>Across states, the 2024 unemployment rates and survey hardship estimates moved together only weakly. That comparison gives us a sense of how the two measures line up at the state level. A separate survey question tells us how adults themselves described their finances.</p>
+        </div>
+        <figure class="figure wide">
+          <h3>Three states, different changes</h3>
+          <p class="figure-sub">Published annual unemployment rates · 2019 and 2024</p>
+          <div class="chart" id="story-labor"></div>
+          <figcaption>Louisiana and Maryland had lower unemployment rates and fewer employed residents in 2024 than in 2019. In Virginia, the rate rose by one tenth of a percentage point and the number of employed residents rose by about 136,000.<small>Source / U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics.</small></figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter">
+        <div class="prose">
+          <h2>People under financial strain also reported feeling worse</h2>
+          <p>In the last cycle, <strong>21.0%</strong> of U.S. adults reporting expense difficulty said they usually or always felt lonely, compared with <strong>8.2%</strong> among adults with little or no difficulty. Frequent anxiety symptoms were also more common, at <strong>26.9%</strong> compared with <strong>9.7%</strong>. The survey asked about these experiences separately. Other differences between the groups, including income, may account for part of what we see.</p>
+        </div>
+        <figure class="figure wide">
+          <h3>Two experiences reported more often with hardship</h3>
+          <p class="figure-sub">United States · Cycle 9 · Weighted share of adults with valid answers</p>
+          <div class="chart" id="story-social"></div>
+          <figcaption>Each line shows a 90% interval for one estimate. The group differences were not formally tested.<small>Source / U.S. Census Bureau, Household Pulse Survey.</small></figcaption>
+        </figure>
+      </section>
+    </article>
+
+    <section class="explorer" id="explore" aria-labelledby="explore-title">
+      <div class="explore-wrap">
+        <header class="explore-head">
+          <div><p class="eyebrow">Explore the data</p><h2 id="explore-title">Look closer at your state</h2></div>
+          <p>Choose a place and survey period. Select a mark or open the estimate details to see how much data went into it.</p>
+        </header>
+        <div class="controls">
+          <label for="state">Geography <select id="state" disabled><option>Virginia</option></select></label>
+          <label for="cycle">2024 survey cycle <select id="cycle" disabled><option>Cycle 9</option></select></label>
+          <p id="selection" class="selection" aria-live="polite">Virginia · Aug. 20–Sept. 16, 2024</p>
+        </div>
+        <nav class="view-nav" aria-label="Explorer views">
+          <button type="button" data-view="hardship" aria-pressed="true">Hardship</button>
+          <button type="button" data-view="work" aria-pressed="false">Work and income</button>
+          <button type="button" data-view="social" aria-pressed="false">Loneliness and anxiety</button>
+          <button type="button" data-view="age" aria-pressed="false">Age and support</button>
+          <button type="button" data-view="labor" aria-pressed="false">Labor market</button>
+          <button type="button" data-view="scatter" aria-pressed="false">Unemployment and hardship</button>
+        </nav>
+        <div id="panel" class="panel" aria-busy="true"><p>Loading the survey data…</p></div>
+        <noscript><p>The explorer requires JavaScript. The article and methods are available above and below.</p></noscript>
+      </div>
+    </section>
+
+    <section class="methods prose" id="methods" aria-labelledby="methods-title">
+      <p class="eyebrow">Sources and methods</p>
+      <h2 id="methods-title">What these numbers can tell us</h2>
+      <p>The Census Household Pulse Survey asked adults about expenses, work, loneliness, anxiety symptoms and social support. We used <strong>610,755 responses</strong> from nine survey cycles between January and September 2024. The Bureau of Labor Statistics provides monthly and annual state labor-market measures, which we used for 2019–2024.</p>
+      <p>We grouped survey responses by state and cycle, then matched them to BLS counts for the same state. When a cycle crossed months, we weighted each month’s counts by the number of collection days it covered. That gave us 459 matched state and cycle records. The unemployment rate in that comparison describes the state. Each survey cycle measures a sample of adults at that time.</p>
+      <p>For each survey question, we used valid responses and applied Census person weights. We used 80 sets of replicate weights to estimate sampling uncertainty and show 90% intervals. We suppress estimates when fewer than 100 people gave a valid answer or when the effective sample size falls below 30. Effective sample size reflects how much of an estimate depends on heavily weighted answers. The weighted number of adults is a point estimate. It has no separate interval in this project.</p>
+      <p>Income answers were missing or invalid for roughly 14–19% of records, and expense answers for about 5–11%. Census added prepaid wireless numbers to the contact list in Cycle 8. Missing answers became less common around then, and the effect of the change on estimates is uncertain. The intervals describe sampling uncertainty. Survey coverage, missing answers and the way questions are answered can also matter.</p>
+      <p>Our results show that recent work and financial strain can coexist, and that adults reporting hardship also reported loneliness and anxiety symptoms more often. These sources leave open what caused those differences. They also leave open which neighborhoods need services and how many people would use them. The direct social questions in this analysis cover 2024.</p>
+      <details>
+        <summary>Review status</summary>
+        <p>The notebook passed 20 automated comparisons of raw and cleaned records. The team’s separate manual review is pending. We used recorded AI role-play for the Maya and Jordan stakeholder conversations and a labeled AI simulation for the Elena review.</p>
+      </details>
+      <ul class="source-links">
+        <li><a href="https://www.census.gov/programs-surveys/household-pulse-survey/data/datasets.2024.html">Census survey files</a></li>
+        <li><a href="https://download.bls.gov/pub/time.series/la/">BLS labor-market files</a></li>
+        <li><a href="./data/site_data_dictionary.json">Field dictionary</a></li>
+        <li><a href="https://github.com/Andy71517/dashboard_project_info_viz">Notebook and project files</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="page-footer"><span>Group 6 · Virginia Tech</span><a href="#story">Back to top</a></footer>
+</body>
+</html>
