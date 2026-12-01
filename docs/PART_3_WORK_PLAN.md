@@ -2,17 +2,24 @@
 
 Ordered by priority. N-numbers refer to the [notebook revision plan](NOTEBOOK_REVISION_PLAN.md). Grading weights come from the [assignment requirements](PART_3_REQUIREMENTS.md). The [dashboard requirements](Dashboard_Requirements.md) contain the current website specification. The [Part 2 requirements report](../reports/step3_requirement.md) and [Round 3 challenge log](../personas/round3_challenge_log.md) record the decisions that informed it.
 
-**Status, December 1, 2026.** The full local notebook run and public JSON exports are complete. The next phase is the website implementation, browser checks, deployment, and submission package. Human case review remains pending. [Local validation](LOCAL_VALIDATION.md) · [Public site inputs](../site/data/)
+**Status, December 1, 2026.** The notebook run, public JSON exports, first website build, and manual review of the 20 sampled cases are complete. The [website source](../site/) contains the story, six explorer views, and the data and methods section. [Notebook validation](LOCAL_VALIDATION.md) · [Public site inputs](../site/data/)
+
+## How the site will read
+
+The page will read like a short reported story from our team. The title and opening chart introduce the contrast between Virginia and the U.S. in the last survey cycle. The next sections follow recent work and household income, the labor-market benchmarks, and the two separate social outcomes. Each chart sits beside the paragraph that explains what to look for. The reader then reaches an explorer with Virginia and Cycle 9 selected, followed by the sources, methods, and limits.
+
+We will give the page a distinct editorial design with a serif headline, a readable article column, wider figures, and a small palette shared by the charts. We will write in our own voice and explain terms such as effective sample size where readers encounter them. The site will use static HTML, CSS, and JavaScript. D3 will draw the charts by binding data to SVG marks. The sortable labor table and the estimate details will use browser-native HTML controls and a small amount of JavaScript. There is no second chart library or build step.
+
+We will publish the `site/` directory through GitHub Pages and package that same public site in a ZIP. The PDF will show the views, explain the choices and limits, and record the checks we actually ran.
 
 ---
 
 ## Priority 1: required
 
-### W1. Complete the human 20-row review
+### W1. Record the completed human 20-row review
 - The full [local notebook run](LOCAL_VALIDATION.md) used the nine fingerprint-verified HPS ZIPs and the pinned BLS inputs. A teammate can run the notebook locally or in Colab to generate a private copy of the comparison table. [Run instructions](START_HERE.md)
-- Open `private_checks/spotcheck_20_raw_vs_processed.csv`. A teammate compares at least 20 original and processed rows, then records initials, date and any discrepancies (the file starts as "Pending team review").
-- Keep this file and all raw data out of the repository and the final zip.
-- Then do notebook item N9. The About-the-data section, the PDF and the AI note must not claim the review before it is done.
+- SM manually compared the 20 sampled cases on December 1, 2026 and found no discrepancies. The [validation notes](LOCAL_VALIDATION.md) record this review separately from the automated checks.
+- Keep the detailed comparison and raw files outside the repository and the final ZIP. The generated private table starts with an empty sign-off for each run.
 
 ### W2. Use the documented claim and acceptance criteria
 The current [dashboard requirements](Dashboard_Requirements.md#7-website-acceptance-checklist) record the claim, default explorer view, and test checklist. Part 3 grades the site against those requirements. Record any deviations and their reasons during implementation for the final PDF.
@@ -60,6 +67,7 @@ Every chart needs a title, labeled axes with units, a legend where needed, a cle
 - Spell-check every page.
 
 ### W9. Test against the acceptance checklist
+- The first build has passed the automated interaction checks. [Website checks](WEBSITE_CHECKS.md)
 - Run every item in W2 and note pass/fail (this becomes the requirements-check section of the report).
 - Verify suppressed cells are never shown as 0 in charts, tooltips, sort order and exported text.
 - Test default state, switching states and cycles, empty or suppressed selections, and sorting ties.
@@ -76,8 +84,8 @@ Every chart needs a title, labeled axes with units, a legend where needed, a cle
 - **AI-use note** at the end of the PDF. Use the existing README paragraph as a starting point and cover: LLM-assisted research, code, notebook, documentation and site code; the LLM persona interviews (Maya and Jordan via HOKIEAI ONEchat, Elena simulated); what the team verified itself and what was only checked by automated tests.
 
 ### W12. Update repository documentation
-- The [README](../README.md), [notebook walkthrough](START_HERE.md), [data guide](DATA_AND_SOURCES.md), and [validation notes](LOCAL_VALIDATION.md) document the pre-build state.
-- After deployment, add the live URL, local site startup instructions, and submission locations to the README. Record the human-review status when the team completes W1.
+- The [README](../README.md) links to the build and explains how to open it locally. The [notebook walkthrough](START_HERE.md), [data guide](DATA_AND_SOURCES.md), and [validation notes](LOCAL_VALIDATION.md) cover the data pipeline.
+- Add the live URL once it is verified. Link the existing manual case-review record from the submission.
 - Rerun the repository checks and link the website test results from the documentation.
 
 ---
