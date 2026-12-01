@@ -75,6 +75,45 @@ require("All 459 follow-up state cycles retained", len(rows("reports/round1_foll
 require("Seven follow-up charts include age reliability", len(rows("reports/round1_followup/chart_captions.csv")) == 7 and
         (ROOT/"reports/round1_followup/charts/23_reliability_heatmap_age.png").exists())
 
+site = ROOT / "site/data"
+dictionary = json.loads((site / "site_data_dictionary.json").read_text(encoding="utf-8"))
+require("Chart evidence levels are documented",
+        all(row["evidence_level"] in dictionary["evidence_levels"] for row in manifest_rows))
+published_sizes = {}
+for filename, fields in dictionary["files"].items():
+    path = site / filename
+    published_sizes[filename] = path.stat().st_size
+    records = json.loads(path.read_text(encoding="utf-8"))
+    require("Documented site fields: " + filename,
+            set(fields) <= dictionary["fields"].keys() and
+            all(set(record) == set(fields) for record in records))
+    if "state_fips" in fields:
+        require("Text geography identifiers: " + filename, all(
+            isinstance(record["state_fips"], str) and
+            (record["state_fips"] == "US" or re.fullmatch(r"\d{2}", record["state_fips"]))
+            for record in records))
+    if "suppressed" in fields:
+        estimate_fields = set(fields) & {"pct", "ci90_lower", "ci90_upper", "weighted_adults"}
+        require("Suppressed values and reasons: " + filename, all(
+            all((record[field] is None) == record["suppressed"] for field in estimate_fields) and
+            bool(record["suppression_reason"]) == record["suppressed"]
+            for record in records))
+published_sizes["site_data_dictionary.json"] = (site / "site_data_dictionary.json").stat().st_size
+require("Site export size matches notebook", sum(published_sizes.values()) == run_summary["site_data_bytes"] and
+        len(published_sizes) == run_summary["site_data_files"])
+work_income = json.loads((site / "work_income.json").read_text(encoding="utf-8"))
+va_work = next(row for row in work_income if row["state_fips"] == "51" and row["cycle"] == 9
+               and row["group"] == "Worked in last 7 days / Under $50k")
+require("Virginia Cycle 9 suppression was retained", va_work["pct"] is None and
+        va_work["valid_n"] == 98 and round(va_work["effective_n"], 1) == 49.2 and
+        va_work["suppression_reason"] == "valid n below 100")
+labor = json.loads((site / "labor_market.json").read_text(encoding="utf-8"))
+va_labor = next(row for row in labor if row["state_fips"] == "51")
+require("Website annual benchmark reproduces published rates", len(labor) == 51 and
+        sum(row["published_rate_at_or_below_2019"] for row in labor) == 21 and
+        (va_labor["rate_2019_pct"], va_labor["rate_2024_pct"]) == (2.8, 2.9) and
+        not va_labor["published_rate_at_or_below_2019"])
+
 forbidden_fields = {"SCRAM", "SCRAMID", "TBIRTH_YEAR", "ABIRTH_YEAR", "SEQNO", "IDATE", "_PSU", "respondent_id", "raw_row_position"}
 for path in ROOT.rglob("*.csv"):
     if ".git" in path.parts:

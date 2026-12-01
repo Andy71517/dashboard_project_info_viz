@@ -4,4 +4,4 @@ Do not sum overlapping demographic views. Do not average state percentages into 
 Definitional combinations (hardship within hardship group, support within support group) are not research findings.
 The cleaning log's affected counts overlap across issues and variables.
 20 spot-checks were automated. Human review of private_checks/spotcheck_20_raw_vs_processed.csv is pending.
-Raw files and the private table are intentionally excluded. Round 1 role-play is recorded separately; no Round 2 reply or dashboard is generated here.
+Raw files and the private table are excluded. See the project repository for stakeholder conversations and the Part 3 work plan.

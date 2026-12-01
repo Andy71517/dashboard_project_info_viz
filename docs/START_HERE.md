@@ -2,7 +2,7 @@
 
 This notebook covers the assignment screenshot's **Step 0: clean and explore the data**. It prepares the data and briefing for a stakeholder discussion. It does not invent stakeholder interviews or build the dashboard.
 
-**Updated stage:** The notebook now includes Charts 1–23 and the completed Round 1 follow-up analysis. Virginia is the default. See [Round 1 closeout](../personas/round1_completion.md) and [next conversation](../personas/round2_handoff.md). The six-chart descriptions below are the initial briefing subset.
+**Updated stage.** The notebook includes Charts 1–23, the Round 1 follow-up analysis and ten JSON files for Part 3. Virginia is the default. See the [Part 3 notebook checks](LOCAL_VALIDATION.md) and the [website work plan](PART_3_WORK_PLAN.md). The six-chart descriptions below cover the initial briefing subset.
 
 ## 1 Open the notebook
 
@@ -59,7 +59,7 @@ Use each code cell's ▶ button. Read the explanation above the cell first. You 
 | 9 Evidence | Read the missingness and cleaning logs | Issues have actual affected-row counts |
 | 10 Charts | Run all initial and follow-up chart cells | Titles, units, sources, and data-derived captions |
 | 11 Drill-down | Inspect age groups nationally and in New York | Small groups are flagged/hidden, not replaced with zero |
-| 12–13 Export | Run the export cell and download the ZIP | HTML briefing, charts, aggregate data, logs, provenance |
+| 12 Export | Run both export cells and download the ZIP | HTML briefing, charts, aggregate data, logs, provenance and `site_data/` |
 
 The main processing cell takes the longest. Wait for it to finish. A traceback means a check failed: read the last error and investigate rather than removing the check. Raw row counts, overlapping aggregate views, and joined rows are different quantities.
 

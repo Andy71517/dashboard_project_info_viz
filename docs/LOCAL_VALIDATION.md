@@ -1,6 +1,16 @@
-# Historical Step 0 execution and validation
+# Local notebook execution and validation
 
-This records the November 10 baseline. See [Round 1 validation](ROUND1_VALIDATION.md) for the latest executed notebook and expanded chart set.
+## December 1, 2026 Part 3 notebook revision
+
+The [revised notebook](../notebooks/COVID_Recovery_Step0.ipynb) was executed locally against the original fingerprint-verified inputs. It reproduced 610,755 HPS responses, 8,892 aggregate rows, and 459 matched state-cycle rows with zero unmatched keys. All 20 automated case comparisons passed. The separate human review remains pending.
+
+The public [site exports](../site/data/) include a dictionary, nine view files, and null estimates with explicit suppression reasons. Twenty-one of 51 jurisdictions met the published annual-rate benchmark. Virginia's annual rates were 2.8% in 2019 and 2.9% in 2024. Its Cycle 9 worked/under-$50,000 estimate is suppressed because valid n was 98, with an effective n of about 49.2.
+
+Both separately coded standard-error calculations matched the production results for Cycle 9 hardship. This is a project self-check. The notebook also shows both time-alignment rules for every cycle as a sensitivity check. See [the run summary](../audit/step0/run_summary.json) and [individual checks](../audit/step0/validation_checks.csv).
+
+## November 10 baseline
+
+See [Round 1 validation](ROUND1_VALIDATION.md) for the intervening expansion to 23 charts.
 
 Validated on November 10, 2026, against the original source files acquired for this project on November 2, 2026.
 

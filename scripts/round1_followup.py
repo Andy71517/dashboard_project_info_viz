@@ -11,15 +11,15 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
+from export_site_data import AGE_NOTE, INTERVAL_NOTE, PHASE42_LABEL, PHASE42_NOTE, chart_evidence_level
 
-PHASE42_NOTE = ("Cycle 8 starts Phase 4.2. Census added prepaid wireless numbers to the contact frame and warned that response rates and sample composition may change. This does not identify the cause or size of the observed missingness drop. Cycle shifts are not service-demand changes.")
 PHASE42_URL = "https://www2.census.gov/programs-surveys/demo/technical-documentation/hhp/Phase4-2_2024_Household_Pulse_Survey_User_Notes_09122024.pdf"
-RANK_NOTE = "Order is descriptive. Interval overlap is not a test of equality, difference, or rank. A state and the U.S. estimate share respondents."
+RANK_NOTE = "States are ordered by point estimate. Interval overlap is not a test of equality, difference, or rank. The U.S. estimate includes respondents from each state."
 
 
 def mark_cycle8(ax):
     ax.axvline(7.5, color="#666666", linestyle="--", linewidth=1)
-    ax.text(.99,.02,"C8: Phase 4.2 frame change",transform=ax.transAxes,ha="right",va="bottom",fontsize=7,color="#555555",bbox=dict(facecolor="white",alpha=.8,edgecolor="none",pad=1))
+    ax.text(.99,.02,PHASE42_LABEL.replace("; ", ";\n"),transform=ax.transAxes,ha="right",va="bottom",fontsize=7,color="#555555",bbox=dict(facecolor="white",alpha=.8,edgecolor="none",pad=1))
 
 
 class Round1Followup:
@@ -37,12 +37,14 @@ class Round1Followup:
 
     def save(self,fig,filename,title,caption):
         if filename != "19_unemployment_timeline_with_va.png":
+            if filename[:2] in {"17", "18", "21"}:
+                caption += " " + INTERVAL_NOTE
             caption += " Missing HPS answers are excluded per outcome; the accompanying all-cycle tables give valid n, Kish effective n, missing n and suppression flags."
         fig.suptitle(title,x=.03,y=.99,ha="left",fontsize=14,fontweight="bold")
         fig.text(.03,.01,"Sources: Census HPS weighted adults and/or BLS LAUS. HPS error bars: 90% intervals. Read the caption and evidence tables.",fontsize=8)
         fig.tight_layout(rect=(0,.055,1,.945))
         fig.savefig(self.charts/filename,dpi=140,bbox_inches="tight",facecolor="white");plt.close(fig)
-        record=dict(file=filename,title=title,caption=caption);self.records.append(record)
+        record=dict(file=filename,title=title,caption=caption,evidence_level=chart_evidence_level(filename));self.records.append(record)
         return record
 
     @staticmethod
@@ -73,11 +75,11 @@ class Round1Followup:
             peak=data.unemployment_rate_pct.max()
             months=data.loc[data.unemployment_rate_pct.eq(peak),"month"].astype(int).sort_values()
             peaks.append(dict(state_fips=state,peak_2020_monthly_sa_pct=peak,peak_2020_months=";".join(f"{m:02d}" for m in months)))
-        self.recovery=out.merge(pd.DataFrame(peaks),on="state_fips",validate="one_to_one").sort_values("state_name")
-        assert len(self.recovery)==51
-        va=self.recovery.loc[self.recovery.state_fips.eq("51")].iloc[0]
+        self.benchmarks=out.merge(pd.DataFrame(peaks),on="state_fips",validate="one_to_one").sort_values("state_name")
+        assert len(self.benchmarks)==51
+        va=self.benchmarks.loc[self.benchmarks.state_fips.eq("51")].iloc[0]
         assert va.rounding_band=="Within +/-0.1 pp" and va.change_2019_2024_pp==.1
-        self.recovery.to_csv(self.output/"state_recovery_table_with_flags.csv",index=False)
+        self.benchmarks.to_csv(self.output/"state_recovery_table_with_flags.csv",index=False)
         common=["state_fips","state_name","cycle","start_date","end_date","sample_n"]
         suffixes=["pct","ci90_lower","ci90_upper","valid_n","missing_n","effective_n","suppressed","weighted_numerator","weighted_denominator"]
         state=self.joined[common+["hardship_"+s for s in suffixes]].copy()
@@ -95,14 +97,14 @@ class Round1Followup:
         self.hps.loc[self.hps.state_fips.eq(self.state)&self.hps.dimension.isin(["all","work_income","hardship","age"])].to_csv(self.output/"focus_state_estimates.csv",index=False)
         self.hps.loc[self.hps.state_fips.eq("US")&self.hps.dimension.isin(["work_income","hardship","age"])].to_csv(self.output/"national_group_estimates_and_samples.csv",index=False)
         methods=dict(phase42_note=PHASE42_NOTE,phase42_source=PHASE42_URL,source_page=1,
-            recovery_rule="Integer tenths of published rates; exact <=0 and separate +/-0.1 display band",
+            annual_rate_benchmark_rule="Integer tenths of published rates; exact <=0 and separate +/-0.1 display band",
             peak_rule="Maximum 2020 seasonally adjusted monthly rate; all tied months retained",
             ranking_policy=RANK_NOTE,count_intervals="Not estimated from marginal percentage intervals",
             covariance="Absent from aggregate exports; no pairwise or national significance claims",
             project_rule="valid n>=100 and Kish effective n>=30; not a representativeness guarantee",
             rounds="Round 1 follow-up only; Round 2 stakeholder responses not generated")
         (self.output/"methods.json").write_text(json.dumps(methods,indent=2),encoding="utf8")
-        return self.recovery
+        return self.benchmarks
 
     def chart_profile(self):
         fig,axes=plt.subplots(2,3,figsize=(17,10))
@@ -154,9 +156,9 @@ class Round1Followup:
         fig,(left,right)=plt.subplots(1,2,figsize=(15,14),sharey=True);y=np.arange(len(d))
         left.errorbar(d.hardship_pct,y,xerr=[d.hardship_pct-d.hardship_ci90_lower,d.hardship_ci90_upper-d.hardship_pct],fmt="o",capsize=2,color="#287D8E")
         left.set(yticks=y,yticklabels=[f"{r.state_name}   n={r.hardship_valid_n}, eff={r.hardship_effective_n:.0f}" for r in d.itertuples()],xlabel="Hardship (%, 90% interval)");left.tick_params(axis="y",labelsize=7)
-        right.barh(y,d.estimated_adults_reporting_hardship/1e6,color="#A25C38");right.set_xlabel("Estimated adults (millions; point estimate only)")
+        right.barh(y,d.estimated_adults_reporting_hardship/1e6,color="#A25C38");right.set_xlabel("Weighted point estimate of adults (millions)")
         return self.save(fig,"18_state_hardship_pct_and_count.png",f"State hardship percentages and estimated adults · Cycle {self.cycle}",
-            RANK_NOTE+" Overall state cells pass the project rule. All 459 cells and their missingness are in state_hardship_by_cycle.csv. Count intervals require replicate totals, not scaled percentage intervals. Counts are not clients, households, or service demand.")
+            RANK_NOTE+" Overall state cells pass the project rule. All 459 cells and their missingness are in state_hardship_by_cycle.csv. Count intervals require replicate totals, not scaled percentage intervals. Counts are weighted point estimates of adults. They cannot measure clients or service demand.")
 
     def chart_timeline(self):
         fig,ax=plt.subplots(figsize=(11,6))
@@ -164,8 +166,8 @@ class Round1Followup:
             d=self.monthly.loc[self.monthly.state_fips.eq(state)&self.monthly.seasonal.eq("S")].copy();assert len(d)==72,(state,len(d))
             ax.plot(pd.to_datetime(d.date),d.unemployment_rate_pct,label=self.names[state])
         ax.set(xlabel="Month, 2019–2024",ylabel="Unemployment rate (%, seasonally adjusted)",xlim=(pd.Timestamp("2019-01-01"),pd.Timestamp("2024-12-01")));ax.legend()
-        return self.save(fig,"19_unemployment_timeline_with_va.png","Monthly unemployment including Virginia",
-            "Every line contains 72 monthly observations. Peaks use adjusted monthly rates; the recovery table separately reports unadjusted annual averages. BLS uncertainty estimates are absent from these exports.")
+        return self.save(fig,"19_unemployment_timeline_with_va.png",f"Monthly unemployment including {self.names[self.state]}",
+            "Every line contains 72 monthly observations. Peaks use adjusted monthly rates; the annual-rate benchmark table separately reports unadjusted annual averages. BLS uncertainty estimates are absent from these exports.")
 
     def chart_reliability(self,age=False):
         dim="age" if age else "work_income";metrics=["lonely","lack_support"] if age else ["hardship"]
@@ -182,7 +184,7 @@ class Round1Followup:
         bar=fig.colorbar(image,ax=ax,ticks=[0,1,2],shrink=.6);bar.ax.set_yticklabels(["Passes rule","Suppressed","Absent cell"])
         name="23_reliability_heatmap_age.png" if age else "20_reliability_heatmap_work_income.png"
         return self.save(fig,name,("Age/social outcome" if age else "Work/income hardship")+f" reliability · Cycle {self.cycle}",
-            "Rule: valid n≥100 and Kish effective n≥30; not a guarantee of unbiased or precise estimates. All cycles' valid n, effective n, missing n, CIs and flags accompany the chart. Absent, suppressed and reported cells are distinct.")
+            "Rule: valid n≥100 and Kish effective n≥30; not a guarantee of unbiased or precise estimates. All cycles' valid n, effective n, missing n, CIs and flags accompany the chart. Absent, suppressed and reported cells are distinct. " + (AGE_NOTE if age else ""))
 
     def chart_national_trends(self):
         d=self.hps.loc[self.hps.state_fips.eq("US")&self.hps.dimension.eq("all")].sort_values("cycle")
@@ -202,21 +204,21 @@ class Round1Followup:
         for r in d.loc[d.low_unemployment_high_hardship].nlargest(5,"hardship_pct").itertuples():ax.annotate(r.state_name,(r.laus_aligned_unemployment_rate_pct,r.hardship_pct),xytext=(4,6),textcoords="offset points",fontsize=8)
         ax.set(xlabel="Aligned unemployment rate (%, unadjusted)",ylabel="Adults with hardship (%, weighted)")
         return self.save(fig,"22_unemployment_hardship_quadrants.png",f"Unemployment and hardship measure different things · Cycle {self.cycle}",
-            f"The median-based quadrant contains {int(d.low_unemployment_high_hardship.sum())} jurisdictions. Thresholds are exploratory, not validated need categories or an allocation rule. "+RANK_NOTE)
+            f"The at-or-below-median unemployment / at-or-above-median hardship quadrant contains {int(d.low_unemployment_high_hardship.sum())} jurisdictions. Thresholds are exploratory, not validated need categories or an allocation rule.")
 
     def export(self):
         pd.DataFrame(self.records).to_csv(self.output/"chart_captions.csv",index=False)
-        table=self.recovery.to_html(index=False,table_id="recovery",float_format=lambda x:f"{x:.3f}",escape=True)
+        table=self.benchmarks.to_html(index=False,table_id="recovery",float_format=lambda x:f"{x:.3f}",escape=True)
         page=["<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width'><title>Round 1 follow-up evidence</title><style>body{font:16px/1.5 system-ui;max-width:1350px;margin:30px auto;padding:20px}img{max-width:100%;height:auto}th,td{padding:7px;border:1px solid #ddd;text-align:left}table{border-collapse:collapse;font-size:12px}th{cursor:pointer;background:#e7f0f3}section{margin:35px 0}.scroll{overflow:auto}</style>",
-            "<h1>Round 1 follow-up evidence</h1><p>Evidence for the recorded Maya and Jordan requests. No Round 2 replies have been generated here.</p>",
-            "<p>"+html.escape(PHASE42_NOTE)+"</p><h2>Sortable recovery table</h2><p>Click a heading to sort. Exact published-rate recovery and the ±0.1 display band are separate. Annual rates are unadjusted; monthly peaks are adjusted. BLS uncertainty estimates are not provided.</p><div class='scroll'>",table,"</div>"]
+            "<h1>Round 1 follow-up evidence</h1><p>Evidence for the recorded Maya and Jordan requests. The Round 2 conversations are recorded separately.</p>",
+            "<p>"+html.escape(PHASE42_NOTE)+"</p><h2>Sortable unemployment-rate benchmark</h2><p>Click a heading to sort. The 2024 rate at or below 2019 benchmark and the ±0.1 percentage point display band are separate. Annual rates are unadjusted; monthly peaks are adjusted. BLS uncertainty estimates are not provided.</p><div class='scroll'>",table,"</div>"]
         for r in self.records:
             encoded=base64.b64encode((self.charts/r["file"]).read_bytes()).decode()
             page.append(f"<section><h2>{html.escape(r['title'])}</h2><img alt='{html.escape(r['title'],quote=True)}' src='data:image/png;base64,{encoded}'><p>{html.escape(r['caption'])}</p></section>")
         page.append("""<script>document.querySelectorAll('#recovery th').forEach((h,k)=>{let asc=true;h.onclick=()=>{const b=document.querySelector('#recovery tbody');const rows=Array.from(b.rows);rows.sort((a,c)=>{const x=a.cells[k].textContent,y=c.cells[k].textContent;const nx=Number(x),ny=Number(y);const d=x.trim()!==''&&y.trim()!==''&&Number.isFinite(nx)&&Number.isFinite(ny)?nx-ny:x.localeCompare(y);return asc?d:-d});rows.forEach(r=>b.appendChild(r));asc=!asc}})</script></html>""")
         (self.output/"state_profile_focus.html").write_text("\n".join(page),encoding="utf8")
         focus=self.hps.loc[self.hps.state_fips.eq(self.state)&self.hps.cycle.eq(self.cycle)&self.hps.dimension.eq("work_income")]
-        summary=dict(focus_state=self.state,focus_cycle=self.cycle,charts=len(self.records),state_cycle_rows=len(self.state_table),recovery_states=len(self.recovery),focus_work_income_suppressed=int(focus.hardship_suppressed.sum()),exact_rate_at_or_below_count=int(self.recovery.published_rate_at_or_below_2019.sum()),within_point1_count=int(self.recovery.rounding_band.eq("Within +/-0.1 pp").sum()),round1_followup_analysis="completed",round2_persona_responses="not generated")
+        summary=dict(focus_state=self.state,focus_cycle=self.cycle,charts=len(self.records),state_cycle_rows=len(self.state_table),benchmark_jurisdictions=len(self.benchmarks),focus_work_income_suppressed=int(focus.hardship_suppressed.sum()),exact_rate_at_or_below_count=int(self.benchmarks.published_rate_at_or_below_2019.sum()),within_point1_count=int(self.benchmarks.rounding_band.eq("Within +/-0.1 pp").sum()),round1_followup_analysis="completed",round2_persona_responses="recorded separately")
         (self.output/"summary.json").write_text(json.dumps(summary,indent=2),encoding="utf8");return summary
 
     def run(self):

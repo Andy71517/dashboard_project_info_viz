@@ -17,7 +17,7 @@ for r in rows('reports/round1_followup/state_recovery_table_with_flags.csv'):
     state=r['state_fips'];a,b=annual[(state,2019)],annual[(state,2024)]
     change=Decimal(b['unemployment_rate_pct'])-Decimal(a['unemployment_rate_pct'])
     require(Decimal(r['change_2019_2024_pp'])==change,state+' exact decimal change')
-    require((r['published_rate_at_or_below_2019']=='True')==(change<=0),state+' exact recovery')
+    require((r['published_rate_at_or_below_2019']=='True')==(change<=0),state+' exact annual-rate benchmark')
     expected='Within +/-0.1 pp' if abs(change)<=Decimal('.1') else 'Below by more than 0.1 pp' if change<0 else 'Above by more than 0.1 pp'
     require(r['rounding_band']==expected,state+' rounding band')
     data=[v for v in monthly if v['state_fips']==state and v['year']=='2020' and v['seasonal']=='S']
@@ -47,5 +47,5 @@ statuses=rows('personas/round1_request_status.csv')
 require(len(statuses)==17,'17 recorded requests')
 require(next(r for r in statuses if r['id']=='15')['requested_by'].startswith('Analyst'),'analyst proposal not attributed to personas')
 summary=json.loads((ROOT/'reports/round1_followup/summary.json').read_text())
-require(summary['round2_persona_responses']=='not generated','no invented Round 2 replies')
+require(summary['round2_persona_responses']=='recorded separately','Round 2 records remain separate')
 print(f'Passed {checks} Round 1 data, rounding, tie, suppression, key and scope checks.')

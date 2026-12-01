@@ -152,6 +152,8 @@ HPS cycle 9 unique replicate keys,True,51280
 HPS cycle 9 weight join,True,0
 HPS cycle 9 finite positive person weights,True,51280
 HPS cycle 9 finite nonnegative replicate weights,True,"(51280, 80)"
+Cycle 9 hardship replicate SE self-check: United States,True,"production=0.4003155954 pp, self-check=0.4003155954 pp"
+Cycle 9 hardship replicate SE self-check: Virginia,True,"production=1.9086706079 pp, self-check=1.9086706079 pp"
 20 random raw-to-processed checks,True,20
 610755 original HPS responses,True,610755
 unique HPS aggregate keys,True,8892
@@ -225,3 +227,4 @@ privacy export spotcheck_20_summary.csv,True,no forbidden respondent fields
 privacy export state_recovery_2019_2024.csv,True,no forbidden respondent fields
 privacy export validation_checks.csv,True,no forbidden respondent fields
 briefing charts,True,23
+Part 3 site data views and headline checks,True,"51 jurisdictions, 21 at or below 2019, Virginia 2.8% to 2.9%, and Virginia C9 suppression"
