@@ -10,9 +10,19 @@ How much does a state's unemployment rate tell us about the financial strain tha
 |---|---|
 | Part 1 · Source research | Evaluated HPS, LAUS, and a potential third source, CDC BRFSS. The core analysis uses HPS and LAUS. [Research reports](reports/phase1/) · [Source audit](audit/phase1/) |
 | Part 2 · Analysis and requirements | Cleaned and joined the data, prepared exploratory charts, recorded the Maya and Jordan stakeholder rounds, and used a labeled AI simulation of Elena to challenge the analysis. [Round 1 closeout](personas/round1_completion.md) · [Round 2 synthesis](personas/round2_completion.md) · [Round 3 challenge log](personas/round3_challenge_log.md) · [Part 2 requirements](reports/step3_requirement.md) |
-| Part 3 · Website and submission | The revised notebook, 23 charts, and ten public JSON files are ready. The interactive site, live deployment, site ZIP, and PDF guide with the AI-use note are pending. [Executed notebook](notebooks/COVID_Recovery_Step0.ipynb) · [Website data](site/data/) · [Website requirements](docs/Dashboard_Requirements.md) · [Work plan](docs/PART_3_WORK_PLAN.md) |
+| Part 3 · Website and submission | The revised notebook supplies data for **When work isn’t enough**, our article and six-view explorer. The site source and public JSON are in `site/`. [Executed notebook](notebooks/COVID_Recovery_Step0.ipynb) · [Website files](site/) · [Website requirements](docs/Dashboard_Requirements.md) · [Work plan](docs/PART_3_WORK_PLAN.md) |
 
-The notebook's automated comparison passed all 20 sampled cases. Separately, a team member (SM) manually compared those 20 original survey responses with their cleaned values on December 1, 2026 and found no discrepancies; the table stays private. [Validation record](docs/LOCAL_VALIDATION.md)
+The notebook passed all 20 automated case comparisons. On December 1, 2026, a teammate (SM) also compared those 20 original responses with their cleaned values and found no discrepancies. The detailed case file stays private. [Validation record](docs/LOCAL_VALIDATION.md)
+
+## Open the website locally
+
+From the repository root, run the command below. Open [the local story](http://localhost:8000/) in a browser and use the **Explore** link to try a state or cycle.
+
+```bash
+python -m http.server 8000 --directory site
+```
+
+HTML and CSS lay out the story. JavaScript runs the explorer, and D3 draws the charts from the JSON files. The D3 bundle and its license are included, so the site can run locally without downloading libraries. The labor-market table and estimate details use standard HTML. To publish the site, select **GitHub Actions** in the repository's Pages settings and run **Publish data story**. [Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## What the analysis found
 
@@ -54,7 +64,7 @@ HPS uses repeated cross-sections and outcome-specific valid responses. Suppressi
 |---|---|
 | [notebooks/](notebooks/) | Executed preparation and analysis notebook |
 | [data/processed/](data/processed/) | HPS aggregates, BLS monthly and annual series, bridge and joined analysis tables |
-| [site/data/](site/data/) | Nine public view data files and their field dictionary |
+| [site/](site/) | Story, interactive explorer, charts, and public data |
 | [audit/](audit/) | Phase 1 source research and Step 0 fingerprints, cleaning logs, and validation |
 | [reports/](reports/) | Research reports, Part 2 requirements, HTML briefings, and chart exports |
 | [personas/](personas/) | Stakeholder transcripts, review evidence, and decisions |
@@ -64,4 +74,4 @@ HPS uses repeated cross-sections and outcome-specific valid responses. Suppressi
 
 ## AI use and review
 
-AI assisted with source research, code, notebook execution, visualization, and documentation. Maya and Jordan's recorded role-play used GPT-5.6 Terra in HOKIEAI ONEchat. Elena's GPT-6 ChatGPT dialogue was a simulated skeptical review. Automated checks and project self-checks are documented in the validation record. A teammate's manual review of 20 sampled cases (SM, December 1, 2026; no discrepancies) is a separate record, and no independent statistical review has been done. [Stakeholder records](personas/) · [Validation record](docs/LOCAL_VALIDATION.md)
+AI assisted with source research, code, notebook execution, visualization, the website, and documentation. Maya and Jordan's recorded role-play used GPT-5.6 Terra in HOKIEAI ONEchat. Elena's GPT-6 ChatGPT dialogue was a simulated skeptical review. The validation record lists the automated tests and the teammate's manual review of 20 cases. An independent statistical review remains open. [Stakeholder records](personas/) · [Validation record](docs/LOCAL_VALIDATION.md)
