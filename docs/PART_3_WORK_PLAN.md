@@ -2,7 +2,7 @@
 
 Ordered by priority. N-numbers refer to the [notebook revision plan](NOTEBOOK_REVISION_PLAN.md). Grading weights come from the [assignment requirements](PART_3_REQUIREMENTS.md). The [dashboard requirements](Dashboard_Requirements.md) contain the current website specification. The [Part 2 requirements report](../reports/step3_requirement.md) and [Round 3 challenge log](../personas/round3_challenge_log.md) record the decisions that informed it.
 
-**Status, December 1, 2026.** The notebook run, public JSON exports, first website build, and manual review of the 20 sampled cases are complete. The [website source](../site/) contains the story, six explorer views, and the data and methods section. [Notebook validation](LOCAL_VALIDATION.md) · [Public site inputs](../site/data/)
+**Status, December 1, 2026.** The notebook run, public JSON exports, website, and manual review of the 20 sampled cases are complete. The [website source](../site/) contains the story, six explorer views, and the data and methods section. [Live site](https://andy71517.github.io/dashboard_project_info_viz/) · [Notebook validation](LOCAL_VALIDATION.md)
 
 ## How the site will read
 
@@ -74,9 +74,8 @@ Every chart needs a title, labeled axes with units, a legend where needed, a cle
 - Test in at least two browsers and at laptop and narrower widths.
 
 ### W10. Deploy and verify the live site
-- Publish and open the public URL from a different device or account, with caches cleared.
-- Confirm all data loads from the host and nothing references local paths.
-- Do this well before presentation day and keep the URL in the report.
+- GitHub Pages published the site. We checked that a browser could open the public story, load the charts and data, and change selections. [Live site](https://andy71517.github.io/dashboard_project_info_viz/) · [Checks](WEBSITE_CHECKS.md)
+- Keep the public URL in the report and open it before the presentation.
 
 ### W11. Final submission package
 - **Zip** (not RAR or another Windows-only format) with HTML, JS, CSS and processed data. Exclude raw HPS files, `private_checks/` and the Colab support ZIP.
@@ -85,7 +84,7 @@ Every chart needs a title, labeled axes with units, a legend where needed, a cle
 
 ### W12. Update repository documentation
 - The [README](../README.md) links to the build and explains how to open it locally. The [notebook walkthrough](START_HERE.md), [data guide](DATA_AND_SOURCES.md), and [validation notes](LOCAL_VALIDATION.md) cover the data pipeline.
-- Add the live URL once it is verified. Link the existing manual case-review record from the submission.
+- The README links to the live site. The submission guide records the manual review.
 - Rerun the repository checks and link the website test results from the documentation.
 
 ---

@@ -16,6 +16,8 @@ The notebook passed all 20 automated case comparisons. On December 1, 2026, a te
 
 ## Open the website locally
 
+The public site is available at [When work isn’t enough](https://andy71517.github.io/dashboard_project_info_viz/).
+
 From the repository root, run the command below. Open [the local story](http://localhost:8000/) in a browser and use the **Explore** link to try a state or cycle.
 
 ```bash
