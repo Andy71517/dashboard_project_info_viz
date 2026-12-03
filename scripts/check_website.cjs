@@ -58,7 +58,11 @@ async function verify(browserType, width) {
     assert.equal(await secondState().inputValue(), '49');
     assert(await page.locator('#labor-story').evaluate(n => !!(n.compareDocumentPosition(document.querySelector('.study-controls')) & Node.DOCUMENT_POSITION_FOLLOWING)));
     assert.equal(await page.locator('#story-grid > .study-card').count(), 2);
-    assert.equal(await page.locator('#further-grid > .study-card').count(), 3);
+    assert.equal(await page.locator('#further-grid > .study-card').count(), 2);
+    assert.deepEqual(await page.locator('article .study-card').evaluateAll(cards => cards.map(c => c.id)), ['study-labor','study-history','study-household','study-contact','study-transport','study-health']);
+    assert.deepEqual(await page.locator('article .step-label').allTextContents(), [1,2,3,4,5,6].map(n => `Step ${n} of 6`));
+    assert.equal(await page.locator('article .next-step').count(), 6);
+    assert.equal(await page.locator('article .next-step:last-child').count(), 6);
 
     assert.equal(await page.locator('#study-history svg rect').count(), 6);
     await page.locator('#study-age').selectOption('18–34');

@@ -163,3 +163,11 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 @media(max-width:850px){.labor-pair,.further-grid{grid-template-columns:1fr}.labor-plot:nth-child(2) .study-chart{margin-top:.75rem}.labor-plot h3{min-height:0}.labor-plot .study-legend{min-height:0}.study-card h2{font-size:1.75rem}.guided-work .study-card{padding:1.1rem}.hero{padding-top:2rem}.chapter-intro{margin-top:2rem}}
 
 .annual-caption{font-size:.875rem;color:var(--muted);margin:.3rem 0 .7rem}.labor-plot .study-readout{min-height:4rem}
+
+/* A continuous sequence: each study hands a question to the next one. */
+.journey-intro{max-width:75rem;margin:0 auto 2rem;padding:1.5rem 1.8rem;background:#f2eee7;border-left:4px solid #c45a32;border-radius:6px}.journey-intro h2{font:700 clamp(1.8rem,3.5vw,2.8rem)/1.1 var(--serif);letter-spacing:-.035em;margin:.4rem 0 .8rem}.journey-intro>p:not(.eyebrow){max-width:53rem}.journey-intro .journey-limit{font-size:.875rem;color:var(--muted);margin-top:1rem}
+.story-bridge{font-size:1rem;line-height:1.5;color:var(--ink);padding-bottom:1rem;margin-bottom:1rem;border-bottom:1px solid var(--rule)}.step-label{font-size:.875rem;font-weight:750;color:var(--accent);margin-bottom:.4rem}.next-step{font-size:.9rem;font-weight:650;align-self:flex-start;margin-top:1.2rem;padding:.4rem 0;min-height:40px}.guided-work{display:grid;gap:2rem}.guided-work .study-card:not(#study-labor) h2{font-size:clamp(1.6rem,2.7vw,2.2rem)}
+#study-history .study-chart{max-width:54rem}#study-history .study-takeaway{max-width:55rem}.further-grid .study-card h2{font-size:clamp(1.55rem,2.5vw,2rem)}
+.guided-work{grid-template-columns:1fr}
+@media(max-width:1260px){.journey-intro{margin-left:1.1rem;margin-right:1.1rem}}
+@media(max-width:850px){.journey-intro{padding:1.1rem}.guided-work{grid-template-columns:1fr}}

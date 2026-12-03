@@ -6,10 +6,10 @@
   <meta name="description" content="Explore work, food, health and social connection across U.S. labor-market data and household survey results, 2019–2024.">
   <meta name="theme-color" content="#f9f7f1">
   <title>Beyond the Rebound | Group 6</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=20261203-journey">
   <script src="./vendor/d3.v7.9.0.min.js" defer></script>
-  <script type="module" src="./site.js?v=20261203-story-copy"></script>
-  <script type="module" src="./studies.js?v=20261203-story-copy"></script>
+  <script type="module" src="./site.js?v=20261203-journey"></script>
+  <script type="module" src="./studies.js?v=20261203-journey"></script>
 </head>
 <body>
   <a class="skip" href="#story">Skip to the story</a>
@@ -29,23 +29,29 @@
         <p class="deck">Unemployment fell after 2020. Daily life tells a wider story.</p>
         <p class="byline">By Anirudh Reddy Alledula, Shane Malamut and Yuxing Zhou · Group 6</p>
         <p class="story-opening">The sharp rise in unemployment in 2020 was followed by a fall. But a lower rate does not always mean more people are working, and work alone tells us little about social connection. We looked at jobs, living arrangements and transportation to see what the headline numbers leave out.</p>
-        <p class="reading-time">A three-minute story · U.S. labor data, 2019–2024 · Household survey comparisons, 2024</p>
-        <nav class="story-links" aria-label="Story stops"><a href="#study-labor">Jobs</a><a href="#connection-story">Living arrangements</a><a href="#study-transport">Transportation</a><a href="#explore">Explore states</a></nav>
+        <p class="reading-time">A short guided story · U.S. labor data, 2019–2024 · Household survey comparisons, 2024</p>
       </header>
-      <div class="story-grid guided-work" id="labor-story" aria-label="Jobs: rates and counts"></div>
-      <header class="chapter-intro" id="connection-story"><p class="eyebrow">Connection · U.S. survey, 2024</p><h2>Who we live with is only part of the picture.</h2><p>Sharing a home and feeling connected are different things. The survey lets us look beyond household size, first at age and then at whether people have enough transportation to get around.</p></header>
+      <section class="journey-intro" aria-labelledby="journey-title">
+        <p class="eyebrow">Follow the story</p>
+        <h2 id="journey-title">Recovery, in six steps.</h2>
+        <p>Start with jobs, then follow the questions into household needs, connection, transportation and health. Each step adds something the last chart could not tell us.</p>
+        <nav class="story-links" aria-label="Story stops"><a href="#study-labor">1. Jobs</a><a href="#study-history">2. Daily needs</a><a href="#study-household">3. Living arrangements</a><a href="#study-contact">4. Contact</a><a href="#study-transport">5. Transportation</a><a href="#study-health">6. Health and work</a></nav>
+        <p class="journey-limit">These are connected questions, not a chain of proven causes. The charts do not follow the same people over time.</p>
+      </section>
+      <div class="story-grid guided-work" id="labor-story" aria-label="Steps 1 and 2: jobs and household needs"></div>
+      <header class="chapter-intro" id="connection-story"><p class="eyebrow">Connection · U.S. survey, 2024</p><h2>Who we live with is only part of the picture.</h2><p>Household needs are one part of daily life. The next two charts turn to connection: first who people live with, then how often they meet or talk with others.</p></header>
       <section class="study-controls" aria-label="Social and health study controls">
-        <div><strong>Look at another group or survey period</strong><p>Change the dates, age group or social measure for the two connection charts below. These choices also update the contact and long-COVID charts farther down. All four describe adults across the U.S.</p></div>
+        <div><strong>Look at another group or survey period</strong><p>Choose dates and an age group for steps 3–6. The social measure changes steps 3–5; step 6 always shows recent work. All four use U.S. survey estimates. The jobs and historical charts keep their own dates.</p></div>
         <label for="study-cycle">Survey round<select id="study-cycle"></select></label>
         <label for="study-age">Age group<select id="study-age"><option value="All adults">All adults</option><option>18–34</option><option>35–64</option><option>65+</option></select></label>
         <label for="study-outcome">Social measure<select id="study-outcome"><option value="SOCIAL2">Frequent loneliness</option><option value="SOCIAL1">Not enough support</option></select></label>
         <button type="button" id="reset-studies">Reset comparisons</button>
         <p id="study-selection" class="study-selection" aria-live="polite"></p>
       </section>
-      <div class="story-grid" id="story-grid" aria-label="Living arrangements and transportation"></div>
-      <div class="story-takeaway"><strong>Recovery needs more than one measure.</strong><p>A falling unemployment rate answers one question about recovery. It does not tell us whether people feel connected or have the transportation they need. Reading these measures together gives us a fuller description of daily life, while leaving the reasons for the differences open.</p><a href="#further-studies">See three more studies</a> · <a href="#explore">Compare states</a></div>
-      <header class="chapter-intro" id="further-studies"><p class="eyebrow">Further exploration</p><h2>Food, contact and health add context.</h2><p>The same questions reach into other parts of daily life. Earlier surveys show reports of trouble affording basics. The 2024 survey also lets us compare social contact, ongoing symptoms and recent work.</p></header>
-      <div class="story-grid further-grid" id="further-grid" aria-label="Food, contact and health studies"></div>
+      <div class="story-grid" id="story-grid" aria-label="Steps 3 and 4: living arrangements and contact"></div>
+      <header class="chapter-intro" id="further-studies"><p class="eyebrow">Access, health and work</p><h2>What else shapes daily life?</h2><p>The contact chart describes how often people connect. The next question is whether transportation access goes with different experiences. Finally, health brings the story back to where it began: work.</p></header>
+      <div class="story-grid further-grid" id="further-grid" aria-label="Steps 5 and 6: transportation and health"></div>
+      <div class="story-takeaway"><strong>A rebound in jobs is a starting point.</strong><p>The six charts widen the question: from the labor market to everyday needs, from household size to contact, and from transportation to health and work. Together, they show why one headline number cannot stand in for all of daily life.</p><p>They do not explain why every difference exists. Age, income, health and other circumstances may overlap, and these comparisons cannot separate their effects.</p><a href="#explore">Now test the patterns in the state explorer</a> · <a href="#methods">Read the methods</a></div>
       <p class="story-close">The questions connect, but they do not all cover the same years. Job-market data run from 2019–2024. The food chart shows selected survey periods from 2020–2024. Social-connection and health comparisons here use 2024; transportation starts in round 8. None of these comparisons establishes what caused the differences.</p>
     </article>
 
