@@ -17,7 +17,7 @@
     <div class="mast-inner">
       <a class="wordmark" href="#story">Group 6 <span>Virginia Tech</span></a>
       <nav aria-label="Page sections">
-        <a href="#story">Six views</a><a href="#explore">Explore</a><a href="#methods">Methods</a>
+        <a href="#story">The story</a><a href="#explore">Explore</a><a href="#methods">Methods</a>
       </nav>
     </div>
   </header>
@@ -26,19 +26,26 @@
       <header class="hero">
         <p class="eyebrow">Work, health and daily life <span>U.S. data, 2019–2024</span></p>
         <h1 id="headline">Beyond the Rebound<span class="title-dot">.</span></h1>
-        <p class="deck">More people working does not tell us everything about how people are doing.</p>
+        <p class="deck">The job market recovered. That is only part of the story.</p>
         <p class="byline">By Anirudh Reddy Alledula, Shane Malamut and Yuxing Zhou · Group 6</p>
-        <p class="story-opening">We started by asking what recovery looks like in the job market. We then looked at food, health, living arrangements and social contact. These six views show why those questions need more than one measure.</p>
-        <a class="explore-link" href="#explore">Explore individual states</a>
+        <p class="story-opening">A lower unemployment rate can come with fewer people working. Living with others does not rule out loneliness. Three comparisons show why one number cannot describe how people are doing.</p>
+        <p class="reading-time">A three-minute story · U.S. labor data, 2019–2024 · Household survey comparisons, 2024</p>
+        <nav class="story-links" aria-label="Story stops"><a href="#study-labor">Jobs</a><a href="#connection-story">Living arrangements</a><a href="#study-transport">Transportation</a><a href="#explore">Explore states</a></nav>
       </header>
+      <div class="story-grid guided-work" id="labor-story" aria-label="Jobs: rates and counts"></div>
+      <header class="chapter-intro" id="connection-story"><p class="eyebrow">Connection · U.S. survey, 2024</p><h2>Who we live with is only part of the picture.</h2><p>Age and access to transportation add context. Start with the final survey round, then try a different age group or measure.</p></header>
       <section class="study-controls" aria-label="Social and health study controls">
-        <div><strong>Explore the 2024 studies</strong><p>These controls update the four social and health charts. All four show U.S. estimates.</p></div>
+        <div><strong>Try another comparison</strong><p>These controls update the connection charts below and the contact and health charts in Further exploration. All show U.S. estimates.</p></div>
         <label for="study-cycle">Survey round<select id="study-cycle"></select></label>
         <label for="study-age">Age group<select id="study-age"><option value="All adults">All adults</option><option>18–34</option><option>35–64</option><option>65+</option></select></label>
         <label for="study-outcome">Social measure<select id="study-outcome"><option value="SOCIAL2">Frequent loneliness</option><option value="SOCIAL1">Not enough support</option></select></label>
+        <button type="button" id="reset-studies">Reset comparisons</button>
         <p id="study-selection" class="study-selection" aria-live="polite"></p>
       </section>
-      <div class="story-grid" id="story-grid" aria-label="Six research views"></div>
+      <div class="story-grid" id="story-grid" aria-label="Living arrangements and transportation"></div>
+      <div class="story-takeaway"><strong>Recovery needs more than one measure.</strong><p>Jobs, social connection and access to transportation tell us different things about daily life. These comparisons show patterns; they do not establish what caused them.</p><a href="#further-studies">See three more studies</a> · <a href="#explore">Compare states</a></div>
+      <header class="chapter-intro" id="further-studies"><p class="eyebrow">Further exploration</p><h2>Food, contact and health add context.</h2><p>These three studies offer more to explore after the main story. Historical figures are dated snapshots; contact and health comparisons use 2024.</p></header>
+      <div class="story-grid further-grid" id="further-grid" aria-label="Food, contact and health studies"></div>
       <p class="story-close">The questions connect, but they do not all cover the same years. Job-market data run from 2019–2024. The food chart shows selected survey periods from 2020–2024. Social-connection and health comparisons here use 2024; transportation starts in round 8. None of these comparisons establishes what caused the differences.</p>
     </article>
 
@@ -62,7 +69,7 @@
           <button type="button" data-view="scatter" aria-pressed="false">Unemployment and bills</button>
         </nav>
         <div id="panel" class="panel" aria-busy="true"><p>Loading the survey data…</p></div>
-        <noscript><p>Turn on JavaScript to use the explorer. You can still read the story and see the two charts above.</p></noscript>
+        <noscript><p>Turn on JavaScript to use the explorer. The chart views also require JavaScript. Sources and methods remain readable below.</p></noscript>
       </div>
     </section>
 
