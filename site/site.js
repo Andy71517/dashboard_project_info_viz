@@ -1,5 +1,5 @@
 import { colors, horizontal, integer, percent, responsive, scatter } from "./charts.js";
-import { bokehChart, groupSpec, plotlyChart } from "./python-charts.js";
+import { groupSpec, plotlyChart } from "./python-charts.js";
 
 const select = id => document.getElementById(id);
 const files = new Map();
@@ -391,11 +391,19 @@ function laborView(panel, data, monthly) {
     "Read from left to right to follow time. A higher line means higher unemployment. Look for the jump in 2020. Move over the line or open the table for a specific month.");
   const lineColors = [colors.green, colors.rust, colors.gold];
   legend(panel, trends.map((row, index) => [row.state_name, lineColors[index], true]));
-  pythonChart(panel, node => bokehChart(node, "Monthly unemployment rates from 2019 to 2024",
-    async () => (await read("monthly-bokeh", "figures"))[fips]));
-  const monthlyTable = details(panel, "See the unemployment rate for each month");
   const codes = trends.map(row => row.state_fips);
   const monthRows = monthly.filter(row => codes.includes(row.state_fips) && row.seasonal === "S");
+  pythonChart(panel, node => plotlyChart(node, "Monthly unemployment rates from 2019 to 2024", async () => ({
+    data: trends.map((row, index) => ({type: "scatter", mode: "lines", name: row.state_name,
+      x: monthRows.filter(item => item.state_fips === row.state_fips).map(item => item.date),
+      y: monthRows.filter(item => item.state_fips === row.state_fips).map(item => item.unemployment_rate_pct),
+      line: {color: lineColors[index], width: 2.5}, hovertemplate: "%{x|%b %Y}<br>%{y:.1f}%<extra>%{fullData.name}</extra>"})),
+    layout: {height: 350, margin: {l: 55, r: 15, t: 20, b: 60}, showlegend: false,
+      paper_bgcolor: "transparent", plot_bgcolor: "transparent", font: {family: "system-ui", size: 14},
+      xaxis: {title: {text: "Month, 2019–2024"}, fixedrange: true},
+      yaxis: {title: {text: "Unemployment (%)"}, ticksuffix: "%", rangemode: "tozero", fixedrange: true}}
+  })));
+  const monthlyTable = details(panel, "See the unemployment rate for each month");
   table(monthlyTable, ["Place", "Month", "Unemployment rate (%)"],
     monthRows.map(row => [row.state_name, row.date.slice(0, 7), percent(row.unemployment_rate_pct)]),
     "Seasonally adjusted monthly unemployment rates");

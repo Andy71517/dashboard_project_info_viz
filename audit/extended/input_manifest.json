@@ -1,0 +1,72 @@
+[
+  {
+    "file": "HPS_Phase4Cycle01_PUF_CSV.zip",
+    "sha256": "f3e9f3bf6a94dbc8a4b8d46e8720e8a1eb24ccda367c599716db89fc563aedb2",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2024/cycle01/HPS_Phase4Cycle01_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Phase4Cycle02_PUF_CSV.zip",
+    "sha256": "0f4a197682fb133e907b2d75d9875937fa07fe98e371267cd4300cad46b94d19",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2024/cycle02/HPS_Phase4Cycle02_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Phase4Cycle03_PUF_CSV.zip",
+    "sha256": "62c0c379584975ce446d4ca115d41c0a5bdbeebfb98eb463f7e4bd0fda0c86e4",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2024/cycle03/HPS_Phase4Cycle03_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Phase4-1Cycle04_PUF_CSV.zip",
+    "sha256": "ac4661b1e342f6b0cc819c425bf6d8730bb610148b96f078ae5d0dff2806b82c",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2024/cycle04/HPS_Phase4-1Cycle04_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Phase4-1Cycle05_PUF_CSV.zip",
+    "sha256": "a0e1ce6900f0fd63ad54481cf7beb1a50a1c9c0e8a7cc36240797ad4d48b2cc5",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2024/cycle05/HPS_Phase4-1Cycle05_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Phase4-1Cycle06_PUF_CSV.zip",
+    "sha256": "a08e0d2ad2dc94b4c78ff4221d0895c5c5992ee0c90c344387f3a3b728769403",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2024/cycle06/HPS_Phase4-1Cycle06_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Phase4-1Cycle07_PUF_CSV.zip",
+    "sha256": "08be2f74a25bbd05d519ab91d78fcf5855d6b6c53f639e7aeb80ffe9d511afea",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2024/cycle07/HPS_Phase4-1Cycle07_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Phase4-2Cycle08_PUF_CSV.zip",
+    "sha256": "cd42679457175df0b8aee022de47bda9125ed4938950daf3ea9cd4c937997e77",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2024/cycle08/HPS_Phase4-2Cycle08_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Phase4-2Cycle09_PUF_CSV.zip",
+    "sha256": "95b2f11023056d65bb01296f3c780cbc4cc0ee3cdbef28c1360d3880d61b9519",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2024/cycle09/HPS_Phase4-2Cycle09_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Week01_PUF_CSV.zip",
+    "sha256": "0e56d5a517948c39d519706f18a473fc95345919b313574b04a072f030bd2226",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2020/wk1/HPS_Week01_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Week13_PUF_CSV.zip",
+    "sha256": "8d5490ce881aae4862bd241cf1f28ff41297bb3fa46576afe2f568efe7ebdea6",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2020/wk13/HPS_Week13_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Week22_PUF_CSV.zip",
+    "sha256": "b811353f6c88bd54a6c70d3004fe0aea4c0fbdf94787bbab627acecd22e18225",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2021/wk22/HPS_Week22_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Week41_PUF_CSV.zip",
+    "sha256": "10ded9cd7be2e761d47c59284c9aa0b1a16cb474ae37ec7a686462f030a87c0d",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2022/wk41/HPS_Week41_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Week63_PUF_CSV.zip",
+    "sha256": "74e0f6a49b35504aeadd495f2e69f72b235e48b2fe4d7f39d58f0fef7e6e69b4",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2023/wk63/HPS_Week63_PUF_CSV.zip"
+  }
+]

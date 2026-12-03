@@ -6,6 +6,9 @@ on:
     paths:
       - "site/**"
       - ".github/workflows/pages.yml"
+      - ".github/workflows/website-checks.yml"
+      - "scripts/check_website.cjs"
+      - "scripts/check_extended.py"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +21,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  checks:
+    uses: ./.github/workflows/website-checks.yml
   publish:
+    needs: checks
     runs-on: ubuntu-latest
     environment:
       name: github-pages

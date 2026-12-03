@@ -1,20 +1,21 @@
 # Website checks
 
-The site uses the JSON files exported from the revised notebook. Python prepares the article figures and the charts that use Plotly and Bokeh. The site includes the public data, generated figures, and browser libraries. [Figure inventory](FIGURE_INVENTORY.md)
+## December 3 dashboard update
 
-| Check | Result |
-|---|---|
-| Story figures and default explorer | The article has two figures with wide and narrow versions. The default explorer selection is the United States, Cycle 9. |
-| Hardship units, sorting, and trends | The count toggle changed the value and removed percentage intervals from the count chart. Alphabetical sorting began with Alabama. The hardship trend marked Cycle 8 and broke the lines at the boundary. |
-| State and cycle controls | Changing to the U.S. changed the recent-worker under-$50,000 estimate from suppressed to 55.8%. Changing to Cycle 8 updated the collection dates and retained the survey note. |
-| Small groups and estimate details | The Virginia example should show 98 valid answers and an effective sample of 49.2. Its Plotly view displays a suppression label and preserves the row in the keyboard-accessible estimate table. |
-| U.S. labor examples | The national selection labels the same three states as the monthly data. |
-| Social outcomes and age | The tests switched Virginia from loneliness to anxiety symptoms, and age from the national view to a state comparison and the support outcome. |
-| Labor-market comparisons | The table displayed all 51 jurisdictions. The checks covered both sort directions, Louisiana and Maryland under the falling rate/employment filter, and an empty range. The annual benchmarks and monthly timeline also rendered. |
-| State scatter and data files | Cycle 9 shows 51 jurisdiction marks and a rank correlation of 0.10. The state and cycle controls read committed JSON from the site directory. |
+The page has six chart-led questions in two columns at desktop widths and one below 850 pixels. Two new D3 SVG views show labor history and dated household snapshots. Four Plotly bar views show the new national social/health comparisons. The original explorer and its tasks remain below.
 
-We opened the public site, confirmed the earlier article and Virginia default, and switched the work and income chart from the suppressed Virginia estimate to 55.8% nationally. The Bokeh monthly timeline loaded, and the scatterplot showed 51 marks. The narrow layout loaded its smaller article figure without horizontal page overflow. The **Check the data story** workflow runs a separate set of browser tests. [Review record](LOCAL_VALIDATION.md)
+Observed locally through the browser:
 
-GitHub Pages published the updated site. The workflow republishes changes to the site directory from `main`. [Live site](https://andy71517.github.io/dashboard_project_info_viz/) · [Deployment run](https://github.com/Andy71517/dashboard_project_info_viz/actions/runs/46704635920)
+- Six charts rendered. The 1280-pixel view used two columns; the 390-pixel view stacked them without horizontal page overflow.
+- The age selector updated the new studies. Selecting ages 18–34 retained suppressed long-COVID cells as 'Too little data'.
+- Selecting round 1 displayed an unavailable-question message for transportation, rather than an invented value.
+- Switching loneliness/support updated the study coverage and values.
+- Clicking D3 and Plotly marks updated their persistent detail panels with values, intervals and sample information.
+- The original explorer's Virginia recent-worker/under-$50k cell remained suppressed at 98 valid answers.
+- No JavaScript page errors were recorded in these checks.
 
-The state map, state timeline small multiples, and filtered downloads were optional in the requirements. The site gives readers a sorted state chart, one monthly timeline view, and the public source files. The table displays and filters the published-rate benchmark and the close-rate band separately.
+Automated source/data checks: 768 existing repository checks and 3,632 Round 1 checks passed after documentation updates. The extended-study checks separately validate suppression, intervals, coverage, privacy and reproduction of nine national hardship baselines. Browser regression checks are run in Chromium at 1280/390 pixels and Firefox at 1280 pixels by the publication workflow. Their final status must be read from the workflow run; this document does not predeclare that result.
+
+The original two-image article and Bokeh timeline have been replaced. Browser tests now check the six-card structure and new controls while retaining the original state/cycle/count, suppression, labor-table and scatter regressions. Pages publication waits for those checks. The documented manual 20-case review concerns the original preparation, not an independent review of every newly analyzed variable.
+
+The history bars are selected survey periods, not annual averages. The health/connection studies are national or broad age groups, not new state-level estimates. Chart durations alone are not a performance benchmark; the local checks confirmed responsive selection but did not measure a frame-rate target.

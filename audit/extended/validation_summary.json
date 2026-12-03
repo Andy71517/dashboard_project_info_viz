@@ -1,0 +1,19 @@
+{
+  "raw_response_records": 610755,
+  "cycles": 9,
+  "estimates_including_baseline": 993,
+  "baseline_reproduction_max_tolerance": 1e-06,
+  "baseline_fields": [
+    "pct",
+    "ci90_lower",
+    "ci90_upper",
+    "valid_n",
+    "effective_n",
+    "missing_n"
+  ],
+  "suppression_and_interval_checks": "passed",
+  "unique_keys": "passed",
+  "valid_plus_missing": "passed",
+  "formal_contrasts": "not performed",
+  "independent_review": "not performed"
+}

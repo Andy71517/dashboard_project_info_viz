@@ -1,8 +1,8 @@
-# COVID recovery and household well-being
+# Beyond the Rebound
 
 Information Visualization, Group 6 · Anirudh Reddy Alledula, Shane Malamut, and Yuxing Zhou
 
-How much does a state's unemployment rate tell us about the financial strain that households report? This project uses the **2024 Census Household Pulse Survey (HPS), Cycles 1–9**, and **2019–2024 BLS Local Area Unemployment Statistics (LAUS)** to look at state labor markets, difficulty paying household expenses, and self-reported social well-being. The comparisons are descriptive. [Data sources and methods](docs/DATA_AND_SOURCES.md)
+What does labor-market recovery tell us about daily life, and what does it leave out? This project uses the **2024 Census Household Pulse Survey (HPS), Cycles 1–9**, and **2019–2024 BLS Local Area Unemployment Statistics (LAUS)** to look at state labor markets, difficulty paying household expenses, and self-reported social well-being. The comparisons are descriptive. [Data sources and methods](docs/DATA_AND_SOURCES.md)
 
 ## Project status
 
@@ -10,13 +10,13 @@ How much does a state's unemployment rate tell us about the financial strain tha
 |---|---|
 | Part 1 · Source research | Evaluated HPS, LAUS, and a potential third source, CDC BRFSS. The core analysis uses HPS and LAUS. [Research reports](reports/phase1/) · [Source audit](audit/phase1/) |
 | Part 2 · Analysis and requirements | Cleaned and joined the data, prepared exploratory charts, recorded the Maya and Jordan stakeholder rounds, and used a labeled AI simulation of Elena to challenge the analysis. [Round 1 closeout](personas/round1_completion.md) · [Round 2 synthesis](personas/round2_completion.md) · [Round 3 challenge log](personas/round3_challenge_log.md) · [Part 2 requirements](reports/step3_requirement.md) |
-| Part 3 · Website and submission | The revised notebook supplies data for **When bills are hard to pay**, our article and six-view explorer. The site source and public JSON are in `site/`. [Executed notebook](notebooks/COVID_Recovery_Step0.ipynb) · [Website files](site/) · [Website requirements](docs/Dashboard_Requirements.md) · [Work plan](docs/PART_3_WORK_PLAN.md) |
+| Part 3 · Website and submission | The revised notebook supplies data for **Beyond the Rebound**, our six-view dashboard and retained state explorer. The site source and public JSON are in `site/`. [Executed notebook](notebooks/COVID_Recovery_Step0.ipynb) · [Website files](site/) · [Website requirements](docs/Dashboard_Requirements.md) · [Work plan](docs/PART_3_WORK_PLAN.md) |
 
 The notebook passed all 20 automated case comparisons. On December 1, 2026, a teammate (SM) also compared those 20 original responses with their cleaned values and found no discrepancies. The detailed case file stays private. [Validation record](docs/LOCAL_VALIDATION.md)
 
 ## Open the website locally
 
-The public site is available at [When bills are hard to pay](https://andy71517.github.io/dashboard_project_info_viz/).
+The public site is available at [Beyond the Rebound](https://andy71517.github.io/dashboard_project_info_viz/).
 
 From the repository root, run the command below. Open [the local story](http://localhost:8000/) in a browser and use the **Explore** link to try a state or cycle.
 
@@ -24,7 +24,9 @@ From the repository root, run the command below. Open [the local story](http://l
 python -m http.server 8000 --directory site
 ```
 
-Matplotlib draws the two article figures. In the explorer, D3 draws two hardship comparisons and the state scatterplot, Plotly handles group comparisons and annual benchmarks, and Bokeh shows the monthly unemployment timeline. The table and estimate details use standard HTML. The browser libraries and licenses are included. [All figures](docs/FIGURE_INVENTORY.md)
+D3 draws the new labor timeline and historical snapshot bars, as well as the retained hardship and scatter views. Plotly draws the new social/health bars and the remaining explorer charts, including the monthly timeline previously drawn with Bokeh. The notebook's Matplotlib figures remain available as analysis artifacts. The browser libraries and licenses are included. [Requirements addendum](docs/REQUIREMENTS_ADDENDUM.md) · [Figure inventory](docs/FIGURE_INVENTORY.md)
+
+The main dashboard uses 2019–2024 BLS data, selected 2020–2024 food/expense survey periods, and 2024 national social/health comparisons. Historical bars are dated snapshots, not yearly averages or a continuous trend. Transportation begins in round 8. New studies are reproducible with the scripts and fingerprints in `audit/extended/`; no respondent rows are published.
 
 The checked-in site runs as-is. To rebuild the figures after changing the source data, run `python -m pip install -r scripts/site-requirements.txt` and `python scripts/build_site_figures.py` from the repository root. To publish, select **GitHub Actions** in Pages settings and run **Publish data story** from `main`. [Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
@@ -79,3 +81,8 @@ HPS uses repeated cross-sections and outcome-specific valid responses. Suppressi
 ## AI use and review
 
 AI assisted with source research, code, notebook execution, visualization, the website, and documentation. Maya and Jordan's recorded role-play used GPT-5.6 Terra in HOKIEAI ONEchat. Elena's GPT-6 ChatGPT dialogue was a simulated skeptical review. The validation record lists the automated tests and the teammate's manual review of 20 cases. An independent statistical review remains open. [Stakeholder records](personas/) · [Validation record](docs/LOCAL_VALIDATION.md)
+
+
+## December 3 expansion
+
+The original state/group explorer remains available. Six main views add labor history, selected household snapshots, living arrangements, social contact, transportation and long-COVID work comparisons. See the [addendum](docs/REQUIREMENTS_ADDENDUM.md), [extended-study checks](audit/extended/validation_summary.json), and [website verification record](docs/WEBSITE_CHECKS.md). Run `python scripts/check_extended.py` for aggregate invariants and baseline reproduction. Pages publication now waits for the Chromium/Firefox website checks to pass.

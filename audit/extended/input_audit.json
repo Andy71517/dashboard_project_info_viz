@@ -1,0 +1,122 @@
+[
+  {
+    "long_covid_yes_codes": [
+      1
+    ],
+    "long_covid_no_code": 2,
+    "cycle": 1,
+    "file": "HPS_Phase4Cycle01_PUF_CSV.zip",
+    "sha256": "f3e9f3bf6a94dbc8a4b8d46e8720e8a1eb24ccda367c599716db89fc563aedb2",
+    "raw_rows": 68544,
+    "replicate_weights": 80,
+    "transport_present": false
+  },
+  {
+    "long_covid_yes_codes": [
+      1
+    ],
+    "long_covid_no_code": 2,
+    "cycle": 2,
+    "file": "HPS_Phase4Cycle02_PUF_CSV.zip",
+    "sha256": "0f4a197682fb133e907b2d75d9875937fa07fe98e371267cd4300cad46b94d19",
+    "raw_rows": 71152,
+    "replicate_weights": 80,
+    "transport_present": false
+  },
+  {
+    "long_covid_yes_codes": [
+      1
+    ],
+    "long_covid_no_code": 2,
+    "cycle": 3,
+    "file": "HPS_Phase4Cycle03_PUF_CSV.zip",
+    "sha256": "62c0c379584975ce446d4ca115d41c0a5bdbeebfb98eb463f7e4bd0fda0c86e4",
+    "raw_rows": 71798,
+    "replicate_weights": 80,
+    "transport_present": false
+  },
+  {
+    "long_covid_yes_codes": [
+      1,
+      2,
+      3
+    ],
+    "long_covid_no_code": 4,
+    "cycle": 4,
+    "file": "HPS_Phase4-1Cycle04_PUF_CSV.zip",
+    "sha256": "ac4661b1e342f6b0cc819c425bf6d8730bb610148b96f078ae5d0dff2806b82c",
+    "raw_rows": 73352,
+    "replicate_weights": 80,
+    "transport_present": false
+  },
+  {
+    "long_covid_yes_codes": [
+      1,
+      2,
+      3
+    ],
+    "long_covid_no_code": 4,
+    "cycle": 5,
+    "file": "HPS_Phase4-1Cycle05_PUF_CSV.zip",
+    "sha256": "a0e1ce6900f0fd63ad54481cf7beb1a50a1c9c0e8a7cc36240797ad4d48b2cc5",
+    "raw_rows": 72162,
+    "replicate_weights": 80,
+    "transport_present": false
+  },
+  {
+    "long_covid_yes_codes": [
+      1,
+      2,
+      3
+    ],
+    "long_covid_no_code": 4,
+    "cycle": 6,
+    "file": "HPS_Phase4-1Cycle06_PUF_CSV.zip",
+    "sha256": "a08e0d2ad2dc94b4c78ff4221d0895c5c5992ee0c90c344387f3a3b728769403",
+    "raw_rows": 72125,
+    "replicate_weights": 80,
+    "transport_present": false
+  },
+  {
+    "long_covid_yes_codes": [
+      1,
+      2,
+      3
+    ],
+    "long_covid_no_code": 4,
+    "cycle": 7,
+    "file": "HPS_Phase4-1Cycle07_PUF_CSV.zip",
+    "sha256": "08be2f74a25bbd05d519ab91d78fcf5855d6b6c53f639e7aeb80ffe9d511afea",
+    "raw_rows": 70429,
+    "replicate_weights": 80,
+    "transport_present": false
+  },
+  {
+    "long_covid_yes_codes": [
+      1,
+      2,
+      3
+    ],
+    "long_covid_no_code": 4,
+    "cycle": 8,
+    "file": "HPS_Phase4-2Cycle08_PUF_CSV.zip",
+    "sha256": "cd42679457175df0b8aee022de47bda9125ed4938950daf3ea9cd4c937997e77",
+    "raw_rows": 59913,
+    "replicate_weights": 80,
+    "transport_present": true
+  },
+  {
+    "long_covid_yes_codes": [
+      1,
+      2,
+      3
+    ],
+    "long_covid_no_code": 4,
+    "cycle": 9,
+    "file": "HPS_Phase4-2Cycle09_PUF_CSV.zip",
+    "sha256": "95b2f11023056d65bb01296f3c780cbc4cc0ee3cdbef28c1360d3880d61b9519",
+    "raw_rows": 51280,
+    "replicate_weights": 80,
+    "transport_present": true
+  }
+]

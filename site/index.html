@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An interactive story about work, household expenses, and well-being in the 2024 Household Pulse Survey.">
+  <meta name="description" content="Explore work, food, health and social connection across U.S. labor-market data and household survey results, 2019–2024.">
   <meta name="theme-color" content="#f9f7f1">
-  <title>When bills are hard to pay | Group 6</title>
+  <title>Beyond the Rebound | Group 6</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./vendor/d3.v7.9.0.min.js" defer></script>
   <script type="module" src="./site.js"></script>
+  <script type="module" src="./studies.js"></script>
 </head>
 <body>
   <a class="skip" href="#story">Skip to the story</a>
@@ -16,48 +17,29 @@
     <div class="mast-inner">
       <a class="wordmark" href="#story">Group 6 <span>Virginia Tech</span></a>
       <nav aria-label="Page sections">
-        <a href="#story">Story</a><a href="#explore">Explore</a><a href="#methods">Methods</a>
+        <a href="#story">Six views</a><a href="#explore">Explore</a><a href="#methods">Methods</a>
       </nav>
     </div>
   </header>
   <main id="story">
-    <article aria-labelledby="headline">
+    <article aria-labelledby="headline" class="dashboard-story">
       <header class="hero">
-        <p class="eyebrow">Household expenses and well-being <span>2024 survey</span></p>
-        <h1 id="headline">When bills are<br>hard to pay</h1>
-        <p class="deck">In a 2024 U.S. Census survey, adults who struggled to pay their usual expenses reported loneliness and anxiety symptoms more often than adults with little or no trouble paying.</p>
-        <p class="byline">By Anirudh Reddy Alledula, Shane Malamut and Yuxing Zhou</p>
+        <p class="eyebrow">Work, health and daily life <span>U.S. data, 2019–2024</span></p>
+        <h1 id="headline">Beyond the Rebound<span class="title-dot">.</span></h1>
+        <p class="deck">More people working does not tell us everything about how people are doing.</p>
+        <p class="byline">By Anirudh Reddy Alledula, Shane Malamut and Yuxing Zhou · Group 6</p>
+        <p class="story-opening">We started by asking what recovery looks like in the job market. We then looked at food, health, living arrangements and social contact. These six views show why those questions need more than one measure.</p>
+        <a class="explore-link" href="#explore">Explore individual states</a>
       </header>
-      <figure class="figure wide lead-figure" aria-labelledby="lead-title">
-        <div class="figure-head">
-          <h2 id="lead-title">Loneliness and anxiety were more common among adults struggling to pay</h2>
-          <p class="date-label">United States · August 20 to September 16, 2024</p>
-        </div>
-        <div class="chart story-chart"><picture><source media="(max-width: 37rem)" srcset="./figures/story-social-narrow.png"><img src="./figures/story-social.png" alt="Loneliness was 21.0% among adults with trouble paying and 8.2% among those with little or no trouble. For anxiety symptoms, the figures were 26.9% and 9.7%."></picture></div>
-        <figcaption>
-          <p class="read-chart"><strong>How to read it.</strong> Compare the two bars for loneliness, then the two for anxiety. A longer bar means more adults reported that experience. The thin lines show uncertainty around each survey estimate.</p>
-          <p>Loneliness means feeling lonely usually or always. Anxiety symptoms mean feeling nervous, anxious or on edge more than half the days in the past two weeks.</p>
-          <small>U.S. Census Bureau, Household Pulse Survey.</small>
-        </figcaption>
-      </figure>
-      <p class="prose opening">About <strong>37 in every 100 adults nationwide</strong> had trouble paying their usual expenses in the last survey round. In all nine rounds, adults who struggled to pay reported each of these experiences more often. The survey leaves open what caused the differences.</p>
-
-      <section class="chapter">
-        <div class="prose">
-          <h2>Georgia had more trouble paying. Virginia had a wider anxiety gap.</h2>
-          <p>In the last survey round, <strong>41.5%</strong> of adults in Georgia had trouble paying their usual expenses, compared with <strong>34.8%</strong> in Virginia. But when we compared the two groups within each state, the estimated anxiety gap was <strong>26.4 percentage points</strong> in Virginia and <strong>11.5</strong> in Georgia.</p>
-        </div>
-        <figure class="figure wide">
-          <h3>Two ways to compare Georgia and Virginia</h3>
-          <p class="figure-sub">August 20 to September 16, 2024</p>
-          <div class="chart story-chart"><picture><source media="(max-width: 37rem)" srcset="./figures/story-state-gap-narrow.png"><img src="./figures/story-state-gap.png" alt="More adults struggled to pay in Georgia than in Virginia, 41.5% versus 34.8%. Virginia had the wider estimated anxiety gap, 26.4 versus 11.5 percentage points."></picture></div>
-          <figcaption>
-            <p class="read-chart"><strong>How to read it.</strong> The first panel shows how common trouble paying was in each state. The second shows how far apart the two groups were on anxiety symptoms within each state. In Virginia, that gap is the difference between 33.8% and 7.4%.</p>
-            <p>The first panel shows survey uncertainty for each percentage. The second shows estimated gaps. Each gap uses unrounded percentages, and we haven’t formally tested the difference between the states.</p>
-            <small>U.S. Census Bureau, Household Pulse Survey.</small>
-          </figcaption>
-        </figure>
+      <section class="study-controls" aria-label="Social and health study controls">
+        <div><strong>Explore the 2024 studies</strong><p>These controls update the four social and health charts. All four show U.S. estimates.</p></div>
+        <label for="study-cycle">Survey round<select id="study-cycle"></select></label>
+        <label for="study-age">Age group<select id="study-age"><option value="All adults">All adults</option><option>18–34</option><option>35–64</option><option>65+</option></select></label>
+        <label for="study-outcome">Social measure<select id="study-outcome"><option value="SOCIAL2">Frequent loneliness</option><option value="SOCIAL1">Not enough support</option></select></label>
+        <p id="study-selection" class="study-selection" aria-live="polite"></p>
       </section>
+      <div class="story-grid" id="story-grid" aria-label="Six research views"></div>
+      <p class="story-close">The questions connect, but they do not all cover the same years. Job-market data run from 2019–2024. The food chart shows selected survey periods from 2020–2024. Social-connection and health comparisons here use 2024; transportation starts in round 8. None of these comparisons establishes what caused the differences.</p>
     </article>
 
     <section class="explorer" id="explore" aria-labelledby="explore-title">
@@ -96,12 +78,16 @@
         <p>We recalculated the percentages 80 ways using survey weights provided by the Census. That gave us the thin lines you see on many charts, called 90% confidence intervals. They show uncertainty from surveying a sample. Who the survey reached and how people answered can also affect the results.</p>
         <p>We leave an estimate out if fewer than 100 people answered or if its effective sample size is below 30. The effective sample size is a way to describe how much information the answers give us after weighting. It can be much smaller than the actual number of answers.</p>
       </details>
+      <h2>How we extended the questions</h2>
+      <p>We used the same nine original 2024 files to compare contact, living arrangements, transportation and long-COVID symptoms. These are national and broad age-group estimates, not new state-level results. For historical context, we checked five earlier releases and the final 2024 round. The food and expense questions keep a seven-day reference period in these releases. Anxiety changed from seven days to two weeks, so we did not draw a single anxiety trend across that change.</p>
+      <p>Survey wording is not the only limit: samples, collection windows and contact methods changed. Historical bars show dated snapshots. Long-COVID answer codes changed in round 4; we use each round’s own definitions and do not treat them as a continuous trend. Transportation questions appear only in rounds 8 and 9.</p>
+      <p><a href="https://github.com/Andy71517/dashboard_project_info_viz/blob/main/docs/REQUIREMENTS_ADDENDUM.md">Requirements addendum and study methods</a></p>
       <h2>What we learned</h2>
-      <p>Adults struggling to pay reported loneliness and anxiety symptoms more often. Our two-state example shows that how common trouble paying is and how widely reported anxiety differs between groups can vary separately.</p>
-      <p>These comparisons leave open what caused the differences, which neighborhoods need help, and how many people would use local services. The questions about well-being here cover 2024.</p>
+      <p>The job market, household finances and social connection describe different parts of daily life. The 2024 comparisons show that age matters when we look at living alone, and that limited transportation and less frequent contact go with higher reported loneliness. Current long-COVID activity limitations also go with different levels of recent work.</p>
+      <p>These comparisons leave open what caused the differences, which neighborhoods need help, and how many people would use local services. The social and health comparisons cover 2024. Earlier food and expense figures are selected survey periods, not yearly averages or a continuous trend.</p>
       <details>
         <summary>How we checked our work</summary>
-        <p>Our notebook passed all 20 automated checks. On December 1, 2026, Shane also checked the same 20 cases by hand against the original data. The results matched. We used recorded AI role-play for the Maya and Jordan conversations and an explicitly labeled AI simulation for the Elena review.</p>
+        <p>Our notebook passed all 20 automated raw-to-cleaned case comparisons. On December 1, 2026, Shane also checked the same 20 cases by hand against the original data. The results matched. We used recorded AI role-play for the Maya and Jordan conversations and an explicitly labeled AI simulation for the Elena review.</p>
       </details>
       <ul class="source-links">
         <li><a href="https://www.census.gov/programs-surveys/household-pulse-survey/data/datasets.2024.html">Census survey files</a></li>

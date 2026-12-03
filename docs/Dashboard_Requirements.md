@@ -100,3 +100,8 @@ On December 1, 2026, a team member (initials SM) completed a **manual review of 
 - [ ] At least two charts use D3 to bind data to SVG. Every chart has a title, units, and a legend where needed. Controls and reliability details work with keyboard and touch input.
 - [ ] The interpretation describes descriptive associations, self-reported outcomes, state-level scope, and weighted point counts. The public site explains the sources, join, and limits and loads the public JSON from the hosted site.
 - [ ] The live site and submission ZIP and PDF are checked against the rubric. The PDF records any deviations, their reasons, and the status of human review.
+
+
+## December 3 addendum
+
+The [requirements addendum](REQUIREMENTS_ADDENDUM.md) records the broader studies, six-view opening, two-column layout, historical snapshot limits and retained original explorer tasks. It supersedes the opening-story description above while preserving the original data safeguards and state exploration requirements.

@@ -1,5 +1,5 @@
 const d3 = window.d3;
-export const colors = { green: "#28594d", rust: "#9a432f", gray: "#818c7d", gold: "#8a661e" };
+export const colors = { green: "#2864dc", rust: "#dc6738", gray: "#77869e", gold: "#8055c8" };
 export const percent = value => Number.isFinite(value) ? value.toFixed(1) + "%" : "—";
 export const integer = value => Number.isFinite(value) ? Math.round(value).toLocaleString("en-US") : "—";
 const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });

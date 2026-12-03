@@ -1,22 +1,17 @@
 # Figure inventory
 
-The site has two article figures and nine explorer charts, plus a sortable labor-market table and estimate tables. All figures draw on the same verified notebook exports.
+The main dashboard has six chart-led questions, followed by the original state/group explorer. All main charts use familiar line or horizontal bar forms.
 
-| Where | Chart | Library |
+| Main dashboard | Library | Scope |
 |---|---|---|
-| Article | National loneliness and anxiety by difficulty paying bills | Matplotlib |
-| Article | Georgia and Virginia hardship rates and estimated anxiety gaps | Matplotlib |
-| Hardship | Selected state and U.S. hardship, percent or adults | D3 |
-| Hardship | Sorted hardship estimates for all 50 states and D.C. | D3 |
-| Hardship | State and U.S. hardship across nine survey cycles | Plotly |
-| Work and income | Six work and income groups with intervals or suppression | Plotly |
-| Loneliness and anxiety | Either outcome by hardship group | Plotly |
-| Age and support | Age groups by loneliness or lack of support, with state comparison | Plotly |
-| Labor market | Annual unemployment benchmarks and the adjusted 2020 monthly peak | Plotly |
-| Labor market | Seasonally adjusted monthly unemployment from 2019 to 2024 | Bokeh |
-| Unemployment and hardship | State-level scatterplot with a rank correlation for the selected cycle | D3 |
+| Monthly unemployment, Utah and selected jurisdiction | D3 data-bound SVG | 2019–2024 |
+| Food/expense snapshots with 90% intervals | D3 data-bound SVG | Six selected 2020–2024 survey periods |
+| Living arrangement and age | Plotly horizontal bars | 2024 |
+| Contact frequency and social experience | Plotly horizontal bars | 2024 |
+| Transportation access and social experience | Plotly horizontal bars | Rounds 8–9, 2024 |
+| Recent work by long-COVID activity limitation | Plotly horizontal bars | 2024 |
 
-The two article figures help readers follow the findings in order. The explorer gives them the state, cycle, and outcome controls. The 23 notebook figures below document a wider set of analysis and reliability checks.
+The retained explorer uses D3 for selected-place hardship, sorted state hardship and the state scatterplot. Plotly draws the group bars, hardship trends, annual benchmarks and monthly unemployment. Bokeh is no longer loaded. Original Matplotlib story images remain in the repository for historical/report use but are not the new opening views.
 
 ## Notebook figures
 

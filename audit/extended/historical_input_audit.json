@@ -1,0 +1,50 @@
+[
+  {
+    "file": "HPS_Week01_PUF_CSV.zip",
+    "sha256": "0e56d5a517948c39d519706f18a473fc95345919b313574b04a072f030bd2226",
+    "rows": 74413,
+    "start_date": "2020-04-23",
+    "end_date": "2020-05-05",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2020/wk1/HPS_Week01_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Week13_PUF_CSV.zip",
+    "sha256": "8d5490ce881aae4862bd241cf1f28ff41297bb3fa46576afe2f568efe7ebdea6",
+    "rows": 109051,
+    "start_date": "2020-08-19",
+    "end_date": "2020-08-31",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2020/wk13/HPS_Week13_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Week22_PUF_CSV.zip",
+    "sha256": "b811353f6c88bd54a6c70d3004fe0aea4c0fbdf94787bbab627acecd22e18225",
+    "rows": 68348,
+    "start_date": "2021-01-06",
+    "end_date": "2021-01-18",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2021/wk22/HPS_Week22_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Week41_PUF_CSV.zip",
+    "sha256": "10ded9cd7be2e761d47c59284c9aa0b1a16cb474ae37ec7a686462f030a87c0d",
+    "rows": 74995,
+    "start_date": "2021-12-29",
+    "end_date": "2022-01-10",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2022/wk41/HPS_Week41_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Week63_PUF_CSV.zip",
+    "sha256": "74e0f6a49b35504aeadd495f2e69f72b235e48b2fe4d7f39d58f0fef7e6e69b4",
+    "rows": 79371,
+    "start_date": "2023-10-18",
+    "end_date": "2023-10-30",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2023/wk63/HPS_Week63_PUF_CSV.zip"
+  },
+  {
+    "file": "HPS_Phase4-2Cycle09_PUF_CSV.zip",
+    "sha256": "95b2f11023056d65bb01296f3c780cbc4cc0ee3cdbef28c1360d3880d61b9519",
+    "rows": 51280,
+    "start_date": "2024-08-20",
+    "end_date": "2024-09-16",
+    "url": "https://www2.census.gov/programs-surveys/demo/datasets/hhp/2024/cycle09/HPS_Phase4-2Cycle09_PUF_CSV.zip"
+  }
+]

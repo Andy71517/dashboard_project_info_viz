@@ -40,7 +40,7 @@ export function plotlyChart(node, label, resolveSpec, onSelect) {
   return mount(node, label, async cancelled => {
     const [plotly, spec] = await Promise.all([runtime("Plotly", "./vendor/plotly.min.js"), resolveSpec()]);
     if (cancelled()) return;
-    await plotly.newPlot(node, spec.data, spec.layout, { responsive: true, displayModeBar: false });
+    await plotly.newPlot(node, spec.data, spec.layout, { responsive: true, displayModeBar: false, scrollZoom: false });
     if (onSelect) {
       const show = event => {
         const index = event.points[0]?.customdata;
@@ -57,11 +57,11 @@ export function groupSpec(base, rows, label) {
   const visible = rows.map((row, index) => ({ row, index })).filter(({ row }) => !row.suppressed && Number.isFinite(row.pct));
   return {
     data: [{
-      type: "scatter", mode: "markers",
+      type: "bar", orientation: "h",
       x: visible.map(({ row }) => row.pct), y: visible.map(({ index }) => index),
       text: visible.map(({ row }) => row.label),
       customdata: visible.map(({ index }) => index),
-      marker: { size: 10, color: visible.map(({ row }) => row.color) },
+      marker: { color: visible.map(({ row }) => row.color) },
       error_x: {
         type: "data", symmetric: false, color: "#242b25", thickness: 1.5, width: 0,
         array: visible.map(({ row }) => row.ci90_upper - row.pct),
