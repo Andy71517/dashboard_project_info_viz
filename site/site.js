@@ -259,7 +259,7 @@ function hardshipView(panel, data) {
   group(control, "Show", [["percent", "Percent of adults"], ["adults", "Estimated adults"]], state.unit, "unit");
   panel.append(control);
   const current = focus === national ? [national] : [focus, national];
-  chartGuide(panel, "See how many adults said paying their usual expenses was somewhat or very difficult. The U.S. figure includes all states.",
+  chartGuide(panel, "Paying the usual bills can remain difficult even when someone is working. This comparison shows adults who described their household expenses as somewhat or very difficult to cover, alongside the U.S. figure.",
     count ? "A longer bar means more adults. The survey is used to estimate how many adults this represents in the whole population."
       : "A longer bar means more adults out of every 100 had trouble paying. Longer thin lines mean more uncertainty. Select a bar to see the survey answers behind it.");
   const comparison = element("div");
@@ -277,7 +277,7 @@ function hardshipView(panel, data) {
     value => { state.order = value; render("order"); });
   ordering.dataset.focus = "order";
   panel.append(element("h4", "All 50 states and D.C."));
-  chartGuide(panel, "See how trouble paying bills varies across the country.",
+  chartGuide(panel, "The national figure does not describe every state. This view puts the places side by side, with the U.S. estimate as a reference.",
     count ? "Scroll to find a state. A longer bar means more adults had trouble paying. Places with more people can have larger totals."
       : "Scroll to find a state. The dashed line shows the U.S. percentage. Look for bars that reach past it. Small gaps between states may reflect survey uncertainty.");
   panel.append(orderControls);
@@ -293,7 +293,7 @@ function hardshipView(panel, data) {
     reference: count ? undefined : national.pct, count, bar: true, onSelect: updateAll,
   }), true, true);
   panel.append(element("h4", "Trouble paying bills over the nine survey rounds"));
-  chartGuide(panel, "Follow the percentage who had trouble paying from January to September 2024.",
+  chartGuide(panel, "The survey returned to the question of household expenses throughout 2024. These nine rounds show how reports changed, with a break marking a change in who the survey could reach.",
     "Read left to right through the survey rounds. A higher dot means more adults had trouble paying. The break shows when the Census changed who it could reach. Move over a dot or open the table for exact values.");
   const fips = state.fips;
   const geography = [...new Set([fips, "US"])];
@@ -314,8 +314,8 @@ function surveyGroupView(panel, data, view) {
     heading = "Trouble paying bills by work and income";
     rows = workRows(selected(data));
     label = units.hardship;
-    description = "Compare adults by 2023 household income and whether they did any work for pay or profit in the seven days before answering. A single paid shift and a regular workweek both count.";
-    instructions = "Pick an income group and compare the two dots. A dot farther right means more adults had trouble paying. A row marked ‘Too little data’ has too few usable survey answers for a reliable estimate.";
+    description = "Having paid work and being able to cover bills are different things. These groups combine household income reported for 2023 with work in the week before the survey. Any paid work counts, from a single shift to a full week.";
+    instructions = "Pick an income group and compare the two bars. A longer bar means more adults had trouble paying. A row marked ‘Too little data’ has too few usable survey answers for a reliable estimate.";
     keys = workLegend;
   } else if (view === "social") {
     heading = "Loneliness and anxiety by difficulty paying bills";
@@ -323,9 +323,9 @@ function surveyGroupView(panel, data, view) {
     rows = socialRows(selected(data).filter(row => row.outcome === state.social));
     label = units.social;
     description = state.social === "lonely"
-      ? "Compare how often adults said they usually or always felt lonely, depending on how hard it was to pay bills."
-      : "Compare how many adults felt nervous, anxious or on edge more than half the days or nearly every day in the past two weeks.";
-    instructions = "Compare the dots for the two groups. Farther right means more adults out of every 100 reported the experience. The thin lines show uncertainty for each group.";
+      ? "Financial strain and loneliness can overlap. These bars compare adults who had trouble paying bills with those who did not, using reports of usually or always feeling lonely."
+      : "This view asks whether reports of anxiety differ with bill-paying difficulty. It counts adults who felt nervous, anxious or on edge more than half the days or nearly every day in the past two weeks.";
+    instructions = "Compare the bars for the two groups. A longer bar means more adults out of every 100 reported the experience. The thin lines show uncertainty for each group.";
     keys = socialLegend;
   } else {
     heading = "Loneliness and social support by age";
@@ -339,9 +339,9 @@ function surveyGroupView(panel, data, view) {
       }))));
     label = units.social;
     description = state.age === "lonely"
-      ? "See how often adults in each age group said they usually or always felt lonely."
-      : "See how many adults in each age group said they got the social and emotional support they needed only sometimes, rarely or never.";
-    instructions = "Compare dots across the three age groups. A dot farther right means more adults reported the experience. Turn on the state comparison to see your state next to the U.S. for each age group.";
+      ? "Loneliness is not limited to one stage of life. These age groups show how often adults said they usually or always felt lonely; the state option lets you examine whether the national pattern holds closer to home."
+      : "People can need support at any age. Here, the bars show adults who said they received the social and emotional support they needed only sometimes, rarely or never.";
+    instructions = "Compare bars across the three age groups. A longer bar means more adults reported the experience. Turn on the state comparison to see your state next to the U.S. for each age group.";
     keys = codes.map((code, index) => [names.get(code), index ? colors.rust : colors.green, true]);
   }
   const scope = view !== "age" ? subtitle : "United States" +
@@ -504,7 +504,7 @@ function scatterView(panel, data) {
   }));
   const rho = spearman(rows.filter(row => !row.suppressed));
   scopeTitle(panel, "Unemployment and trouble paying bills across states", "50 states and D.C. · " + dates(state.cycle));
-  chartGuide(panel, "See whether places with higher unemployment also had more adults who struggled to pay bills around the same time.",
+  chartGuide(panel, "If unemployment told the whole story about financial strain, the two measures would line up closely across states. Each dot lets you examine that relationship for roughly the same dates.",
     "Each dot is a state or D.C. Farther right means higher unemployment. Higher up means more adults struggled to pay. Look for a pattern across the dots, or select one to see the numbers for that place.");
   if (state.fips !== "US") legend(panel, [[names.get(state.fips), colors.rust, true], ["Other places", colors.green, true]]);
   const chartBlock = element("div"), detailBlock = element("div");
