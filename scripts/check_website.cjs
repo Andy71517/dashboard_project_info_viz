@@ -42,6 +42,7 @@ async function verify(browserType, width) {
     assert.equal(await secondState().locator('option').count(), 51);
     await firstState().selectOption('51');
     await secondState().selectOption('06');
+    await laborStory.getByText('Annual rates and resident counts', {exact:true}).click();
     const annualTable = laborStory.getByRole('table', {name:'Annual labor rates and counts'});
     assert.deepEqual(await annualTable.locator('tbody td:first-child').allTextContents(), ['Virginia','California']);
     assert.equal(await laborStory.locator('svg circle').count(), 144);
