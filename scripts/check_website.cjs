@@ -32,7 +32,7 @@ async function verify(browserType, width) {
     assert.equal(await page.locator("#cycle").inputValue(), "9");
     assert.equal(await page.locator(".study-card").count(), 6);
     assert.match(await page.title(), /Beyond the Rebound/);
-    await page.locator('#study-health .plot-container').waitFor();
+    await page.locator('#study-bills-anxiety .plot-container').waitFor();
     assert.equal(await page.locator('article svg[data-library="d3"]').count(), 3);
     assert.equal(await page.locator('#study-cycle').inputValue(), '9');
     const laborStory = page.locator('#study-labor');
@@ -59,21 +59,27 @@ async function verify(browserType, width) {
     assert(await page.locator('#labor-story').evaluate(n => !!(n.compareDocumentPosition(document.querySelector('.study-controls')) & Node.DOCUMENT_POSITION_FOLLOWING)));
     assert.equal(await page.locator('#story-grid > .study-card').count(), 2);
     assert.equal(await page.locator('#further-grid > .study-card').count(), 2);
-    assert.deepEqual(await page.locator('article .study-card').evaluateAll(cards => cards.map(c => c.id)), ['study-labor','study-history','study-household','study-contact','study-transport','study-health']);
+    assert.deepEqual(await page.locator('article .study-card').evaluateAll(cards => cards.map(c => c.id)), ['study-labor','study-history','study-household','study-contact','study-transport','study-bills-anxiety']);
     assert.deepEqual(await page.locator('article .step-label').allTextContents(), [1,2,3,4,5,6].map(n => `Step ${n} of 6`));
     assert.equal(await page.locator('article .next-step').count(), 6);
     assert.equal(await page.locator('article .next-step:last-child').count(), 6);
 
     assert.equal(await page.locator('#study-history svg rect').count(), 6);
     await page.locator('#study-age').selectOption('18–34');
-    await page.locator('#study-health').getByText('Too little data', {exact: true}).first().waitFor();
+    const ending = page.locator('#study-bills-anxiety');
+    await ending.getByText('Frequent anxiety symptoms (%)', {exact: true}).waitFor();
+    assert.match(await ending.locator('.study-takeaway').textContent(), /26\.9%.*9\.7%/);
+    assert.match(await ending.locator('.study-coverage').textContent(), /All adults/);
+    await page.locator('#study-transport').getByText('Frequent loneliness (%)', {exact: true}).waitFor();
     await page.locator('#study-cycle').selectOption('1');
     await page.locator('#study-transport .unavailable').waitFor();
     await page.locator('#study-cycle').selectOption('9');
     await page.locator('#study-age').selectOption('All adults');
     await page.locator('#study-outcome').selectOption('SOCIAL1');
     await page.locator('#study-contact .plot-container').waitFor();
+    await page.locator('#study-transport').getByText('Not enough support (%)', {exact: true}).waitFor();
     await page.locator('#study-outcome').selectOption('SOCIAL2');
+    await page.locator('#study-transport').getByText('Frequent loneliness (%)', {exact: true}).waitFor();
     const columnCount = await page.locator('#story-grid').evaluate(n => getComputedStyle(n).gridTemplateColumns.split(' ').length);
     assert.equal(columnCount, width < 850 ? 1 : 2);
     await checkGuides(panel, 3);
